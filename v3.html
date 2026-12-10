@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f2ee">
+<title>Yammy SHOP 🍰 — новый сайт</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none !important}
+  :root{
+    --bg:#f4f2ee; --white:#fff;
+    --ink:#17161a; --muted:#6f6a63; --line:#e6e1d8;
+    --violet:#6c4dff; --coral:#ff6b4a; --emerald:#12b886; --sun:#ffb020; --sky:#3b82f6;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:var(--bg); min-height:100vh; line-height:1.55;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  ::selection{background:#d9d0ff}
+  button{font:inherit; cursor:pointer; border:none; background:none; color:inherit}
+  input,textarea{font:inherit}
+
+  /* ================= КНОПКИ ================= */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    padding:13px 22px; border-radius:14px; font-weight:800; font-size:14.5px;
+    transition:transform .15s, opacity .15s, background .15s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-dark{background:var(--ink); color:#fff}
+  .btn-dark:hover{background:#2b2930}
+  .btn-violet{background:var(--violet); color:#fff}
+  .btn-violet:hover{background:#5a3ce8}
+  .btn-white{background:#fff; color:var(--ink); border:1.5px solid var(--line)}
+  .btn-white:hover{background:#faf8f4}
+  .btn-outline{background:transparent; color:var(--ink); border:1.5px solid var(--ink)}
+  .btn-sm{padding:9px 15px; font-size:13px; border-radius:11px}
+  .btn-block{width:100%}
+  .btn:disabled{opacity:.5; cursor:default; transform:none}
+  .icon-btn{
+    width:42px; height:42px; border-radius:13px; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; border:1.5px solid var(--line); font-size:18px; position:relative; transition:.15s;
+  }
+  .icon-btn:hover{background:#faf8f4}
+  .cart-badge{
+    position:absolute; top:-6px; right:-6px; min-width:19px; height:19px; border-radius:999px;
+    background:var(--coral); color:#fff; font-size:11px; font-weight:900;
+    display:flex; align-items:center; justify-content:center; padding:0 5px;
+    border:2px solid var(--bg);
+  }
+
+  /* ================= БОКОВОЕ МЕНЮ ================= */
+  .sidebar{
+    position:fixed; top:0; bottom:0; left:0; width:252px; z-index:40;
+    background:#fff; border-right:1.5px solid var(--line);
+    display:flex; flex-direction:column; padding:22px 18px; gap:18px;
+    overflow-y:auto;
+  }
+  .side-logo{display:flex; align-items:center; gap:12px}
+  .side-logo .mark{
+    width:46px; height:46px; border-radius:15px; flex-shrink:0;
+    background:var(--violet); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:22px;
+  }
+  .side-logo b{font-size:17px; letter-spacing:.1px}
+  .side-logo span{display:block; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:1.2px; font-weight:700}
+  .side-nav{display:flex; flex-direction:column; gap:6px}
+  .navbtn{
+    display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:13px;
+    color:var(--muted); font-weight:800; font-size:14.5px; text-align:left; transition:.15s;
+  }
+  .navbtn .ico{font-size:19px; line-height:1}
+  .navbtn:hover{background:#f6f3ee; color:var(--ink)}
+  .navbtn.active{background:var(--ink); color:#fff}
+  .wallet{
+    background:var(--bg); border:1.5px solid var(--line); border-radius:18px; padding:17px;
+  }
+  .wallet .lbl{font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:1.4px; font-weight:800}
+  .wallet .val{font-size:30px; font-weight:900; letter-spacing:-1px; margin:3px 0 12px}
+  .side-foot{margin-top:auto; display:flex; flex-direction:column; gap:10px}
+  .side-user{
+    display:flex; align-items:center; gap:10px; padding:10px; border-radius:14px; border:1.5px solid var(--line);
+  }
+  .side-user .av{
+    width:36px; height:36px; border-radius:11px; background:var(--coral); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:900;
+  }
+  .side-user .nm{font-size:13.5px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+  /* ================= МОБИЛЬНАЯ ШАПКА ================= */
+  .topstack{
+    display:none; position:sticky; top:0; z-index:45;
+    background:rgba(244,242,238,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1.5px solid var(--line); padding:11px 14px 10px;
+  }
+  .top-row{display:flex; align-items:center; gap:9px}
+  .top-logo{display:flex; align-items:center; gap:9px; flex:1; min-width:0}
+  .top-logo .mark{
+    width:38px; height:38px; border-radius:12px; background:var(--violet); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;
+  }
+  .top-logo b{font-size:15px}
+  .bal-chip{
+    background:var(--ink); color:#fff; font-weight:900; font-size:13.5px;
+    padding:9px 13px; border-radius:11px; white-space:nowrap;
+  }
+  .tab-row{display:flex; gap:6px; margin-top:10px; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:5px}
+  .tab-row .navbtn{flex:1; justify-content:center; padding:9px 6px; font-size:12.5px; gap:6px; border-radius:10px}
+
+  /* ================= КОНТЕНТ ================= */
+  main{margin-left:252px; padding:28px 30px 70px; max-width:1180px}
+  .page{display:none}
+  .page.active{display:block; animation:fadeUp .3s ease both}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+
+  .kicker{
+    font-size:11px; font-weight:900; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted);
+  }
+  .sec-label{display:flex; align-items:baseline; gap:12px; margin-bottom:6px}
+  .sec-label .idx{font-size:13px; font-weight:900; color:var(--violet)}
+  .sec-label h2{font-size:clamp(21px, 3.5vw, 27px); letter-spacing:-.3px}
+  .sec-sub{color:var(--muted); font-size:14px; margin-bottom:20px}
+  .muted{color:var(--muted)}
+
+  /* ================= БАННЕР ================= */
+  .banner{
+    position:relative; border-radius:24px; overflow:hidden;
+    height:clamp(230px, 30vw, 320px);
+    box-shadow:0 24px 60px rgba(23,22,26,.16);
+  }
+  .slide{
+    position:absolute; inset:0; opacity:0; transform:scale(1.03); transition:opacity .5s ease, transform .5s ease;
+    display:flex; align-items:center; padding:clamp(22px, 4vw, 46px);
+    pointer-events:none;
+  }
+  .slide.active{opacity:1; transform:none; pointer-events:auto}
+  .slide-1{background:linear-gradient(115deg,#6c4dff,#9b7bff 60%,#b9a3ff)}
+  .slide-2{background:linear-gradient(115deg,#ff6b4a,#ff9e6b 60%,#ffc29e)}
+  .slide-3{background:linear-gradient(115deg,#12b886,#4ade9e 60%,#9df0c8)}
+  .slide-art{
+    position:absolute; right:clamp(12px, 5vw, 60px); bottom:-14px;
+    font-size:clamp(90px, 17vw, 170px); line-height:1; opacity:.95;
+    filter:drop-shadow(0 18px 30px rgba(0,0,0,.22));
+  }
+  .slide-body{position:relative; z-index:2; max-width:520px; color:#fff}
+  .slide-body .kicker{color:rgba(255,255,255,.85)}
+  .slide-body h2{font-size:clamp(22px, 4.6vw, 37px); line-height:1.12; letter-spacing:-.5px; margin:8px 0 10px}
+  .slide-body p{font-size:clamp(13.5px, 2.2vw, 16px); opacity:.92; margin-bottom:18px; max-width:420px}
+  .b-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:5;
+    width:40px; height:40px; border-radius:12px; background:rgba(255,255,255,.88); color:var(--ink);
+    font-size:17px; font-weight:900; display:flex; align-items:center; justify-content:center;
+  }
+  .b-prev{left:12px} .b-next{right:12px}
+  .b-dots{position:absolute; bottom:14px; left:50%; transform:translateX(-50%); display:flex; gap:7px; z-index:5}
+  .b-dots .dot{width:9px; height:9px; border-radius:999px; background:rgba(255,255,255,.5); transition:.25s}
+  .b-dots .dot.active{background:#fff; width:24px}
+
+  /* ================= ВИТРИНЫ-ПОЛКИ ================= */
+  .shelf{margin-top:34px}
+  .shelf-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:13px}
+  .shelf-head h3{font-size:18.5px; letter-spacing:-.2px}
+  .shelf-head .cnt{font-size:12px; color:var(--muted); font-weight:700}
+  .shelf-row{
+    display:flex; gap:13px; overflow-x:auto; padding:4px 3px 14px;
+    scroll-snap-type:x proximity;
+  }
+  .shelf-row::-webkit-scrollbar{height:7px}
+  .shelf-row::-webkit-scrollbar-thumb{background:#ded7ca; border-radius:999px}
+  .p-tile{
+    flex:0 0 228px; scroll-snap-align:start;
+    background:#fff; border:1.5px solid var(--line); border-radius:19px; overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .p-tile:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(23,22,26,.1)}
+  .p-art{
+    height:104px; display:flex; align-items:center; justify-content:center; font-size:48px;
+  }
+  .p-body{padding:13px 14px 15px; display:flex; flex-direction:column; gap:7px; flex:1}
+  .p-body h4{font-size:14.5px; letter-spacing:-.1px}
+  .p-desc{font-size:12px; color:var(--muted); flex:1; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .p-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:5px}
+  .p-price{font-weight:900; font-size:15px}
+  .p-price small{font-size:11px; color:var(--muted); font-weight:700}
+
+  /* ================= БОНУСЫ ================= */
+  .claim{
+    background:var(--ink); color:#fff; border-radius:22px; padding:26px;
+    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  }
+  .claim .big{font-size:clamp(34px, 7vw, 52px); font-weight:900; letter-spacing:-1.5px}
+  .claim .kicker{color:rgba(255,255,255,.6)}
+  .days{display:flex; gap:9px; flex-wrap:wrap; margin:22px 0 8px}
+  .day{
+    width:52px; height:52px; border-radius:16px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:1px;
+    background:#fff; border:1.5px solid var(--line); font-size:11px; font-weight:800; color:var(--muted);
+  }
+  .day .d{font-size:15px; color:var(--ink)}
+  .day.done{background:var(--emerald); border-color:var(--emerald); color:#fff}
+  .day.done .d{color:#fff}
+  .day.today{border:2px solid var(--violet); box-shadow:0 0 0 3px rgba(108,77,255,.18)}
+  .rate-row{
+    display:flex; align-items:center; gap:18px; padding:17px 4px; border-bottom:1.5px solid var(--line);
+  }
+  .rate-num{width:46px; font-size:24px; font-weight:900; letter-spacing:-1px}
+  .rate-num.n1{color:var(--violet)} .rate-num.n2{color:var(--coral)} .rate-num.n3{color:var(--emerald)}
+  .rate-num.n4{color:var(--sun)} .rate-num.n5{color:var(--sky)}
+  .rate-name{flex:1; font-size:15.5px; font-weight:800}
+  .rate-name small{display:block; font-size:12px; color:var(--muted); font-weight:600}
+  .rate-val{font-size:18px; font-weight:900}
+
+  /* ================= ПРОФИЛЬ ================= */
+  .cover{
+    height:140px; border-radius:22px; position:relative; overflow:hidden;
+    background:linear-gradient(115deg,#6c4dff,#ff6b4a 75%);
+  }
+  .cover .c-art{position:absolute; right:22px; bottom:-16px; font-size:96px; filter:drop-shadow(0 12px 22px rgba(0,0,0,.25))}
+  .cover .c-art2{position:absolute; right:120px; top:18px; font-size:42px}
+  .prof-head{display:flex; align-items:flex-end; gap:16px; margin-top:-42px; padding:0 8px; flex-wrap:wrap}
+  .prof-av{
+    width:92px; height:92px; border-radius:26px; background:var(--ink); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:900;
+    border:4px solid var(--bg); flex-shrink:0;
+  }
+  .prof-name{flex:1; min-width:190px; padding-bottom:6px}
+  .prof-name h2{font-size:23px; letter-spacing:-.4px}
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 26px; padding:0 8px}
+  .tag{background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:7px 13px; font-size:12px; font-weight:800}
+  .srow{background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:17px 19px; margin-bottom:12px}
+  .srow-top{display:flex; align-items:center; justify-content:space-between}
+  .srow-name{display:flex; align-items:center; gap:11px; font-weight:800; font-size:14.5px}
+  .srow-name .ic{
+    width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px;
+  }
+  .srow-val{font-size:21px; font-weight:900; letter-spacing:-.5px}
+  .bar{height:9px; border-radius:999px; background:#eee9e0; margin-top:13px; overflow:hidden}
+  .bar i{display:block; height:100%; border-radius:999px}
+  .srow-foot{font-size:11.5px; color:var(--muted); margin-top:8px; font-weight:600}
+
+  .tl{position:relative; padding-left:28px; margin-top:6px}
+  .tl::before{content:''; position:absolute; left:7px; top:8px; bottom:8px; width:3px; background:var(--line); border-radius:3px}
+  .tl-item{position:relative; background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:15px 18px; margin-bottom:14px}
+  .tl-item::before{
+    content:''; position:absolute; left:-28px; top:21px; width:15px; height:15px; border-radius:50%;
+    background:var(--violet); border:3px solid var(--bg);
+  }
+  .tl-item.st-done::before{background:var(--emerald)}
+  .tl-top{display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+  .tl-name{font-weight:800; font-size:14.5px}
+  .tl-date{font-size:11.5px; color:var(--muted); font-weight:700; white-space:nowrap}
+  .tl-sub{font-size:12.5px; color:var(--muted); margin-top:3px}
+  .tl-price{margin-top:8px; font-weight:900; font-size:14px}
+  .st-pill{display:inline-block; font-size:10.5px; font-weight:900; padding:3.5px 10px; border-radius:999px; margin-left:8px}
+  .st-pill.new{background:#fff2cf; color:#8a6200}
+  .st-pill.done{background:#d9f5e8; color:#0c7a55}
+  .st-pill.cancel{background:#ffe3e3; color:#c22525}
+  .empty{
+    text-align:center; color:var(--muted); padding:32px 14px; font-size:14px; font-weight:700;
+    background:#fff; border:1.5px dashed var(--line); border-radius:18px;
+  }
+
+  /* ================= КОРЗИНА (ПАНЕЛЬ) ================= */
+  .dim{
+    position:fixed; inset:0; background:rgba(23,22,26,.5); z-index:105;
+    opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .dim.open{opacity:1; pointer-events:auto}
+  .drawer{
+    position:fixed; top:0; right:0; bottom:0; width:min(410px, 94vw); z-index:110;
+    background:#fff; display:flex; flex-direction:column;
+    transform:translateX(103%); transition:transform .32s cubic-bezier(.3,.9,.3,1);
+    box-shadow:-24px 0 70px rgba(23,22,26,.25);
+  }
+  .drawer.open{transform:none}
+  .drawer-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 22px; border-bottom:1.5px solid var(--line);
+  }
+  .drawer-head h3{font-size:19px}
+  .drawer-body{flex:1; overflow-y:auto; padding:16px 22px; display:flex; flex-direction:column; gap:11px}
+  .cart-item{
+    display:flex; align-items:center; gap:12px;
+    border:1.5px solid var(--line); border-radius:15px; padding:11px 13px;
+  }
+  .cart-item .ci-ic{
+    width:42px; height:42px; border-radius:12px; background:var(--bg);
+    display:flex; align-items:center; justify-content:center; font-size:21px; flex-shrink:0;
+  }
+  .cart-item .ci-main{flex:1; min-width:0}
+  .cart-item .ci-name{font-size:13.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .cart-item .ci-price{font-size:12.5px; color:var(--muted); font-weight:700}
+  .ci-del{
+    width:30px; height:30px; border-radius:9px; border:1.5px solid var(--line);
+    color:var(--muted); font-weight:900; flex-shrink:0;
+  }
+  .ci-del:hover{background:#ffe3e3; color:#c22525; border-color:#ffbcbc}
+  .drawer-foot{border-top:1.5px solid var(--line); padding:17px 22px calc(18px + env(safe-area-inset-bottom))}
+  .drawer-foot label{font-size:11.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:1px}
+  .drawer-foot textarea{
+    width:100%; margin:8px 0 13px; border:1.5px solid var(--line); border-radius:12px;
+    padding:11px 13px; resize:vertical; min-height:54px; outline:none; background:var(--bg);
+  }
+  .drawer-foot textarea:focus{border-color:var(--violet)}
+  .total-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; font-size:14px; font-weight:800}
+  .total-row b{font-size:21px; letter-spacing:-.5px}
+
+  /* ================= ДИАЛОГ ВХОДА ================= */
+  .dialog{
+    position:fixed; z-index:120; top:50%; left:50%; transform:translate(-50%,-46%) scale(.96);
+    width:min(400px, 92vw); background:#fff; border-radius:22px; padding:26px;
+    opacity:0; pointer-events:none; transition:.25s;
+    box-shadow:0 30px 80px rgba(23,22,26,.3);
+  }
+  .dialog.open{opacity:1; pointer-events:auto; transform:translate(-50%,-50%) scale(1)}
+  .dialog h3{font-size:20px; margin-bottom:8px}
+  .dialog p{font-size:13.5px; color:var(--muted); margin-bottom:16px}
+  .dialog label{font-size:11.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:1px}
+  .dialog input{
+    width:100%; margin:8px 0 17px; border:1.5px solid var(--line); border-radius:12px;
+    padding:12px 14px; outline:none; background:var(--bg); font-weight:700;
+  }
+  .dialog input:focus{border-color:var(--violet)}
+  .dialog-actions{display:flex; gap:10px}
+  .dialog-actions .btn{flex:1}
+
+  /* ================= ТОСТ + КОНФЕТТИ ================= */
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translate(-50%,16px); z-index:150;
+    background:var(--ink); color:#fff; padding:14px 22px; border-radius:14px;
+    font-weight:800; font-size:14px; opacity:0; pointer-events:none; transition:.3s;
+    max-width:calc(100vw - 32px); text-align:center;
+    box-shadow:0 18px 44px rgba(23,22,26,.35);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  .confetti{
+    position:fixed; top:-14px; width:9px; height:15px; border-radius:3px; z-index:200;
+    pointer-events:none; animation:fall 1.5s ease-in forwards;
+  }
+  @keyframes fall{to{transform:translateY(105vh) rotate(560deg); opacity:0}}
+
+  .foot-note{margin-top:30px; font-size:12px; color:var(--muted); padding:0 4px}
+
+  /* ================= АДАПТИВ ================= */
+  @media (max-width:959px){
+    .sidebar{display:none}
+    .topstack{display:block}
+    main{margin-left:0; padding:18px 15px 60px}
+    .banner{height:clamp(215px, 55vw, 300px)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .page.active{animation:none}
+    .slide{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= БОКОВОЕ МЕНЮ (ПК) ================= -->
+<aside class="sidebar">
+  <div class="side-logo">
+    <div class="mark">🍰</div>
+    <div><b>Yammy SHOP</b><span>points & presents</span></div>
+  </div>
+  <nav class="side-nav">
+    <button class="navbtn active" data-tab="shop"><span class="ico">🛍</span>Витрина</button>
+    <button class="navbtn" data-tab="activity"><span class="ico">🎁</span>Бонусы</button>
+    <button class="navbtn" data-tab="profile"><span class="ico">👤</span>Профиль</button>
+  </nav>
+  <div class="wallet">
+    <div class="lbl">Кошелёк</div>
+    <div class="val">🪙 <span id="balanceSide">0</span></div>
+    <button class="btn btn-dark btn-sm btn-block js-cart">🛒 Корзина</button>
+  </div>
+  <div class="side-foot">
+    <div class="side-user" id="sideUser" hidden>
+      <div class="av" id="sideAv">Д</div>
+      <div class="nm" id="sideNm">Зритель</div>
+    </div>
+    <button class="btn btn-white btn-sm btn-block js-login">Войти через Twitch</button>
+    <button class="btn btn-outline btn-sm btn-block js-logout" hidden>Выйти</button>
+    <p class="muted" style="font-size:10.5px; font-weight:700">Демо-режим · v3</p>
+  </div>
+</aside>
+
+<!-- ================= МОБИЛЬНАЯ ШАПКА ================= -->
+<div class="topstack">
+  <div class="top-row">
+    <div class="top-logo">
+      <div class="mark">🍰</div>
+      <b>Yammy SHOP</b>
+    </div>
+    <div class="bal-chip">🪙 <span id="balanceTop">0</span></div>
+    <button class="icon-btn js-cart">🛒<span class="cart-badge" hidden>0</span></button>
+    <button class="icon-btn js-login" id="mLogin">🔑</button>
+  </div>
+  <div class="tab-row">
+    <button class="navbtn active" data-tab="shop"><span class="ico">🛍</span>Витрина</button>
+    <button class="navbtn" data-tab="activity"><span class="ico">🎁</span>Бонусы</button>
+    <button class="navbtn" data-tab="profile"><span class="ico">👤</span>Профиль</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ================= ВИТРИНА ================= -->
+  <section class="page active" id="tab-shop">
+
+    <!-- Баннер-карусель -->
+    <div class="banner" id="banner">
+      <div class="slide slide-1 active">
+        <div class="slide-art">🍰</div>
+        <div class="slide-body">
+          <div class="kicker">Welcome to Yammy Shop</div>
+          <h2>Всё самое вкусное — за монетки</h2>
+          <p>Копи баллы за активность на стриме и меняй на игры, мемы, фильмы и арт</p>
+          <button class="btn btn-white" data-scroll="shelves">Смотреть витрину →</button>
+        </div>
+      </div>
+      <div class="slide slide-2">
+        <div class="slide-art">🎁</div>
+        <div class="slide-body">
+          <div class="kicker">Каждый день</div>
+          <h2>Ежедневный бонус +100 монет</h2>
+          <p>Просто зайди и забери — без условий и мелкого шрифта</p>
+          <button class="btn btn-white" data-tab="activity">Забрать бонус →</button>
+        </div>
+      </div>
+      <div class="slide slide-3">
+        <div class="slide-art">💜</div>
+        <div class="slide-body">
+          <div class="kicker">Twitch login</div>
+          <h2>Войди через Twitch — копи баллы</h2>
+          <p>Баланс и статистика привяжутся к твоему аккаунту</p>
+          <button class="btn btn-dark js-login">Войти через Twitch →</button>
+        </div>
+      </div>
+      <button class="b-arrow b-prev" id="bPrev" aria-label="Назад">‹</button>
+      <button class="b-arrow b-next" id="bNext" aria-label="Вперёд">›</button>
+      <div class="b-dots" id="bDots">
+        <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- Витрины-полки -->
+    <div id="shelves" style="margin-top:34px">
+      <div class="sec-label"><span class="idx">01 /</span><h2>Витрина</h2></div>
+      <p class="sec-sub">Листай полки и добавляй товары в корзину — оформить можно всё разом</p>
+      <div id="shelvesBox"></div>
+    </div>
+
+    <p class="foot-note">⏳ Цены и описания — временные. Пришли свои, и мы всё обновим за пару минут.</p>
+    <p class="foot-note">🎈 Демо-режим: данные хранятся в твоём браузере. Скоро подключим Twitch и Google Таблицу.</p>
+  </section>
+
+  <!-- ================= БОНУСЫ ================= -->
+  <section class="page" id="tab-activity">
+    <div class="sec-label"><span class="idx">02 /</span><h2>Бонусы</h2></div>
+    <p class="sec-sub">Забирай монетки каждый день и зарабатывай их за активность</p>
+
+    <div class="claim">
+      <div>
+        <div class="kicker">Ежедневный бонус</div>
+        <div class="big">+100 🪙</div>
+        <div class="muted" style="color:rgba(255,255,255,.65); font-size:13px; font-weight:700; margin-top:4px">без условий — просто за визит</div>
+      </div>
+      <button class="btn btn-white" id="bonusBtn" style="padding:15px 26px; font-size:15px">Забрать бонус →</button>
+    </div>
+
+    <div class="days" id="daysStrip"></div>
+    <p class="muted" style="font-size:12px; font-weight:700">Твоя серия: <span id="streakTxt">23</span> дней подряд 🔥</p>
+
+    <div style="margin-top:34px">
+      <div class="sec-label"><span class="idx">03 /</span><h2>Как заработать</h2></div>
+      <p class="sec-sub">Курсы монеток — настраиваются стримером</p>
+      <div class="rate-row"><div class="rate-num n1">01</div><div class="rate-name">Сообщение в чате<small>каждое живое сообщение</small></div><div class="rate-val">+2 🪙</div></div>
+      <div class="rate-row"><div class="rate-num n2">02</div><div class="rate-name">Клип с момента<small>любой клип со стрима</small></div><div class="rate-val">+50 🪙</div></div>
+      <div class="rate-row"><div class="rate-num n3">03</div><div class="rate-name">Час в онлайне<small>за каждый час просмотра</small></div><div class="rate-val">+20 🪙</div></div>
+      <div class="rate-row"><div class="rate-num n4">04</div><div class="rate-name">Первый вход за день<small>бонус за начало дня</small></div><div class="rate-val">+10 🪙</div></div>
+      <div class="rate-row" style="border-bottom:none"><div class="rate-num n5">05</div><div class="rate-name">Серия 7 дней подряд<small>награда за верность</small></div><div class="rate-val">+100 🪙</div></div>
+    </div>
+
+    <div class="srow" style="margin-top:24px">
+      <div class="kicker" style="margin-bottom:8px">📌 Правила</div>
+      <p class="muted" style="font-size:13.5px">Спам и флуд не считаются. Клипы должны быть от стрима. Заказы подтверждаются стримером. Все начисления попадают в историю транзакций — всё честно и прозрачно.</p>
+    </div>
+
+    <p class="foot-note">Курсы монеток настраиваются стримером в любой момент.</p>
+  </section>
+
+  <!-- ================= ПРОФИЛЬ ================= -->
+  <section class="page" id="tab-profile">
+    <div class="cover">
+      <div class="c-art2">✨</div>
+      <div class="c-art">🦊</div>
+    </div>
+    <div class="prof-head">
+      <div class="prof-av" id="avatar">Д</div>
+      <div class="prof-name">
+        <div class="kicker">Профиль зрителя</div>
+        <h2 id="profName">Демо-зритель</h2>
+      </div>
+      <button class="btn btn-white btn-sm js-login">Войти через Twitch</button>
+      <button class="btn btn-outline btn-sm js-logout" hidden>Выйти</button>
+    </div>
+    <div class="tag-row">
+      <div class="tag">🔥 Серия: <span id="tagDays">23</span> дней</div>
+      <div class="tag">⭐ В магазине с декабря 2026</div>
+      <div class="tag">💬 Ник можно поменять ниже</div>
+    </div>
+
+    <div style="padding:0 2px">
+      <input id="nickInput" maxlength="24" value="Демо-зритель"
+        style="width:100%; max-width:340px; border:1.5px solid var(--line); border-radius:13px; padding:12px 15px; font-weight:800; background:#fff; outline:none; margin-bottom:24px">
+
+      <div class="sec-label"><span class="idx">04 /</span><h2>Статистика</h2></div>
+      <p class="sec-sub">Прогресс до следующего уровня</p>
+      <div id="statsBox"></div>
+
+      <div class="sec-label" style="margin-top:32px"><span class="idx">05 /</span><h2>Мои заказы</h2></div>
+      <p class="sec-sub">История в хронологическом порядке</p>
+      <div class="tl" id="ordersList"></div>
+    </div>
+
+    <div style="margin-top:24px">
+      <button class="btn btn-white btn-sm" id="resetBtn">🔄 Сбросить демо-данные</button>
+    </div>
+    <p class="foot-note">Баланс и заказы в демо-режиме живут только в этом браузере.</p>
+  </section>
+
+</main>
+
+<!-- ================= КОРЗИНА ================= -->
+<div class="dim" id="dim"></div>
+<aside class="drawer" id="drawer" aria-label="Корзина">
+  <div class="drawer-head">
+    <h3>Корзина 🛒</h3>
+    <button class="icon-btn" id="cartClose">✕</button>
+  </div>
+  <div class="drawer-body" id="cartList"></div>
+  <div class="drawer-foot">
+    <label>Комментарий к заказам</label>
+    <textarea id="cartComment" placeholder="Например: игра — Portal 2, или ссылка на мем"></textarea>
+    <div class="total-row"><span>Итого</span><b id="cartTotal">🪙 0</b></div>
+    <button class="btn btn-violet btn-block" id="checkoutBtn">Оформить заказ 🎉</button>
+  </div>
+</aside>
+
+<!-- ================= ДИАЛОГ ВХОДА ================= -->
+<div class="dialog" id="loginDialog" role="dialog" aria-modal="true">
+  <h3>Вход через Twitch 💜</h3>
+  <p>Демо-режим: показываем, как это будет. Настоящий вход подключим, когда сайт переедет на сервер — тогда баланс привяжется к реальному аккаунту.</p>
+  <label>Твой ник на Twitch</label>
+  <input type="text" id="loginNick" maxlength="24" placeholder="Например: kisunya_twitch">
+  <div class="dialog-actions">
+    <button class="btn btn-white" id="loginCancel">Отмена</button>
+    <button class="btn btn-dark" id="loginConfirm">Войти →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var STORE_KEY = 'twitch_shop_demo_v1';
+
+  var CATALOG = [
+    { id:'game',     icon:'🎮', name:'Заказ игры на стрим',       desc:'Стример поиграет в игру, которую ты выберешь, прямо на стриме',      price:500,  cat:'games', accent:'violet'  },
+    { id:'boosty',   icon:'💜', name:'Игра на Бусти',             desc:'Стример купит игру — можно выбрать любую на Бусти',                  price:1000, cat:'games', accent:'sky'     },
+    { id:'meme',     icon:'😂', name:'Мем для мем-алерта',        desc:'Твой мем вылетит на стриме с алертом — все увидят',                  price:150,  cat:'memes', accent:'coral'   },
+    { id:'megameme', icon:'🌟', name:'Мега-мем + поздравление',   desc:'Мем-алерт с озвученным поздравлением — максимальный вайб',           price:350,  cat:'memes', accent:'sun'     },
+    { id:'movie',    icon:'🎬', name:'Заказ фильма / мультфильма', desc:'Фильм или мультфильм на вечер — посмотрим вместе на стриме',         price:400,  cat:'watch', accent:'emerald' },
+    { id:'series',   icon:'📺', name:'Заказ аниме / сериала',      desc:'Аниме или сериал — выбери, что будем смотреть на стриме',            price:450,  cat:'watch', accent:'sky'     },
+    { id:'chibi',    icon:'🎨', name:'Нарисовать чибика',         desc:'Милая чиби-версия твоего персонажа — нарисуем на стриме',            price:800,  cat:'art',   accent:'coral'   },
+    { id:'vsrato',   icon:'🎀', name:'Заказать всраторусика',     desc:'Иллюстрация на заказ — нарисуем всраторусика, детали обсудим',       price:1500, cat:'art',   accent:'violet'  }
+  ];
+
+  var SHELVES = [
+    { cat:'games', title:'🎮 Игры' },
+    { cat:'memes', title:'😂 Мемы' },
+    { cat:'watch', title:'🍿 Просмотр' },
+    { cat:'art',   title:'🎨 Арт' }
+  ];
+
+  var ART_BG = {
+    violet:  'linear-gradient(135deg,#e6dfff,#cdbdff)',
+    coral:   'linear-gradient(135deg,#ffe2d8,#ffc9b6)',
+    emerald: 'linear-gradient(135deg,#d3f3e6,#aee8d0)',
+    sun:     'linear-gradient(135deg,#ffedc2,#ffdd8e)',
+    sky:     'linear-gradient(135deg,#dcebff,#bcd7ff)'
+  };
+  var ACCENT_HEX = { violet:'#6c4dff', coral:'#ff6b4a', emerald:'#12b886', sun:'#ffb020', sky:'#3b82f6' };
+
+  function defaultState(){
+    return {
+      nickname: 'Демо-зритель',
+      loggedIn: false,
+      balance: 1250,
+      totalEarned: 2370,
+      stats: { messages: 412, clips: 17, hours: 96, days: 23 },
+      cart: [],
+      orders: [
+        { id: 1001, itemId:'meme',  icon:'😂', name:'Мем для мем-алерта',         price:150, date:'2026-11-28T19:30:00', status:'done', comment:'Кот в шляпе' },
+        { id: 1002, itemId:'movie', icon:'🎬', name:'Заказ фильма / мультфильма', price:400, date:'2026-12-01T21:10:00', status:'new',  comment:'Мой сосед Тоторо' }
+      ],
+      bonusDate: null
+    };
+  }
+
+  var state = load();
+  if (!state.cart) state.cart = [];
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && typeof parsed.balance === 'number') return parsed;
+      }
+    } catch(e){}
+    return defaultState();
+  }
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  function fmt(n){ return Number(n).toLocaleString('ru-RU'); }
+  function todayKey(){ return new Date().toISOString().slice(0,10); }
+
+  /* ---------- Анимация чисел ---------- */
+  var animTokens = {};
+  function animateNumber(el, to, key){
+    if (!el) return;
+    var from = parseInt(String(el.textContent).replace(/\s|\u00a0/g,''), 10) || 0;
+    if (from === to){ el.textContent = fmt(to); return; }
+    animTokens[key] = (animTokens[key] || 0) + 1;
+    var token = animTokens[key];
+    var start = null, dur = 500;
+    function step(t){
+      if (animTokens[key] !== token) return;
+      if (start === null) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      el.textContent = fmt(Math.round(from + (to - from) * p));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- Баннер ---------- */
+  var slideIdx = 0, slideTimer = null;
+  function setSlide(i){
+    var slides = document.querySelectorAll('.slide');
+    if (!slides.length) return;
+    slideIdx = ((i % slides.length) + slides.length) % slides.length;
+    for (var k = 0; k < slides.length; k++) slides[k].classList.toggle('active', k === slideIdx);
+    var dots = document.querySelectorAll('.b-dots .dot');
+    for (var d = 0; d < dots.length; d++) dots[d].classList.toggle('active', d === slideIdx);
+  }
+  function autoSlide(){
+    if (slideTimer) clearInterval(slideTimer);
+    slideTimer = setInterval(function(){ setSlide(slideIdx + 1); }, 5500);
+  }
+
+  /* ---------- Витрины ---------- */
+  function renderShelves(){
+    var box = document.getElementById('shelvesBox');
+    box.innerHTML = '';
+    SHELVES.forEach(function(sh){
+      var items = CATALOG.filter(function(i){ return i.cat === sh.cat; });
+      var wrap = document.createElement('div');
+      wrap.className = 'shelf';
+      var head = document.createElement('div');
+      head.className = 'shelf-head';
+      head.innerHTML = '<h3>' + sh.title + '</h3><span class="cnt">' + items.length + ' шт.</span>';
+      wrap.appendChild(head);
+      var row = document.createElement('div');
+      row.className = 'shelf-row';
+      items.forEach(function(item){
+        var inCart = state.cart.some(function(c){ return c.itemId === item.id; });
+        var tile = document.createElement('article');
+        tile.className = 'p-tile';
+        tile.innerHTML =
+          '<div class="p-art" style="background:' + ART_BG[item.accent] + '">' + item.icon + '</div>' +
+          '<div class="p-body">' +
+            '<h4>' + item.name + '</h4>' +
+            '<p class="p-desc">' + item.desc + '</p>' +
+            '<div class="p-foot">' +
+              '<div class="p-price">🪙 ' + fmt(item.price) + '<br><small>монеток</small></div>' +
+              '<button class="btn ' + (inCart ? 'btn-outline' : 'btn-dark') + ' btn-sm">' + (inCart ? '✓ В корзине' : 'В корзину') + '</button>' +
+            '</div>' +
+          '</div>';
+        tile.querySelector('button').addEventListener('click', function(){
+          if (inCart){ openDrawer(); return; }
+          addToCart(item);
+        });
+        row.appendChild(tile);
+      });
+      wrap.appendChild(row);
+      box.appendChild(wrap);
+    });
+  }
+
+  /* ---------- Корзина ---------- */
+  function addToCart(item){
+    state.cart.push({ itemId:item.id, icon:item.icon, name:item.name, price:item.price });
+    save();
+    renderShelves();
+    renderCart();
+    toast('«' + item.name + '» — в корзине 🛒', 'success');
+  }
+  function removeFromCart(id){
+    state.cart = state.cart.filter(function(c){ return c.itemId !== id; });
+    save();
+    renderShelves();
+    renderCart();
+  }
+  function cartTotal(){
+    var t = 0;
+    for (var i = 0; i < state.cart.length; i++) t += state.cart[i].price;
+    return t;
+  }
+  function renderCart(){
+    var badges = document.querySelectorAll('.cart-badge');
+    for (var b = 0; b < badges.length; b++){
+      badges[b].textContent = state.cart.length;
+      badges[b].hidden = state.cart.length === 0;
+    }
+    var box = document.getElementById('cartList');
+    box.innerHTML = '';
+    if (!state.cart.length){
+      box.innerHTML = '<div class="empty">Корзина пуста 🛒<br><span style="font-weight:600">Загляни на витрину!</span></div>';
+    } else {
+      state.cart.forEach(function(c){
+        var row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML =
+          '<div class="ci-ic">' + c.icon + '</div>' +
+          '<div class="ci-main"><div class="ci-name">' + c.name + '</div><div class="ci-price">🪙 ' + fmt(c.price) + '</div></div>' +
+          '<button class="ci-del" aria-label="Убрать">✕</button>';
+        row.querySelector('.ci-del').addEventListener('click', function(){ removeFromCart(c.itemId); });
+        box.appendChild(row);
+      });
+    }
+    document.getElementById('cartTotal').textContent = '🪙 ' + fmt(cartTotal());
+    document.getElementById('checkoutBtn').disabled = state.cart.length === 0;
+  }
+  function openDrawer(){
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('dim').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('dim').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function checkout(){
+    if (!state.cart.length) return;
+    var total = cartTotal();
+    if (state.balance < total){
+      toast('Не хватает монеток 😔 Заработай ещё на вкладке «Бонусы»', 'error');
+      return;
+    }
+    var comment = document.getElementById('cartComment').value.trim();
+    var now = new Date().toISOString();
+    var nextId = Date.now();
+    state.cart.forEach(function(c, i){
+      state.orders.unshift({
+        id: nextId + i, itemId: c.itemId, icon: c.icon, name: c.name, price: c.price,
+        date: now, status: 'new', comment: comment || ''
+      });
+    });
+    state.balance -= total;
+    state.cart = [];
+    document.getElementById('cartComment').value = '';
+    save();
+    renderAll();
+    closeDrawer();
+    burst();
+    toast('Заказ оформлен! 🎉 Скоро стример его увидит', 'success');
+  }
+
+  /* ---------- Профиль: статистика с прогрессом ---------- */
+  var MILES = {
+    messages: { next:500, label:'Сообщений', icon:'💬', color:'violet' },
+    clips:    { next:20,  label:'Клипов',     icon:'✂️', color:'coral' },
+    hours:    { next:100, label:'Часов онлайн', icon:'⏰', color:'emerald' },
+    days:     { next:30,  label:'Дней подряд',  icon:'🔥', color:'sun' }
+  };
+  function renderStats(){
+    var box = document.getElementById('statsBox');
+    box.innerHTML = '';
+    Object.keys(MILES).forEach(function(key){
+      var cfg = MILES[key];
+      var val = state.stats[key] || 0;
+      var pct = Math.min(100, Math.round(val / cfg.next * 100));
+      var left = Math.max(0, cfg.next - val);
+      var row = document.createElement('div');
+      row.className = 'srow';
+      row.innerHTML =
+        '<div class="srow-top">' +
+          '<div class="srow-name"><div class="ic" style="background:' + ART_BG[cfg.color] + '">' + cfg.icon + '</div>' + cfg.label + '</div>' +
+          '<div class="srow-val">' + fmt(val) + '</div>' +
+        '</div>' +
+        '<div class="bar"><i style="width:' + pct + '%; background:' + ACCENT_HEX[cfg.color] + '"></i></div>' +
+        '<div class="srow-foot">' + (left > 0 ? 'ещё ' + fmt(left) + ' до следующего уровня (' + cfg.next + ')' : 'уровень достигнут! 🎉') + '</div>';
+      box.appendChild(row);
+    });
+    document.getElementById('streakTxt').textContent = state.stats.days;
+    document.getElementById('tagDays').textContent = state.stats.days;
+  }
+
+  /* ---------- Заказы-таймлайн ---------- */
+  function renderOrders(){
+    var box = document.getElementById('ordersList');
+    var orders = state.orders || [];
+    box.innerHTML = '';
+    if (!orders.length){
+      box.innerHTML = '<div class="empty" style="margin-left:-28px">Заказов пока нет — загляни на витрину 🛍</div>';
+      return;
+    }
+    orders.forEach(function(o){
+      var d = new Date(o.date);
+      var dateStr = isNaN(d) ? '' : d.toLocaleDateString('ru-RU', { day:'numeric', month:'long' });
+      var statusMap = {
+        'new':   { cls:'new',   txt:'в обработке' },
+        'done':  { cls:'done',  txt:'выполнен' },
+        'cancel':{ cls:'cancel', txt:'отклонён' }
+      };
+      var st = statusMap[o.status] || statusMap['new'];
+      var item = document.createElement('div');
+      item.className = 'tl-item' + (o.status === 'done' ? ' st-done' : '');
+      item.innerHTML =
+        '<div class="tl-top"><div class="tl-name">' + o.icon + ' ' + o.name + '<span class="st-pill ' + st.cls + '">' + st.txt + '</span></div>' +
+        '<div class="tl-date">' + dateStr + '</div></div>' +
+        (o.comment ? '<div class="tl-sub">' + o.comment + '</div>' : '') +
+        '<div class="tl-price">−' + fmt(o.price) + ' 🪙</div>';
+      box.appendChild(item);
+    });
+  }
+
+  /* ---------- Календарь недели ---------- */
+  function renderDays(){
+    var box = document.getElementById('daysStrip');
+    var names = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+    var jsDay = new Date().getDay();
+    var today = (jsDay + 6) % 7;
+    box.innerHTML = '';
+    for (var i = 0; i < 7; i++){
+      var el = document.createElement('div');
+      el.className = 'day' + (i < today ? ' done' : '') + (i === today ? ' today' : '');
+      el.innerHTML = '<span>' + names[i] + '</span><span class="d">' + (i < today ? '✓' : (i === today ? '•' : '○')) + '</span>';
+      box.appendChild(el);
+    }
+  }
+
+  /* ---------- Баланс и пользователь ---------- */
+  function renderBalance(){
+    animateNumber(document.getElementById('balanceTop'), state.balance, 'top');
+    animateNumber(document.getElementById('balanceSide'), state.balance, 'side');
+  }
+  function renderUser(){
+    var nick = state.nickname || 'Зритель';
+    var initial = nick.charAt(0).toUpperCase();
+    document.getElementById('profName').textContent = nick;
+    document.getElementById('avatar').textContent = initial;
+    document.getElementById('sideUser').hidden = !state.loggedIn;
+    document.getElementById('sideNm').textContent = nick;
+    document.getElementById('sideAv').textContent = initial;
+
+    var logins = document.querySelectorAll('.js-login');
+    for (var i = 0; i < logins.length; i++) logins[i].hidden = state.loggedIn;
+    var logouts = document.querySelectorAll('.js-logout');
+    for (var j = 0; j < logouts.length; j++) logouts[j].hidden = !state.loggedIn;
+    var mLogin = document.getElementById('mLogin');
+    if (mLogin) mLogin.hidden = state.loggedIn;
+    document.getElementById('nickInput').value = nick;
+  }
+  function renderBonus(){
+    var btn = document.getElementById('bonusBtn');
+    if (state.bonusDate === todayKey()){
+      btn.textContent = 'Уже забрано, приходи завтра 😉';
+      btn.disabled = true;
+    } else {
+      btn.textContent = 'Забрать бонус →';
+      btn.disabled = false;
+    }
+  }
+
+  function renderAll(){
+    renderBalance();
+    renderShelves();
+    renderCart();
+    renderStats();
+    renderOrders();
+    renderDays();
+    renderUser();
+    renderBonus();
+  }
+
+  /* ---------- Страницы ---------- */
+  function go(name){
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+    var target = document.getElementById('tab-' + name);
+    if (target) target.classList.add('active');
+    var btns = document.querySelectorAll('.navbtn');
+    for (var j = 0; j < btns.length; j++){
+      btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === name);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t.closest) return;
+    var tabEl = t.closest('[data-tab]');
+    if (tabEl){ go(tabEl.getAttribute('data-tab')); return; }
+    var scrollEl = t.closest('[data-scroll]');
+    if (scrollEl){
+      var target = document.getElementById(scrollEl.getAttribute('data-scroll'));
+      if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  });
+
+  /* ---------- Вход через Twitch (демо) ---------- */
+  function openLogin(){
+    document.getElementById('loginNick').value = (state.nickname && state.nickname !== 'Демо-зритель') ? state.nickname : '';
+    document.getElementById('loginDialog').classList.add('open');
+    document.getElementById('dim').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLogin(){
+    document.getElementById('loginDialog').classList.remove('open');
+    if (!document.getElementById('drawer').classList.contains('open')) {
+      document.getElementById('dim').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  var loginBtns = document.querySelectorAll('.js-login');
+  for (var li = 0; li < loginBtns.length; li++) loginBtns[li].addEventListener('click', openLogin);
+  document.getElementById('loginCancel').addEventListener('click', closeLogin);
+  document.getElementById('loginConfirm').addEventListener('click', function(){
+    var nick = document.getElementById('loginNick').value.trim();
+    state.nickname = nick || 'Зритель';
+    state.loggedIn = true;
+    save();
+    renderAll();
+    closeLogin();
+    burst();
+    toast('С возвращением, ' + state.nickname + '! 🦊', 'success');
+  });
+  var logoutBtns = document.querySelectorAll('.js-logout');
+  for (var lo = 0; lo < logoutBtns.length; lo++) logoutBtns[lo].addEventListener('click', function(){
+    state.loggedIn = false;
+    save();
+    renderAll();
+    toast('Вы вышли из аккаунта 👋', 'success');
+  });
+
+  /* ---------- Корзина: события ---------- */
+  var cartBtns = document.querySelectorAll('.js-cart');
+  for (var ci = 0; ci < cartBtns.length; ci++) cartBtns[ci].addEventListener('click', openDrawer);
+  document.getElementById('cartClose').addEventListener('click', closeDrawer);
+  document.getElementById('dim').addEventListener('click', function(){
+    closeDrawer();
+    closeLogin();
+  });
+  document.getElementById('checkoutBtn').addEventListener('click', checkout);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ closeDrawer(); closeLogin(); }
+  });
+
+  /* ---------- Ник ---------- */
+  document.getElementById('nickInput').addEventListener('input', function(){
+    state.nickname = this.value.trim() || 'Зритель';
+    save();
+    renderUser();
+  });
+
+  /* ---------- Бонус ---------- */
+  document.getElementById('bonusBtn').addEventListener('click', function(){
+    if (state.bonusDate === todayKey()) return;
+    state.balance += 100;
+    state.totalEarned += 100;
+    state.bonusDate = todayKey();
+    save();
+    renderAll();
+    burst();
+    toast('Ежедневный бонус получен: +100 🪙', 'success');
+  });
+
+  /* ---------- Сброс ---------- */
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if (!window.confirm('Сбросить демо-данные до начальных?')) return;
+    state = defaultState();
+    save();
+    renderAll();
+    toast('Демо-данные сброшены 🔄', 'success');
+  });
+
+  /* ---------- Тост и конфетти ---------- */
+  var toastTimer = null;
+  function toast(msg, type){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + (type || 'success');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.className = 'toast'; }, 2900);
+  }
+  function burst(){
+    var colors = ['#6c4dff','#ff6b4a','#12b886','#ffb020','#3b82f6','#ff8fb1'];
+    for (var i = 0; i < 26; i++){
+      var s = document.createElement('span');
+      s.className = 'confetti';
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.background = colors[i % colors.length];
+      s.style.animationDelay = (Math.random() * 0.35) + 's';
+      document.body.appendChild(s);
+      (function(node){ setTimeout(function(){ if (node.parentNode) node.parentNode.removeChild(node); }, 2000); })(s);
+    }
+  }
+
+  /* ---------- Старт ---------- */
+  renderAll();
+  autoSlide();
+  var banner = document.getElementById('banner');
+  banner.addEventListener('mouseenter', function(){ if (slideTimer) clearInterval(slideTimer); });
+  banner.addEventListener('mouseleave', autoSlide);
+  document.getElementById('bPrev').addEventListener('click', function(){ setSlide(slideIdx - 1); autoSlide(); });
+  document.getElementById('bNext').addEventListener('click', function(){ setSlide(slideIdx + 1); autoSlide(); });
+  var dots = document.querySelectorAll('.b-dots .dot');
+  for (var di = 0; di < dots.length; di++){
+    (function(idx){ dots[idx].addEventListener('click', function(){ setSlide(idx); autoSlide(); }); })(di);
+  }
+})();
+</script>
+</body>
+</html>
