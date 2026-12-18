@@ -16,7 +16,7 @@
  */
 
 var LAVKA = {
-  VERSION: '2.0.0',
+  VERSION: '3.0.0',
   DEFAULT_SPREADSHEET_ID: '1STqysAqQ9rt5weMD57CLxmxkGabGLnfCVcTizRtOlX8',
   DEFAULT_REDIRECT_URIS: ['https://yammytanuki.github.io/VT/', 'http://localhost:8000/'],
   SESSION_DAYS: 30,
@@ -27,6 +27,7 @@ var LAVKA = {
   USERS_HEADERS: ['ключ', 'twitch_id', 'ник', 'баланс', 'всего_заработано', 'всего_потрачено', 'дата_регистрации', 'статус'],
   ACCESS_HEADERS: ['login', 'ник', 'user_key', 'pass_hash', 'salt', 'twitch_id', 'создано', 'ошибок_входа', 'блокировка_до'],
   SESSIONS_HEADERS: ['token_hash', 'user_key', 'создана', 'истекает', 'отозвана', 'способ'],
+  DRAFTS_HEADERS: ['request_id', 'user_key', 'twitch_id', 'ник', 'sku', 'expected_price', 'memes', 'details', 'contact', 'state', 'submitted', 'generation', 'создано', 'обновлено'],
   ORDERS_HEADERS: ['id_заказа', 'дата', 'twitch_id', 'ник', 'id_товара', 'название', 'цена', 'детали', 'статус', 'ответ_модератора', 'дата_выполнения'],
   TRANSACTIONS_HEADERS: ['id', 'дата', 'twitch_id', 'ник', 'тип', 'монеты', 'причина', 'баланс_после', 'кто_выполнил'],
   CATALOG_HEADERS: ['id', 'Название', 'Категория', 'Пумпоны', 'Рубли', 'Описание', 'Лимит', 'Иконка']
@@ -60,6 +61,23 @@ function doPost(e) {
       case 'setPassword': return json_(withLock_(function () { return setPassword_(body); }));
       case 'twitchBegin': return json_(twitchBegin_(body));
       case 'twitchCallback': return json_(withLock_(function () { return twitchCallback_(body); }));
+      case 'pumponDraftCurrent': return json_(withLock_(function () { return pumponDraftCurrent_(body); }));
+      case 'pumponDraftPrepare': return json_(withLock_(function () { return pumponDraftPrepare_(body); }));
+      case 'pumponDraftSubmit': return json_(withLock_(function () { return pumponDraftSubmit_(body); }));
+      case 'pumponDraftResolve': return json_(withLock_(function () { return pumponDraftResolve_(body); }));
+      case 'rubReserve': return json_(withLock_(function () { return rubReserve_(body); }));
+      case 'rubNotify': return json_(withLock_(function () { return rubNotify_(body); }));
+      case 'rubPending': return json_(rubPending_(body));
+      case 'ideaSubmit': return json_(withLock_(function () { return ideaSubmit_(body); }));
+      case 'adminDashboard':
+      case 'adminHistory':
+      case 'adminSetPrice':
+      case 'adminSetAvailability':
+      case 'adminPumponOrders':
+      case 'adminPumponTransition':
+      case 'adminRubTransition':
+      case 'adminIdeaTransition':
+        return json_(fail_('admin_off', 'Админка ещё не подключена — заказы отмечаются функциями markOrderDone/markOrderCancelled.'));
       case 'createOrder': return json_(withLock_(function () { return createOrder_(body); }));
       default: return json_(fail_('unknown_action', 'Неизвестное действие API.'));
     }
@@ -88,6 +106,7 @@ function setupLavka_() {
   ensureSheet_('Доступ', LAVKA.ACCESS_HEADERS, authBook_());
   ensureSheet_('Сессии', LAVKA.SESSIONS_HEADERS, authBook_());
   ensureSheet_('Заказы', LAVKA.ORDERS_HEADERS);
+  ensureSheet_('Черновики', LAVKA.DRAFTS_HEADERS);
   ensureSheet_('Транзакции', LAVKA.TRANSACTIONS_HEADERS);
   ensureSheet_('Каталог', LAVKA.CATALOG_HEADERS);
 
@@ -96,7 +115,7 @@ function setupLavka_() {
     spreadsheetId: prop_('SPREADSHEET_ID'),
     separateAuthBook: Boolean(prop_('AUTH_SPREADSHEET_ID')),
     redirectUris: allowedRedirects_(),
-    scripts: ['Пользователи', 'Доступ', 'Сессии', 'Заказы', 'Транзакции', 'Каталог'],
+    scripts: ['Пользователи', 'Доступ', 'Сессии', 'Заказы', 'Черновики', 'Транзакции', 'Каталог'],
     telegramReady: hasTelegram_(),
     twitchReady: hasTwitch_()
   };
@@ -113,15 +132,37 @@ function ping_() {
     version: LAVKA.VERSION,
     telegram: hasTelegram_(),
     twitch: hasTwitch_(),
+    // флаги, которые ждёт витрина от 17.12
+    oauthReady: hasTwitch_(),
+    pumponOrdersReady: true,
+    rubOrdersReady: hasTelegram_(),
+    availabilityReady: false,
+    memeAvailable: true,
+    devMock: false,
     time: new Date().toISOString()
   };
 }
 
 function publicCatalog_() {
-  var out = { ok: true, items: [], settings: {} };
+  var out = shopCatalog_();
+  out.settings = catalogSettings_();
+  return out;
+}
+
+function catalogSettings_() {
+  return {
+    donationUrl: settings_()['ссылка_доната'] || '',
+    telegram: prop_('ADMIN_TELEGRAM'),
+    channel: settings_()['канал'] || 'https://www.twitch.tv/yammytanuki'
+  };
+}
+
+/** Каталог в «моём» формате (id/название/цены/лимит) — из листа «Каталог». */
+function catalogMine_() {
+  var items = [];
   try {
     var table = readTable_('Каталог', LAVKA.CATALOG_HEADERS);
-    out.items = table.rows.map(function (r) {
+    items = table.rows.map(function (r) {
       var o = r.row;
       var item = {
         id: str_(o['id']),
@@ -147,14 +188,9 @@ function publicCatalog_() {
       return item;
     }).filter(function (it) { return it.id && it.name; });
   } catch (err) {
-    out.items = [];
+    items = [];
   }
-  out.settings = {
-    donationUrl: settings_()['ссылка_доната'] || '',
-    telegram: prop_('ADMIN_TELEGRAM'),
-    channel: settings_()['канал'] || 'https://www.twitch.tv/yammytanuki'
-  };
-  return out;
+  return items;
 }
 
 function serverError_(err) {
@@ -609,7 +645,10 @@ function me_(body) {
   if (!key) return fail_('unauthorized', 'Сессия истекла — войди заново.');
   var found = findUserByKey_(key);
   if (!found.rec) return fail_('unauthorized', 'Профиль не найден.');
-  return { ok: true, user: withOrders_(userPublic_(found.rec.row), key) };
+  var orders = ordersOfKey_(key, 20);
+  var user = shopUser_(found.rec.row);
+  user.orders = orders;
+  return { ok: true, user: user, orders: orders };
 }
 
 function withOrders_(user, key) {
@@ -656,8 +695,8 @@ function priceFor_(item, amount) {
 }
 
 function catalogItem_(id) {
-  var cat = publicCatalog_();
-  for (var i = 0; i < cat.items.length; i++) if (cat.items[i].id === id) return cat.items[i];
+  var items = catalogMine_();
+  for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
   return null;
 }
 
@@ -876,6 +915,494 @@ function markOrderCancelled(code, reason) {
   return true;
 }
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  API для новой витрины «Лавка Пумпон» (index.html от 17.12)
+//  Протокол: черновик → подтверждение (пумпоны), резерв → оповещение (рубли).
+// ═══════════════════════════════════════════════════════════════════════════
+
+var SKU_ORDER = ['minitarot', 'movie', 'anime', 'hentai', 'game', 'boosty', 'souls',
+  'tarot', 'idea', 'stream12', 'chibi', 'bigtarot', 'vsrato'];
+
+var RUB_OPEN = 'ожидает оплаты';
+var RUB_SENT = 'ожидает проверки · уведомление отправлено';
+var RUB_NOTSENT = 'ожидает проверки · уведомление не отправлено';
+
+/** Каталог в том виде, в каком его ждёт новая витрина: 13 позиций без мем-пакета. */
+function shopPrices_() {
+  var mine = catalogMine_();
+  var byId = {};
+  mine.forEach(function (it) { byId[it.id] = it; });
+  var items = [];
+  SKU_ORDER.forEach(function (sku) {
+    var it = byId[sku];
+    if (!it) return;
+    items.push({
+      sku: sku,
+      pP: Math.max(0, Math.round(num_(it.pompons))),
+      pR: Math.max(0, Math.round(num_(it.rubles))),
+      available: true
+    });
+  });
+  return items;
+}
+
+function shopCatalog_() {
+  return {
+    ok: true,
+    items: shopPrices_(),
+    availabilityReady: false,
+    memeAvailable: true,
+    meme: memPrice_(),
+    mine: catalogMine_(),
+    time: new Date().toISOString()
+  };
+}
+
+/** Данные награды из листа «Каталог» (включая мем-пакет, у которого цена плавающая). */
+function skuMeta_(sku) {
+  var items = catalogMine_();
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    if (it.id !== sku) continue;
+    return { sku: sku, name: it.name, pP: num_(it.pompons), pR: num_(it.rubles), meme: it.kind === 'meme', limit: it.limit || '' };
+  }
+  return null;
+}
+
+function shopItem_(sku) {
+  var items = shopPrices_();
+  for (var i = 0; i < items.length; i++) if (items[i].sku === sku) return items[i];
+  return null;
+}
+
+function shopUser_(row) {
+  var u = userPublic_(row);
+  return {
+    nick: u.nick,
+    login: normLogin_(str_(row['ник']) || u.nick),
+    twitchId: str_(row['twitch_id']),
+    balance: num_(u.balance),
+    earned: num_(u.earned),
+    spent: num_(u.spent),
+    isAdmin: false,
+    auth: 'twitch',
+    orders: u.orders || []
+  };
+}
+
+// ─────────────────────────── черновики (пумпоны) ───────────────────────────
+
+function draftsTable_() {
+  return ensureHeaders_(readTable_('Черновики', LAVKA.DRAFTS_HEADERS), LAVKA.DRAFTS_HEADERS);
+}
+
+function draftOf_(table, requestId) {
+  return findRow_(table, function (r) { return str_(r['request_id']) === requestId; });
+}
+
+function openDraftOf_(table, key) {
+  return findRow_(table, function (r) {
+    return str_(r['user_key']) === key && str_(r['state']) === 'открыт';
+  });
+}
+
+function draftOut_(row) {
+  return {
+    requestId: str_(row['request_id']),
+    sku: str_(row['sku']),
+    expectedPrice: num_(row['expected_price']),
+    memes: num_(row['memes']),
+    details: str_(row['details']),
+    state: str_(row['state']),
+    submitted: str_(row['submitted']) === 'да' || row['submitted'] === true,
+    generation: num_(row['generation'])
+  };
+}
+
+function pumponGeneration_(table, key) {
+  var n = 0;
+  table.rows.forEach(function (r) { if (str_(r.row['user_key']) === key) n++; });
+  return n;
+}
+
+function pumponDraftCurrent_(body) {
+  var key = sessionKey_(body.token);
+  if (!key) return fail_('unauthorized', 'Сессия истекла — войди заново.');
+  var table = draftsTable_();
+  var open = openDraftOf_(table, key);
+  return {
+    ok: true,
+    draft: open ? draftOut_(open.row) : null,
+    generation: pumponGeneration_(table, key),
+    pumponOrdersReady: true
+  };
+}
+
+function pumponDraftPrepare_(body) {
+  var key = sessionKey_(body.token);
+  if (!key) return fail_('unauthorized', 'Сессия истекла — войди заново.');
+  var found = findUserByKey_(key);
+  if (!found.rec) return fail_('unauthorized', 'Профиль не найден.');
+  var user = shopUser_(found.rec.row);
+
+  var requestId = str_(body.requestId);
+  if (!/^[a-f0-9]{32}$/.test(requestId)) return fail_('bad_request', 'Обнови страницу и попробуй снова.');
+  var table = draftsTable_();
+
+  var same = draftOf_(table, requestId);
+  if (same) return { ok: true, draft: draftOut_(same.row) };
+
+  var open = openDraftOf_(table, key);
+  if (open) return fail_('draft_exists', 'У тебя уже есть подготовленный заказ — проверь его в профиле.');
+
+  var generation = num_(body.generation);
+  if (generation !== pumponGeneration_(table, key)) {
+    return fail_('draft_stale', 'Заказ устарел — обнови профиль и оформи заново.');
+  }
+
+  var meta = skuMeta_(str_(body.sku));
+  if (!meta) return fail_('bad_item', 'Такой награды нет в каталоге — обнови страницу.');
+  if (meta.sku === 'idea') return fail_('bad_item', 'Идея отправляется бесплатно, отдельной кнопкой.');
+
+  var price = meta.pP;
+  var memes = 0;
+  var details = cleanText_(body.details, 300);
+  if (meta.meme) {
+    memes = Math.round(num_(body.memes));
+    var m = memPrice_();
+    if (memes < m.min || memes > m.max || memes % m.step !== 0) {
+      return fail_('bad_request', 'Выбери от ' + m.min + ' до ' + m.max + ' мемов, шаг ' + m.step + '.');
+    }
+    price = memePriceFor_(memes);
+  }
+  if (!(price > 0)) return fail_('bad_item', 'У этой награды нет цены в пумпонах.');
+
+  var expected = num_(body.expectedPrice);
+  if (expected !== price) {
+    return fail_('price_changed', 'Цена изменилась: сейчас ✦ ' + price + '. Обнови окно заказа.');
+  }
+
+  // лимиты («Всратусик — 1 заказ в месяц» и подобные)
+  if (meta.limit && limitUsed_(key, meta.sku)) {
+    return fail_('limit_reached', 'Эта награда — не чаще одного раза в месяц. Попробуй позже ✦');
+  }
+  if (user.balance < price) {
+    return fail_('not_enough', 'Не хватает ✦ ' + (price - user.balance) + ' пумпонов.');
+  }
+
+  var now = new Date();
+  var row = {
+    'request_id': requestId,
+    'user_key': key,
+    'twitch_id': user.twitchId,
+    'ник': user.nick,
+    'sku': meta.sku,
+    'expected_price': price,
+    'memes': memes,
+    'details': details,
+    'contact': cleanText_(body.contact, 50),
+    'state': 'открыт',
+    'submitted': 'нет',
+    'generation': generation,
+    'создано': now,
+    'обновлено': now
+  };
+  appendByHeaders_(table, row);
+  return { ok: true, draft: draftOut_(row) };
+}
+
+function pumponDraftSubmit_(body) {
+  var key = sessionKey_(body.token);
+  if (!key) return fail_('unauthorized', 'Сессия истекла — войди заново.');
+  var requestId = str_(body.requestId);
+  var table = draftsTable_();
+  var rec = draftOf_(table, requestId);
+  if (!rec) return fail_('draft_missing', 'Черновик не найден — проверь заказ в профиле.');
+  if (str_(rec.row['user_key']) !== key) return fail_('unauthorized', 'Это чужой заказ.');
+  var draft = draftOut_(rec.row);
+  if (draft.submitted || draft.state === 'завершён') {
+    var f0 = findUserByKey_(key);
+    return { ok: true, id: requestId, balance: num_(f0.rec ? f0.rec.row['баланс'] : 0), draft: draft, already: true };
+  }
+  if (draft.state !== 'открыт') return fail_('draft_closed', 'Черновик уже закрыт.');
+
+  var found = findUserByKey_(key);
+  if (!found.rec) return fail_('unauthorized', 'Профиль не найден.');
+  var user = shopUser_(found.rec.row);
+  var price = draft.expectedPrice;
+  if (user.balance < price) return fail_('not_enough', 'Не хватает ✦ ' + (price - user.balance) + ' пумпонов.');
+
+  var item = shopItem_(draft.sku);
+  var name = itemName_(draft.sku);
+  var now = new Date();
+  var orderId = 'LP-' + randomHex_(6).toUpperCase();
+  var orderTable = readTable_('Заказы', LAVKA.ORDERS_HEADERS);
+  appendByHeaders_(orderTable, {
+    'id_заказа': orderId,
+    'дата': now,
+    'twitch_id': user.twitchId,
+    'ник': user.nick,
+    'id_товара': draft.sku,
+    'название': name + (draft.memes ? ' · ' + draft.memes + ' шт.' : ''),
+    'цена': '✦ ' + price,
+    'детали': draft.details,
+    'статус': 'новый',
+    'ответ_модератора': '',
+    'дата_выполнения': ''
+  });
+
+  var newBalance = user.balance - price;
+  updateRow_(found.table, found.rec.index, {
+    'баланс': newBalance,
+    'всего_потрачено': num_(found.rec.row['всего_потрачено']) + price
+  });
+  appendByHeaders_(readTable_('Транзакции', LAVKA.TRANSACTIONS_HEADERS), {
+    'id': 'TX-' + orderId.slice(3),
+    'дата': now,
+    'twitch_id': user.twitchId,
+    'ник': user.nick,
+    'тип': 'списание',
+    'монеты': -price,
+    'причина': 'Заказ ' + orderId + ' · ' + name,
+    'баланс_после': newBalance,
+    'кто_выполнил': 'сайт'
+  });
+
+  updateRow_(table, rec.index, { 'state': 'завершён', 'submitted': 'да', 'обновлено': now });
+
+  notifyTelegram_('✦ Новый заказ за пумпоны\nкод: ' + orderId +
+    '\nник: ' + user.nick +
+    '\nнаграда: ' + name + (draft.memes ? ' · ' + draft.memes + ' шт.' : '') +
+    '\nоплата: ✦ ' + price + ' (остаток ✦ ' + newBalance + ')' +
+    (draft.details ? '\nпожелание: ' + draft.details : '') +
+    (draft.contact ? '\nTelegram: @' + draft.contact.replace(/^@/, '') : '') +
+    '\nкод черновика: ' + requestId);
+
+  return { ok: true, id: requestId, orderId: orderId, balance: newBalance, draft: { requestId: requestId, state: 'завершён', submitted: true, expectedPrice: price, sku: draft.sku, memes: draft.memes, details: draft.details } };
+}
+
+function pumponDraftResolve_(body) {
+  var key = sessionKey_(body.token);
+  if (!key) return fail_('unauthorized', 'Сессия истекла — войди заново.');
+  var table = draftsTable_();
+  var rec = draftOf_(table, str_(body.requestId));
+  if (!rec) return fail_('draft_missing', 'Черновик не найден.');
+  if (str_(rec.row['user_key']) !== key) return fail_('unauthorized', 'Это чужой заказ.');
+  var draft = draftOut_(rec.row);
+  var type = str_(body.type) || 'cancel';
+  if (type === 'ack') {
+    if (!draft.submitted) return fail_('bad_request', 'Этот черновик не был подтверждён.');
+    return { ok: true, state: 'завершён' };
+  }
+  if (draft.submitted) return fail_('draft_submitted', 'Заказ уже принят — отменить его может только хозяйка.');
+  updateRow_(table, rec.index, { 'state': 'отменён', 'обновлено': new Date() });
+  return { ok: true, state: 'отменён' };
+}
+
+// ─────────────────────────── заказы за рубли ───────────────────────────
+
+function rubPriceFor_(sku, memes) {
+  var meta = skuMeta_(sku);
+  if (!meta) return null;
+  if (meta.meme) {
+    var m = memPrice_();
+    var n = Math.round(num_(memes));
+    if (n < m.min || n > m.max || n % m.step !== 0) return null;
+    return { rubles: memePriceFor_(n, true), amount: n, name: meta.name };
+  }
+  return { rubles: meta.pR, amount: 0, name: meta.name };
+}
+
+function rubOrderOf_(requestId) {
+  var table = readTable_('Заказы', LAVKA.ORDERS_HEADERS);
+  var rec = findRow_(table, function (r) { return str_(r['id_заказа']) === requestId; });
+  return { table: table, rec: rec };
+}
+
+function rubReserve_(body) {
+  var key = sessionKey_(body.token);
+  if (!key) return fail_('unauthorized', 'Войди через Twitch, чтобы подготовить заказ.');
+  var found = findUserByKey_(key);
+  if (!found.rec) return fail_('unauthorized', 'Профиль не найден.');
+  var user = shopUser_(found.rec.row);
+
+  var requestId = str_(body.requestId);
+  if (!/^LP-[a-f0-9]{24}$/.test(requestId)) return fail_('bad_request', 'Не удалось создать номер заказа. Обнови страницу.');
+  var sku = str_(body.sku);
+  if (sku === 'idea') return fail_('bad_item', 'Идея отправляется бесплатно.');
+
+  var pricing = rubPriceFor_(sku, body.memes);
+  if (!pricing) return fail_('bad_request', 'Такой награды нет в каталоге или неверное количество мемов.');
+  if (!(pricing.rubles > 0)) return fail_('bad_item', 'У этой награды нет цены в рублях.');
+
+  var existing = rubOrderOf_(requestId);
+  if (existing.rec) {
+    if (str_(existing.rec.row['twitch_id']) !== user.twitchId) return fail_('unauthorized', 'Это чужой заказ.');
+    return { ok: true, id: requestId, price: pricing.rubles, status: str_(existing.rec.row['статус']) };
+  }
+
+  var expected = num_(body.expectedPrice);
+  if (expected !== pricing.rubles) {
+    return fail_('price_changed', 'Цена изменилась: сейчас ' + pricing.rubles + ' ₽. Обнови окно заказа.');
+  }
+
+  var limit = limitOf_(sku);
+  if (limit && limitUsed_(key, sku)) {
+    return fail_('limit_reached', 'Эта награда — не чаще одного раза в месяц. Попробуй позже ✦');
+  }
+
+  var details = cleanText_(body.details, 300);
+  var contact = cleanText_(body.contact, 50);
+  appendByHeaders_(existing.table, {
+    'id_заказа': requestId,
+    'дата': new Date(),
+    'twitch_id': user.twitchId,
+    'ник': user.nick,
+    'id_товара': sku,
+    'название': pricing.name + (pricing.amount ? ' · ' + pricing.amount + ' шт.' : ''),
+    'цена': pricing.rubles + ' ₽',
+    'детали': details + (contact ? (details ? ' · ' : '') + 'Telegram: ' + contact : ''),
+    'статус': RUB_OPEN,
+    'ответ_модератора': '',
+    'дата_выполнения': ''
+  });
+  return { ok: true, id: requestId, price: pricing.rubles, status: RUB_OPEN };
+}
+
+function rubNotify_(body) {
+  var key = sessionKey_(body.token);
+  if (!key) return fail_('unauthorized', 'Сессия истекла — войди заново.');
+  var found = findUserByKey_(key);
+  if (!found.rec) return fail_('unauthorized', 'Профиль не найден.');
+  var user = shopUser_(found.rec.row);
+  var requestId = str_(body.requestId);
+  var order = rubOrderOf_(requestId);
+  if (!order.rec) return fail_('order_missing', 'Заказ не найден — проверь список в профиле.');
+  if (str_(order.rec.row['twitch_id']) !== user.twitchId) return fail_('unauthorized', 'Это чужой заказ.');
+
+  var status = str_(order.rec.row['статус']);
+  if (status === RUB_SENT || /^оплачен|выполнен/i.test(status)) {
+    return { ok: true, id: requestId, status: status, already: true };
+  }
+  if (status !== RUB_OPEN && status !== RUB_NOTSENT) {
+    return fail_('order_closed', 'Этот заказ уже закрыт.');
+  }
+
+  var sent = notifyTelegram_('💰 Зритель сообщил об оплате\nкод: ' + requestId +
+    '\nник: ' + user.nick +
+    '\nнаграда: ' + str_(order.rec.row['название']) +
+    '\nсумма: ' + str_(order.rec.row['цена']) +
+    (str_(order.rec.row['детали']) ? '\nдетали: ' + str_(order.rec.row['детали']) : '') +
+    '\nПроверь перевод и отметь заказ: markOrderDone(\'' + requestId + '\')');
+  var next = sent ? RUB_SENT : RUB_NOTSENT;
+  updateRow_(order.table, order.rec.index, { 'статус': next });
+  return { ok: true, id: requestId, status: next, notified: sent };
+}
+
+function rubPending_(body) {
+  var key = sessionKey_(body.token);
+  if (!key) return fail_('unauthorized', 'Сессия истекла — войди заново.');
+  var found = findUserByKey_(key);
+  if (!found.rec) return fail_('unauthorized', 'Профиль не найден.');
+  var twitchId = str_(found.rec.row['twitch_id']);
+  var nick = normLogin_(str_(found.rec.row['ник']));
+  var table = readTable_('Заказы', LAVKA.ORDERS_HEADERS);
+  var out = [];
+  table.rows.forEach(function (r) {
+    var o = r.row;
+    var id = str_(o['id_заказа']);
+    if (!/^LP-[a-f0-9]{24}$/.test(id)) return;
+    var status = str_(o['статус']);
+    if (status !== RUB_OPEN && status !== RUB_NOTSENT) return;
+    var owner = twitchId ? str_(o['twitch_id']) === twitchId : normLogin_(str_(o['ник'])) === nick;
+    if (!owner) return;
+    out.push({ id: id, title: str_(o['название']), price: str_(o['цена']), date: o['дата'], status: status });
+  });
+  return { ok: true, orders: out.slice(-50).reverse(), hasMore: out.length > 50 };
+}
+
+// ─────────────────────────── идеи ───────────────────────────
+
+function ideaSubmit_(body) {
+  var key = sessionKey_(body.token);
+  if (!key) return fail_('unauthorized', 'Войди через Twitch, чтобы отправить идею.');
+  var found = findUserByKey_(key);
+  if (!found.rec) return fail_('unauthorized', 'Профиль не найден.');
+  var user = shopUser_(found.rec.row);
+  var requestId = str_(body.requestId);
+  if (!/^LI-[a-f0-9]{24}$/.test(requestId)) return fail_('bad_request', 'Не удалось создать номер идеи. Обнови страницу.');
+  var details = cleanText_(body.details, 300);
+  if (!details) return fail_('bad_request', 'Напиши свою идею ✨');
+
+  var order = rubOrderOf_(requestId);
+  if (order.rec) return { ok: true, id: requestId, already: true };
+
+  var contact = cleanText_(body.contact, 50);
+  appendByHeaders_(order.table, {
+    'id_заказа': requestId,
+    'дата': new Date(),
+    'twitch_id': user.twitchId,
+    'ник': user.nick,
+    'id_товара': 'idea',
+    'название': 'Идея от зрителя',
+    'цена': '0',
+    'детали': details + (contact ? ' · Telegram: ' + contact : ''),
+    'статус': 'идея · новая',
+    'ответ_модератора': '',
+    'дата_выполнения': ''
+  });
+  notifyTelegram_('💡 Новая идея от ' + user.nick + '\n' + details +
+    (contact ? '\nTelegram: @' + contact.replace(/^@/, '') : '') + '\n#' + requestId);
+  return { ok: true, id: requestId };
+}
+
+// ─────────────────────────── общие мелочи ───────────────────────────
+
+function cleanText_(v, max) {
+  return String(v == null ? '' : v).replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 300);
+}
+
+function itemName_(sku) {
+  var mine = catalogMine_();
+  for (var i = 0; i < mine.length; i++) if (mine[i].id === sku) return mine[i].name;
+  return sku;
+}
+
+function limitOf_(sku) {
+  var mine = catalogMine_();
+  for (var i = 0; i < mine.length; i++) if (mine[i].id === sku) return mine[i].limit || '';
+  return '';
+}
+
+/** Уже заказывал эту награду за последние 30 дней? */
+function limitUsed_(key, sku) {
+  var found = findUserByKey_(key);
+  if (!found.rec) return false;
+  var twitchId = str_(found.rec.row['twitch_id']);
+  var nick = normLogin_(str_(found.rec.row['ник']));
+  var table = readTable_('Заказы', LAVKA.ORDERS_HEADERS);
+  var monthAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  return table.rows.some(function (r) {
+    var o = r.row;
+    if (str_(o['id_товара']) !== sku) return false;
+    if (/отмен|идея/i.test(str_(o['статус']))) return false;
+    var owner = twitchId ? str_(o['twitch_id']) === twitchId : normLogin_(str_(o['ник'])) === nick;
+    if (!owner) return false;
+    var d = new Date(o['дата']).getTime();
+    return !isNaN(d) && d > monthAgo;
+  });
+}
+
+/** Цена мем-пакета в пумпонах (rubles=false) или рублях (rubles=true). */
+function memePriceFor_(n, rubles) {
+  var m = memPrice_();
+  var t = (n - m.min) / (m.max - m.min || 1);
+  var from = rubles ? m.rublesMin : m.pomponsMin;
+  var to = rubles ? m.rublesMax : m.pomponsMax;
+  return Math.round(from + (to - from) * t);
+}
+
 // ─────────────────────────── Twitch OAuth ───────────────────────────
 
 function allowedRedirects_() {
@@ -896,7 +1423,7 @@ function twitchBegin_(body) {
   if (allowedRedirects_().indexOf(redirectUri) === -1) {
     return fail_('bad_redirect', 'Этот адрес сайта не разрешён для Twitch-входа. Напиши хозяйке.');
   }
-  var challenge = str_(body.challenge);
+  var challenge = str_(body.codeChallenge || body.challenge);
   if (!challenge) return fail_('bad_challenge', 'Не получилось начать вход — обнови страницу.');
   var state = randomHex_(16);
   CacheService.getScriptCache().put('tw_state_' + state, JSON.stringify({ challenge: challenge, redirectUri: redirectUri }), LAVKA.STATE_TTL_SEC);
@@ -915,7 +1442,7 @@ function twitchCallback_(body) {
   var cached = state ? CacheService.getScriptCache().get('tw_state_' + state) : null;
   if (!cached) return fail_('bad_state', 'Ссылка входа устарела — попробуй войти ещё раз.');
   var ctx = JSON.parse(cached);
-  var verifier = str_(body.verifier);
+  var verifier = str_(body.codeVerifier || body.verifier);
   if (!/^[A-Za-z0-9._~-]{43,128}$/.test(verifier)) return fail_('bad_verifier', 'Не получилось проверить вход — попробуй ещё раз.');
   if (pkceChallenge_(verifier) !== ctx.challenge) return fail_('bad_verifier', 'Проверка входа не сошлась — попробуй ещё раз.');
 
@@ -957,7 +1484,10 @@ function twitchCallback_(body) {
 
   CacheService.getScriptCache().remove('tw_state_' + state);
   var token = createSession_(key, 'twitch');
-  return { ok: true, token: token, user: withOrders_(publicUser, key) };
+  var orders = ordersOfKey_(key, 20);
+  var shaped = shopUser_(findUserByKey_(key).rec ? findUserByKey_(key).rec.row : {});
+  shaped.orders = orders;
+  return { ok: true, token: token, user: shaped, orders: orders };
 }
 
 function twitchUserByLogin_(login) {
