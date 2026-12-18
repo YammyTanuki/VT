@@ -589,19 +589,13 @@ document.getElementById('authClose').onclick=()=>document.getElementById('authMo
 document.getElementById('authModal').onclick=e=>{if(e.target.id==='authModal')e.currentTarget.classList.remove('show')};
 
 function randUrlSafe_(len){const a=new Uint8Array(len);crypto.getRandomValues(a);return Array.from(a).map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,len*2)}
-async function pkcePair_(){
- const verifier=randUrlSafe_(48);
- const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
- const b64=btoa(String.fromCharCode.apply(null,new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
- return {verifier:verifier,challenge:b64};}
 function oauthRedirectUri_(){return location.origin+location.pathname.replace(/\/index\.html?$/,'/')}
 document.getElementById('twitchGo').onclick=async function(){
  if(!API_BASE)return;
  const btn=this;showAuthError('');btn.disabled=true;
  try{
-  const pair=await pkcePair_(),redirectUri=oauthRedirectUri_();
-  const res=await apiRequest('twitchBegin',{redirectUri:redirectUri,codeChallenge:pair.challenge});
-  try{sessionStorage.setItem(PKCE_KEY,JSON.stringify({verifier:pair.verifier,state:res.state,redirectUri:redirectUri}))}catch(e){}
+  const redirectUri=oauthRedirectUri_();
+  const res=await apiRequest('twitchBegin',{redirectUri:redirectUri});
   location.assign(res.url);
  }catch(err){showAuthError(err&&err.message?err.message:'Не удалось начать вход через Twitch.');btn.disabled=false;}};
 
@@ -611,9 +605,8 @@ function finishOAuthFromUrl_(){
  if(!code&&!err)return;
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}};
  if(err){clean();switchAuthTab('twitch');document.getElementById('authModal').classList.add('show');showAuthError('Вход через Twitch отменён.');return}
- let saved=null;try{saved=JSON.parse(sessionStorage.getItem(PKCE_KEY)||'null');sessionStorage.removeItem(PKCE_KEY)}catch(e){}
- if(!saved||saved.state!==state){clean();switchAuthTab('twitch');document.getElementById('authModal').classList.add('show');showAuthError('Сессия входа устарела — нажми «Войти через Twitch» ещё раз.');return}
- apiRequest('twitchCallback',{code:code,state:state,codeVerifier:saved.verifier}).then(res=>{
+ if(!code||!state){clean();switchAuthTab('twitch');document.getElementById('authModal').classList.add('show');showAuthError('Twitch вернул неполный ответ — нажми «Войти через Twitch» ещё раз.');return}
+ apiRequest('twitchCallback',{code:code,state:state}).then(res=>{
   clean();saveSession(res.token);applyServerUser(res.user,res.orders);msg('С возвращением, '+res.user.nick+'! ✦ '+Number(res.user.balance||0).toLocaleString('ru-RU'));
  }).catch(e=>{clean();switchAuthTab('twitch');document.getElementById('authModal').classList.add('show');showAuthError(e.message||'Не удалось завершить вход через Twitch.');});}
 

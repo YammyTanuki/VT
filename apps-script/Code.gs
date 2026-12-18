@@ -1550,20 +1550,29 @@ function pkceChallenge_(verifier) {
 }
 
 function twitchBegin_(body) {
-  if (!hasTwitch_()) return fail_('no_twitch', 'Twitch-вход ещё не настроен — войди по нику и паролю Лавки.');
+  if (!hasTwitch_()) return fail_('no_twitch', 'Вход через Twitch ещё не настроен — напиши хозяйке.');
   var redirectUri = str_(body.redirectUri || body.redirect_uri);
   if (allowedRedirects_().indexOf(redirectUri) === -1) {
     return fail_('bad_redirect', 'Этот адрес сайта не разрешён для Twitch-входа. Напиши хозяйке.');
   }
   var challenge = str_(body.codeChallenge || body.challenge);
-  if (!challenge) return fail_('bad_challenge', 'Не получилось начать вход — обнови страницу.');
+  var ctx = { redirectUri: redirectUri };
+  if (challenge) {
+    ctx.challenge = challenge;
+  } else {
+    // PKCE считаем на сервере: тогда вход не сломается, если браузер потерял «память»
+    // первого окна (на телефоне Twitch часто открывает вход в новом окне).
+    var verifier = randomHex_(32);
+    ctx.challenge = pkceChallenge_(verifier);
+    ctx.verifier = verifier;
+  }
   var state = randomHex_(16);
-  CacheService.getScriptCache().put('tw_state_' + state, JSON.stringify({ challenge: challenge, redirectUri: redirectUri }), LAVKA.STATE_TTL_SEC);
+  CacheService.getScriptCache().put('tw_state_' + state, JSON.stringify(ctx), LAVKA.STATE_TTL_SEC);
   var url = 'https://id.twitch.tv/oauth2/authorize' +
     '?client_id=' + encodeURIComponent(prop_('TWITCH_CLIENT_ID')) +
     '&redirect_uri=' + encodeURIComponent(redirectUri) +
     '&response_type=code&scope=&state=' + encodeURIComponent(state) +
-    '&code_challenge=' + encodeURIComponent(challenge) +
+    '&code_challenge=' + encodeURIComponent(ctx.challenge) +
     '&code_challenge_method=S256';
   return { ok: true, url: url, state: state };
 }
@@ -1574,7 +1583,7 @@ function twitchCallback_(body) {
   var cached = state ? CacheService.getScriptCache().get('tw_state_' + state) : null;
   if (!cached) return fail_('bad_state', 'Ссылка входа устарела — попробуй войти ещё раз.');
   var ctx = JSON.parse(cached);
-  var verifier = str_(body.codeVerifier || body.verifier);
+  var verifier = str_(ctx.verifier || body.codeVerifier || body.verifier);
   if (!/^[A-Za-z0-9._~-]{43,128}$/.test(verifier)) return fail_('bad_verifier', 'Не получилось проверить вход — попробуй ещё раз.');
   if (pkceChallenge_(verifier) !== ctx.challenge) return fail_('bad_verifier', 'Проверка входа не сошлась — попробуй ещё раз.');
 
@@ -1592,7 +1601,7 @@ function twitchCallback_(body) {
   });
   if (res.getResponseCode() !== 200) {
     console.error('Twitch token: ' + res.getContentText());
-    return fail_('twitch_failed', 'Twitch не пустил — попробуй ещё раз или войди по паролю Лавки.');
+    return fail_('twitch_failed', 'Twitch не пустил — нажми «Войти через Twitch» ещё раз.');
   }
   var tokenData = JSON.parse(res.getContentText());
   var me = UrlFetchApp.fetch('https://api.twitch.tv/helix/users', {
