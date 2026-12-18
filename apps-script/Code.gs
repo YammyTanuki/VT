@@ -109,6 +109,7 @@ function setupLavka_() {
   ensureSheet_('Черновики', LAVKA.DRAFTS_HEADERS);
   ensureSheet_('Транзакции', LAVKA.TRANSACTIONS_HEADERS);
   ensureSheet_('Каталог', LAVKA.CATALOG_HEADERS);
+  ensureSheet_('Настройки', ['Ключ', 'Значение', 'Описание']);
 
   var st = ping_();
   st.setup = {
@@ -860,6 +861,129 @@ function telegramFindChat_() {
     Logger.log('Не разобрал ответ Telegram: ' + err);
     return null;
   }
+}
+
+/**
+ * Хозяйке: одна кнопка «всё ли настроено». Выбери proverkaLavka в списке функций и нажми Run,
+ * потом открой «Журнал выполнения» (внизу). Если Telegram ещё не настроен, функция попробует
+ * сама узнать chat_id (напиши боту /start перед запуском).
+ */
+function proverkaLavka() {
+  var out = [];
+  var good = 0;
+  var bad = 0;
+  function say(ok, text) {
+    out.push((ok ? '✅ ' : '❌ ') + text);
+    if (ok) good++; else bad++;
+  }
+  function note(text) { out.push('   ' + text); }
+
+  out.push('=== ПРОВЕРКА ЛАВКИ ===');
+
+  // таблица
+  try {
+    var book = db_();
+    var names = book.getSheets().map(function (sh) { return sh.getName(); });
+    say(true, 'таблица на месте: «' + book.getName() + '»');
+    ['Пользователи', 'Заказы', 'Транзакции', 'Каталог'].forEach(function (n) {
+      var has = names.indexOf(n) !== -1;
+      say(has, 'лист «' + n + '»' + (has ? '' : ' не найден — запусти setupLavka'));
+    });
+    if (names.indexOf('Черновики') === -1) note('лист «Черновики» появится сам при первом заказе');
+    if (names.indexOf('Настройки') === -1) note('листа «Настройки» нет — работают цены по умолчанию, это нормально');
+  } catch (err) {
+    say(false, 'таблица не открылась: ' + err);
+  }
+
+  // каталог и цены
+  try {
+    var cat = catalogMine_();
+    var priced = cat.filter(function (i) { return num_(i.pompons) > 0 || num_(i.rubles) > 0; });
+    say(cat.length >= 13, 'в «Каталоге» наград: ' + cat.length + ', из них с ценой: ' + priced.length);
+    var missing = [];
+    SKU_ORDER.forEach(function (sku) {
+      var found = cat.filter(function (i) { return str_(i.id) === sku; }).length > 0;
+      if (!found) missing.push(sku);
+    });
+    say(missing.length === 0, missing.length
+      ? 'в листе нет наград: ' + missing.join(', ') + ' — витрина возьмёт цену из своей копии'
+      : 'все 13 наград из витрины есть в листе');
+    var memes = cat.filter(function (i) { return i.kind === 'meme'; })[0];
+    if (memes) {
+      var m = memPrice_();
+      say(true, 'мем-пакет: ' + m.min + '–' + m.max + ' шт., ' + m.pomponsMin + '–' + m.pomponsMax + ' ✦');
+    }
+  } catch (err) {
+    say(false, 'каталог не прочитался: ' + err);
+  }
+
+  // заказы
+  try {
+    var ord = readTable_('Заказы', LAVKA.ORDERS_HEADERS);
+    var rows = ord.rows || [];
+    var byStatus = {};
+    rows.forEach(function (r) {
+      var st = str_(r['статус']) || '(пусто)';
+      byStatus[st] = (byStatus[st] || 0) + 1;
+    });
+    var parts = [];
+    Object.keys(byStatus).forEach(function (k) { parts.push(k + ': ' + byStatus[k]); });
+    say(true, 'в «Заказах» строк: ' + rows.length + (parts.length ? ' (' + parts.join(', ') + ')' : ''));
+  } catch (err) {
+    say(false, '«Заказы» не прочитались: ' + err);
+  }
+
+  // Twitch
+  say(hasTwitch_(), hasTwitch_()
+    ? 'Twitch: ключи на месте, вход работает'
+    : 'Twitch: нет TWITCH_CLIENT_ID или TWITCH_CLIENT_SECRET — вход через Twitch не заработает');
+  note('адреса возврата: ' + allowedRedirects_().join(', '));
+
+  // Telegram
+  var token = prop_('TELEGRAM_BOT_TOKEN');
+  var chat = prop_('TELEGRAM_CHAT_ID');
+  if (!token) {
+    say(false, 'Telegram: нет TELEGRAM_BOT_TOKEN — добавь в Project Settings → Script Properties');
+  } else if (!chat) {
+    note('TELEGRAM_CHAT_ID пока нет — ищу сам…');
+    var found = [];
+    try {
+      var res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates', {
+        method: 'get', muteHttpExceptions: true
+      });
+      var data = JSON.parse(res.getContentText());
+      if (data.ok === false) {
+        say(false, 'Telegram не принял токен: ' + (data.description || 'проверь TELEGRAM_BOT_TOKEN'));
+      }
+      (data.result || []).forEach(function (upd) {
+        var c = (upd.message && upd.message.chat) || (upd.channel_post && upd.channel_post.chat);
+        if (c && found.map(function (x) { return String(x.id); }).indexOf(String(c.id)) === -1) found.push(c);
+      });
+    } catch (err) {
+      say(false, 'не получилось спросить Telegram: ' + err);
+    }
+    if (found.length === 1) {
+      PropertiesService.getScriptProperties().setProperty('TELEGRAM_CHAT_ID', String(found[0].id));
+      chat = String(found[0].id);
+      say(true, 'нашла чат: ' + (found[0].title || found[0].username || found[0].first_name || chat) + ' (id ' + chat + ') — записала в настройки');
+    } else if (found.length > 1) {
+      say(false, 'нашла несколько чатов — впиши нужный TELEGRAM_CHAT_ID вручную: ' +
+        found.map(function (c) { return (c.title || c.username || c.first_name) + ' = ' + c.id; }).join(' | '));
+    } else {
+      say(false, 'Telegram: боту ещё никто не писал. Открой бота в Telegram, нажми «Запустить» (/start) и запусти проверку снова');
+    }
+  }
+
+  if (token && chat) {
+    var sent = notifyTelegram_('✅ Лавка на связи. Это тестовое сообщение — заказы будут приходить сюда.');
+    say(sent, sent ? 'Telegram: тестовое сообщение отправлено, проверь чат' : 'Telegram: сообщение не ушло — чаще всего бот не добавлен в этот чат');
+  }
+
+  out.push('ИТОГ: ' + good + ' ✅, ' + bad + ' ❌');
+  if (bad) out.push('Что делать — см. строки с ❌ выше, или напиши мне в чат.');
+  var text = out.join('\n');
+  Logger.log(text);
+  return text;
 }
 
 /** Хозяйке: отметить заказ выполненным. Запускать из редактора: markOrderDone('LP-XXXX', 'готово') */
