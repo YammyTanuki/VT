@@ -167,6 +167,30 @@ header{gap:14px}
 .qr-box img{width:156px;height:156px}
 
 .admin-list{max-height:260px;overflow:auto;margin:8px 0 14px}.admin-row{padding:10px;border-bottom:1px solid #c8d8bc;overflow-wrap:anywhere}.admin-row b{color:#354936}.admin-row small{display:block;color:#526a52;margin-top:4px}.admin-modal{max-height:85vh;overflow:auto}.admin-hint{font-size:12px;color:#526a52;line-height:1.5}
+.admin-page{position:fixed;inset:0;z-index:70;background:linear-gradient(180deg,#f8f3e9,#efe6d7);overflow:auto;padding:16px 12px 64px;-webkit-overflow-scrolling:touch}
+.admin-wrap{max-width:860px;margin:0 auto}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.admin-head h3{margin:0;font:800 20px/1.2 Manrope;color:#354936}
+.admin-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;position:sticky;top:0;background:linear-gradient(180deg,#f8f3e9 78%,rgba(248,243,233,0));z-index:3;scrollbar-width:none}
+.admin-tabs::-webkit-scrollbar{display:none}
+.admin-tab{border:1px solid #c8d8bc;background:#fff;color:#405d43;border-radius:999px;padding:9px 15px;font:700 12px Manrope;cursor:pointer;white-space:nowrap;transition:.15s}
+.admin-tab:hover{border-color:#8fae86}
+.admin-tab.is-on{background:#405d43;color:#fff;border-color:#405d43}
+.admin-pane[hidden]{display:none}
+.admin-card{background:#fff;border:1px solid #dde6d6;border-radius:18px;padding:16px;margin:0 0 12px;box-shadow:0 8px 22px rgba(64,93,67,.07)}
+.admin-card>b{display:block;font:800 15px/1.3 Manrope;color:#354936;margin:0 0 6px}
+.admin-fields{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.admin-fields label{flex:1 1 150px;font:700 11px Manrope;color:#526a52;text-transform:uppercase;letter-spacing:.04em}
+.admin-fields input{width:100%;margin-top:5px;padding:10px;border:1px solid #c8d8bc;border-radius:10px;font:600 15px Manrope;color:#354936;background:#fbfdf9}
+.admin-page .admin-list{max-height:none;margin:6px 0 0}
+.admin-page .admin-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 0;border-bottom:1px solid #e6ede1}
+.admin-page .admin-row:last-child{border-bottom:0}
+.admin-page .admin-row b{flex:1 1 240px;font:800 13px Manrope}
+.admin-page .admin-row small{flex:1 1 100%;display:block;color:#5c725c;font-size:12px;margin:0}
+.admin-page .admin-row .button{margin:2px 4px 0 0;padding:8px 13px;font-size:12px}
+.admin-page .actions{margin:8px 0 0}
+@media(max-width:520px){.admin-head h3{font-size:17px}.admin-card{padding:13px;border-radius:14px}.admin-tab{padding:8px 12px}}
 </style></head><body>
 
 <div class="floating-magic" aria-hidden="true"><span>❀</span><span>✧</span><span>✿</span><span>✦</span><span>❀</span><span>✧</span><span>❁</span><span>✦</span><span>❀</span><span>✧</span><span>✿</span><span>❀</span></div><div class="topline">🌙 <span>Заглядывай в сказочную лавку</span> — здесь пумпоны превращаются в маленькие чудеса ✨</div>
@@ -217,7 +241,32 @@ header{gap:14px}
 </div></section>
 </main>
 <footer class="wrap foot"><span>© Лавка Пумпон · YammyTanuki</span><a href="https://www.twitch.tv/yammytanuki" target="_blank" rel="noopener noreferrer">Навестить стрим ↗</a><span>Пусть в кошельке звенит ✦</span></footer>
-<div class="modal-bg" id="adminModal"><div class="modal auth-modal admin-modal"><h3>Управление лавкой ⚙</h3><p class="admin-hint">Каталог и последние 100 заказов. Оплату обязательно проверяй вручную в Ozon.</p><p class="admin-hint" id="adminStatus" aria-live="polite"></p><b>Каталог и цены</b><div class="admin-list" id="adminCatalog"></div><div id="priceEditor" hidden><b id="priceItemName"></b><p class="admin-hint">Новые цены — целые числа. Мем-пакет и бесплатная идея редактируются отдельно.</p><label>Пумпоны <input id="priceP" type="number" min="1" max="10000000" step="1"></label><label>Рубли <input id="priceR" type="number" min="1" max="10000000" step="1"></label><div class="actions"><button type="button" class="button" id="priceSave">Сохранить цены</button><button type="button" class="button cancel" id="priceCancel">Отмена</button></div><p class="admin-hint" id="priceStatus" aria-live="polite"></p></div><div id="adminPumponSection" hidden><b>Заказы за пумпоны</b><p class="admin-hint" id="adminPumponStatus" aria-live="polite"></p><div class="admin-list" id="adminPumponOrders"></div></div><b>Последние заявки</b><p class="admin-hint" id="adminRubStatus" aria-live="polite"></p><div class="admin-list" id="adminRubPending"></div><p class="admin-hint" id="adminIdeaStatus" aria-live="polite"></p><div class="admin-list" id="adminIdeaPending"></div><div class="admin-list" id="adminOrders"></div><div class="actions"><button type="button" class="button cancel" id="adminHistoryOpen">Показать историю действий</button></div><div id="adminHistoryPanel" hidden><b>История действий</b><p class="admin-hint" id="adminHistoryStatus" aria-live="polite"></p><div class="admin-list" id="adminHistoryList"></div><div class="actions"><button type="button" class="button cancel" id="adminHistoryRefresh">Обновить историю</button><button type="button" class="button cancel" id="adminHistoryClose">Скрыть историю</button></div></div><div class="actions"><button type="button" class="button cancel" id="adminClose">Закрыть</button><button type="button" class="button" id="adminRefresh">Обновить</button></div></div></div><div class="modal-bg" id="authModal"><div class="modal auth-modal"><h3>Вход в Лавку ✦</h3><div id="authPaneTwitch"><p>Войди через Twitch, чтобы увидеть свой профиль и пумпоны.</p><p class="auth-hint">Лавка получит твой Twitch ID, логин и отображаемое имя. Они нужны, чтобы найти твой профиль, баланс и заказы. Пароль Twitch мы не видим; доступ к чату и подпискам не запрашиваем.</p><button type="button" class="button auth-wide" id="twitchGo">Продолжить через Twitch 💜</button></div><div class="auth-err" id="authError" role="alert" hidden></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="authClose">Закрыть</button></div></div></div><div class="modal-bg" id="profileModal"><div class="modal auth-modal"><h3>Мой профиль ✦</h3><div class="profile-head"><div class="profile-ava">🌸</div><div><div class="profile-nick" id="pfNick">—</div><div class="profile-login" id="pfLogin"></div></div></div><div class="profile-badges" id="pfBadges"></div><div class="pstats"><div class="pstat"><b id="pfBalance">0</b><span>✦ баланс</span></div><div class="pstat"><b id="pfEarned">0</b><span>заработано</span></div><div class="pstat"><b id="pfSpent">0</b><span>потрачено</span></div></div><b style="font-size:12px;color:#405d43">Мои заказы</b><div class="porders" id="pfOrders"></div><div id="pfPumponRecovery" hidden><b>Заказ за пумпоны</b><p class="admin-hint" id="pfPumponStatus" aria-live="polite"></p><div class="porders" id="pfPumponDraft"></div><div class="actions"><button type="button" class="button" id="pfPumponPrepare" hidden>Повторить подготовку</button><button type="button" class="button" id="pfPumponSubmit" hidden>Подтвердить списание ✦</button><button type="button" class="button cancel" id="pfPumponCancel" hidden>Отменить черновик</button><button type="button" class="button" id="pfPumponAck" hidden>Понятно, закрыть</button><button type="button" class="button cancel" id="pfPumponRefresh">Проверить заказ</button></div></div><div id="pfRubRecovery" hidden><b>Незавершённые рублёвые заказы</b><p class="admin-hint">Если уже оплатил заказ, отправь оповещение. Повторно платить не нужно. Оплату хозяйка проверит вручную.</p><p class="admin-hint" id="pfRubStatus" aria-live="polite"></p><div class="porders" id="pfRubOrders"></div><button type="button" class="button cancel" id="pfRubRefresh">Обновить список</button></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="pfClose">Закрыть</button></div><p style="text-align:center;margin:14px 0 0"><button type="button" id="logoutBtn" style="background:none;border:0;padding:4px;color:#b993a8;font:inherit;font-size:11px;text-decoration:underline;cursor:pointer">Выйти из аккаунта</button></p></div></div><div class="toast" id="toast"></div><div class="modal-bg" id="modal"><div class="modal"><h3 id="mt">Заказ</h3>
+<section class="admin-page" id="adminPage" hidden><div class="admin-wrap">
+<div class="admin-head"><h3>Управление лавкой ⚙</h3><div class="admin-head-actions"><button type="button" class="button" id="adminRefresh">Обновить</button><button type="button" class="button cancel" id="adminClose">← В лавку</button></div></div>
+<p class="admin-hint" id="adminStatus" aria-live="polite">Загружаем…</p>
+<div class="admin-tabs" role="tablist"><button type="button" class="admin-tab is-on" data-admin-tab="prices">Цены и награды</button><button type="button" class="admin-tab" data-admin-tab="pumpon">Заказы ✦</button><button type="button" class="admin-tab" data-admin-tab="rub">Рубли</button><button type="button" class="admin-tab" data-admin-tab="idea">Идеи</button><button type="button" class="admin-tab" data-admin-tab="history">История</button></div>
+
+<div class="admin-pane" data-admin-pane="prices">
+ <div class="admin-card"><b>Каталог и цены</b><p class="admin-hint">Цены — целые числа: ✦ пумпоны и ₽ рубли. «Изменить цену» → вписать новое → «Сохранить». «Приостановить» убирает награду с продажи до нажатия «Открыть».</p><div class="admin-list" id="adminCatalog"></div></div>
+ <div class="admin-card" id="priceEditor" hidden><b id="priceItemName"></b><div class="admin-fields"><label>Пумпоны ✦<input id="priceP" type="number" min="1" max="10000000" step="1"></label><label>Рубли ₽<input id="priceR" type="number" min="1" max="10000000" step="1"></label></div><div class="actions"><button type="button" class="button" id="priceSave">Сохранить цены</button><button type="button" class="button cancel" id="priceCancel">Отмена</button></div><p class="admin-hint" id="priceStatus" aria-live="polite"></p></div>
+</div>
+
+<div class="admin-pane" data-admin-pane="pumpon" hidden>
+ <div class="admin-card"><b>Заказы за пумпоны</b><p class="admin-hint">Пумпоны уже списаны. «Принять» → «Выполнен», либо «Отклонить и вернуть ✦» — возврат сделается сам.</p><p class="admin-hint" id="adminPumponStatus" aria-live="polite"></p><div class="admin-list" id="adminPumponOrders"></div></div>
+</div>
+
+<div class="admin-pane" data-admin-pane="rub" hidden>
+ <div class="admin-card"><b>Заявки на рубли</b><p class="admin-hint">Сверь перевод в Ozon вручную, потом жми «Оплата проверена — принять».</p><p class="admin-hint" id="adminRubStatus" aria-live="polite"></p><div class="admin-list" id="adminRubPending"></div><div class="admin-list" id="adminOrders"></div></div>
+</div>
+
+<div class="admin-pane" data-admin-pane="idea" hidden>
+ <div class="admin-card"><b>Идеи от зрителей</b><p class="admin-hint" id="adminIdeaStatus" aria-live="polite"></p><div class="admin-list" id="adminIdeaPending"></div><div class="admin-list" id="adminIdeaOrders"></div></div>
+</div>
+
+<div class="admin-pane" data-admin-pane="history" hidden>
+ <div class="admin-card"><div id="adminHistoryPanel"><b>История действий</b><div class="actions"><button type="button" class="button" id="adminHistoryOpen">Загрузить историю</button><button type="button" class="button cancel" id="adminHistoryRefresh">Обновить</button><button type="button" class="button cancel" id="adminHistoryClose">Очистить</button></div><p class="admin-hint" id="adminHistoryStatus" aria-live="polite"></p><div class="admin-list" id="adminHistoryList"></div></div></div>
+</div>
+</div></section><div class="modal-bg" id="authModal"><div class="modal auth-modal"><h3>Вход в Лавку ✦</h3><div id="authPaneTwitch"><p>Войди через Twitch, чтобы увидеть свой профиль и пумпоны.</p><p class="auth-hint">Лавка получит твой Twitch ID, логин и отображаемое имя. Они нужны, чтобы найти твой профиль, баланс и заказы. Пароль Twitch мы не видим; доступ к чату и подпискам не запрашиваем.</p><button type="button" class="button auth-wide" id="twitchGo">Продолжить через Twitch 💜</button></div><div class="auth-err" id="authError" role="alert" hidden></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="authClose">Закрыть</button></div></div></div><div class="modal-bg" id="profileModal"><div class="modal auth-modal"><h3>Мой профиль ✦</h3><div class="profile-head"><div class="profile-ava">🌸</div><div><div class="profile-nick" id="pfNick">—</div><div class="profile-login" id="pfLogin"></div></div></div><div class="profile-badges" id="pfBadges"></div><div class="pstats"><div class="pstat"><b id="pfBalance">0</b><span>✦ баланс</span></div><div class="pstat"><b id="pfEarned">0</b><span>заработано</span></div><div class="pstat"><b id="pfSpent">0</b><span>потрачено</span></div></div><b style="font-size:12px;color:#405d43">Мои заказы</b><div class="porders" id="pfOrders"></div><div id="pfPumponRecovery" hidden><b>Заказ за пумпоны</b><p class="admin-hint" id="pfPumponStatus" aria-live="polite"></p><div class="porders" id="pfPumponDraft"></div><div class="actions"><button type="button" class="button" id="pfPumponPrepare" hidden>Повторить подготовку</button><button type="button" class="button" id="pfPumponSubmit" hidden>Подтвердить списание ✦</button><button type="button" class="button cancel" id="pfPumponCancel" hidden>Отменить черновик</button><button type="button" class="button" id="pfPumponAck" hidden>Понятно, закрыть</button><button type="button" class="button cancel" id="pfPumponRefresh">Проверить заказ</button></div></div><div id="pfRubRecovery" hidden><b>Незавершённые рублёвые заказы</b><p class="admin-hint">Если уже оплатил заказ, отправь оповещение. Повторно платить не нужно. Оплату хозяйка проверит вручную.</p><p class="admin-hint" id="pfRubStatus" aria-live="polite"></p><div class="porders" id="pfRubOrders"></div><button type="button" class="button cancel" id="pfRubRefresh">Обновить список</button></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="pfClose">Закрыть</button></div><p style="text-align:center;margin:14px 0 0"><button type="button" id="logoutBtn" style="background:none;border:0;padding:4px;color:#b993a8;font:inherit;font-size:11px;text-decoration:underline;cursor:pointer">Выйти из аккаунта</button></p></div></div><div class="toast" id="toast"></div><div class="modal-bg" id="modal"><div class="modal"><h3 id="mt">Заказ</h3>
 <div class="pay-toggle" id="payToggle"><button type="button" class="active" id="payP">За пумпоны ✦</button><button type="button" id="payR">За рубли ₽</button></div>
 <div class="pay-sum" id="paySum"></div>
 <p class="rate-note" id="goalProgress" hidden></p>
@@ -579,11 +628,11 @@ function applyServerUser(u,orders){
  try{localStorage.setItem('pumponUser',JSON.stringify({nick:pUser.nick,login:pUser.login,server:true}))}catch(e){}
  sizeMagicLayer();}
 function saveSession(t){sessionToken=t||'';try{if(sessionToken)localStorage.setItem(SESSION_KEY,sessionToken);else localStorage.removeItem(SESSION_KEY)}catch(e){}}
-function clearAuthState(){adminIdeaPending_=[];adminIdeaReady_=false;document.getElementById('adminIdeaPending').innerHTML='';document.getElementById('adminIdeaStatus').textContent='';clearPumponRecovery_();clearAdminHistory_();adminRubOrders_=[];adminRubPending_=[];adminRubReady_=false;document.getElementById('adminRubPending').innerHTML='';document.getElementById('adminRubStatus').textContent='';rubRecoverySeq_++;rubRecoveryOrders_=[];document.getElementById('pfRubRecovery').hidden=true;document.getElementById('pfRubOrders').innerHTML='';document.getElementById('pfRubStatus').textContent='';rubEntry=null;rubReserved=false;rubSubmitted=false;document.getElementById('qrBox').innerHTML='';document.getElementById('donateQrRow').hidden=true;document.getElementById('donateLink').hidden=true;document.getElementById('modal').classList.remove('show');adminPumponItems_=[];document.getElementById('adminPumponSection').hidden=true;document.getElementById('adminPumponOrders').innerHTML='';priceDraft_=null;adminPriceItems_=[];document.getElementById('priceEditor').hidden=true;document.getElementById('adminModal').classList.remove('show');document.getElementById('adminCatalog').innerHTML='';document.getElementById('adminOrders').innerHTML='';saveSession('');pUser=null;try{localStorage.removeItem('pumponUser')}catch(e){}balance=Number(localStorage.getItem('pumpons')||0);sync();syncUser()}
+function clearAuthState(){adminIdeaPending_=[];adminIdeaReady_=false;document.getElementById('adminIdeaPending').innerHTML='';document.getElementById('adminIdeaStatus').textContent='';clearPumponRecovery_();clearAdminHistory_();adminRubOrders_=[];adminRubPending_=[];adminRubReady_=false;document.getElementById('adminRubPending').innerHTML='';document.getElementById('adminRubStatus').textContent='';rubRecoverySeq_++;rubRecoveryOrders_=[];document.getElementById('pfRubRecovery').hidden=true;document.getElementById('pfRubOrders').innerHTML='';document.getElementById('pfRubStatus').textContent='';rubEntry=null;rubReserved=false;rubSubmitted=false;document.getElementById('qrBox').innerHTML='';document.getElementById('donateQrRow').hidden=true;document.getElementById('donateLink').hidden=true;document.getElementById('modal').classList.remove('show');adminPumponItems_=[];document.getElementById('adminPumponOrders').innerHTML='';priceDraft_=null;adminPriceItems_=[];document.getElementById('priceEditor').hidden=true;document.getElementById('adminPage').hidden=true;document.getElementById('adminCatalog').innerHTML='';document.getElementById('adminOrders').innerHTML='';saveSession('');pUser=null;try{localStorage.removeItem('pumponUser')}catch(e){}balance=Number(localStorage.getItem('pumpons')||0);sync();syncUser()}
 function syncUser(){const b=document.getElementById('authBtn'),c=document.getElementById('userChip');
  const canAdmin=!!(pUser&&pUser.server&&pUser.isAdmin&&sessionToken);
  document.getElementById('adminOpen').hidden=!canAdmin;
- if(!canAdmin){clearAdminHistory_();document.getElementById('adminModal').classList.remove('show');document.getElementById('adminCatalog').innerHTML='';document.getElementById('adminOrders').innerHTML='';}
+ if(!canAdmin){clearAdminHistory_();document.getElementById('adminPage').hidden=true;document.getElementById('adminCatalog').innerHTML='';document.getElementById('adminOrders').innerHTML='';}
  if(pUser&&pUser.nick){b.style.display='none';c.hidden=false;document.getElementById('userNick').textContent='✦ '+pUser.nick;}
  else{b.style.display='';c.hidden=true;}
  if(typeof selected!=='undefined'&&selected){syncNickLock_();refreshOrder();}}
@@ -854,6 +903,8 @@ document.getElementById('adminIdeaPending').onclick=e=>{
  if(!/^(0|[1-9][0-9]*)$/.test(String(raw)))return;
  const entry=renderAdminIdeaPending_()[Number(raw)];if(entry&&entry.mine)return sendAdminIdea_(entry);
 };
+function adminIdeaClick_(e){if(e.target&&e.target.dataset&&e.target.dataset.ideaAction)handleIdeaAction_(e);}
+document.getElementById('adminIdeaOrders').onclick=e=>adminIdeaClick_(e);
 document.getElementById('adminOrders').onclick=e=>{
  if(e.target&&e.target.dataset&&e.target.dataset.ideaAction)return handleIdeaAction_(e);
  const target=e.target,action=target&&target.dataset&&target.dataset.rubAction,id=target&&target.dataset&&target.dataset.orderId;
@@ -903,17 +954,27 @@ async function loadAdminDashboard_(){
    const ideaActions=adminIdeaReady_&&/^LI-[a-f0-9]{24}$/.test(x.id)&&!adminIdeaPending_.some(p=>p.orderId===x.id)?(x.status==='новый'?['accept','reject']:x.status==='принят'?['complete','reject']:[]):[];
    const ideaLabels={accept:'Принять идею',reject:'Отклонить',complete:'Идея выполнена'};
    return '<div class="admin-row"><b>'+escHtml(x.title||'Заказ')+' · '+escHtml(x.price)+'</b><small>'+escHtml(x.id)+' · '+escHtml(x.nick)+' · '+escHtml(x.status)+'</small>'+(x.details?'<small>'+escHtml(x.details)+'</small>':'')+actions.map(a=>'<button type="button" class="button" data-rub-action="'+a+'" data-order-id="'+escHtml(x.id)+'">'+labels[a]+'</button>').join('')+ideaActions.map(a=>'<button type="button" class="button" data-idea-action="'+a+'" data-order-id="'+escHtml(x.id)+'">'+ideaLabels[a]+'</button>').join('')+'</div>';
-  }).join('')||'<div class="admin-row">Заказов пока нет.</div>';
+  }).join('')||'<div class="admin-row">Заказов на рубли пока нет.</div>';
+  const ideaBox=document.getElementById('adminIdeaOrders');
+  if(ideaBox){ideaBox.innerHTML='';Array.prototype.slice.call(orders.querySelectorAll('.admin-row')).forEach(row=>{if(row.querySelector('[data-idea-action]'))ideaBox.appendChild(row);});if(!ideaBox.children.length)ideaBox.innerHTML='<div class="admin-row">Идей пока нет.</div>';}
   document.getElementById('adminRubStatus').textContent=adminRubReady_?'Оплату обязательно сверяй в Ozon; возврат рублей автоматически не выполняется.':'Обработка рублёвых заказов пока не подключена.';
-  document.getElementById('adminPumponSection').hidden=r.pumponOrdersReady!==true;
+  document.querySelector('[data-admin-tab="pumpon"]').hidden=r.pumponOrdersReady!==true;
   if(r.pumponOrdersReady===true)loadPumponOrders_();else {adminPumponItems_=[];document.getElementById('adminPumponOrders').innerHTML='';}
   status.textContent='Данные загружены. Статусы оплаты нужно сверять с Ozon.';
  }catch(e){if(sessionToken!==token)return;status.textContent=e.message||'Не удалось загрузить данные.';}
 }
-document.getElementById('adminOpen').onclick=()=>{if(!pUser||!pUser.isAdmin)return;document.getElementById('adminModal').classList.add('show');loadAdminDashboard_();};
+function switchAdminTab_(name){
+ document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('is-on',b.getAttribute('data-admin-tab')===name));
+ document.querySelectorAll('[data-admin-pane]').forEach(p=>{p.hidden=p.getAttribute('data-admin-pane')!==name;});
+ if(name==='history')loadAdminHistory_();
+ if(name==='pumpon')loadPumponOrders_();
+}
+function closeAdmin_(){clearAdminHistory_();document.getElementById('adminPage').hidden=true;document.body.style.overflow='';}
+document.querySelectorAll('[data-admin-tab]').forEach(b=>b.onclick=()=>switchAdminTab_(b.getAttribute('data-admin-tab')));
+document.getElementById('adminOpen').onclick=()=>{if(!pUser||!pUser.isAdmin)return;const page=document.getElementById('adminPage');page.hidden=false;page.scrollTop=0;document.body.style.overflow='hidden';switchAdminTab_('prices');loadAdminDashboard_();};
 document.getElementById('adminRefresh').onclick=()=>loadAdminDashboard_();
-document.getElementById('adminClose').onclick=()=>{clearAdminHistory_();document.getElementById('adminModal').classList.remove('show');};
-document.getElementById('adminModal').onclick=e=>{if(e.target.id==='adminModal'){clearAdminHistory_();e.currentTarget.classList.remove('show')}};
+document.getElementById('adminClose').onclick=()=>closeAdmin_();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('adminPage').hidden)closeAdmin_();});
 document.getElementById('userChip').onclick=()=>{
  if(!pUser||!pUser.server){doLogout();return}
  renderProfile();document.getElementById('profileModal').classList.add('show');loadRubRecovery_();loadPumponRecovery_();
