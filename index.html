@@ -215,12 +215,13 @@ header{gap:14px}
 <section id="how" class="how"><div><h2>Правила лавки</h2><p>Пумпоны — благодарность за то, что ты с нами. Стример тоже человек: давайте уважать друг друга и внимательно читать описания. Перед заказом лучше уточните у стримера, будет ли он это делать. Вход — через Twitch. Пумпоны списываются только после твоего подтверждения в профиле, а заказ сразу приходит в Telegram.</p></div><div class="steps"><div class="step"><i>📺</i><b>Смотри трансляцию</b><small>Смотри эфиры и копи пумпоны.</small></div><div class="step"><i>💬</i><b>Будь частью чата</b><small>Общайся, клипуй, возвращайся.</small></div><div class="step"><i>🌷</i><b>Получай награду</b><small>Обменивай пумпоны на награды.</small></div></div>
 <div class="earn" id="earn"><h3>Как заработать пумпоны ✦</h3>
 <div class="earn-grid">
-<div class="earn-chip"><b>+100 ✦</b>за каждый час на стриме ⏰</div>
+<div class="earn-chip"><b>+100 ✦</b>за час, когда был(а) в чате ⏰</div>
 <div class="earn-chip"><b>+5 ✦</b>за сообщение в чате 💬<br><small>начисление не чаще 1 раза в минуту — антифлуд</small></div>
 <div class="earn-chip"><b>+50 ✦</b>за первый заход на стрим дня ☀️</div>
 <div class="earn-chip"><b>+300 ✦</b>за серию 7 дней подряд 🔥</div>
 <div class="earn-chip"><b>+100 ✦</b>за клип со стрима ✂️</div>
 </div>
+<p class="rate-note">Пумпоны за эфир начисляются по чату: раз в час — если в этот час ты был(а) в чате, и за каждое сообщение (не чаще раза в минуту). Клипы считаются сами. Всё видно в профиле и в таблице лавки.</p>
 <p class="rate-note">Ориентир курса: <b>1 ₽ ≈ 5 ✦</b>. У «Всратусика» — фан-цена в рублях, а живая игра со стримером стоит дороже киновечера, потому что требует полного внимания. Пумпоны — виртуальные бонусы канала, в деньги не выводятся.</p></div>
 <div class="calc" id="calc"><h3>Когда я накоплю? 🌱</h3>
 <div class="calc-grid">
@@ -264,6 +265,7 @@ header{gap:14px}
 </div>
 
 <div class="admin-pane" data-admin-pane="history" hidden>
+ <div class="admin-card"><b>Начисления за активность</b><div class="actions"><button type="button" class="button cancel" id="adminAwardsRefresh">Обновить</button><button type="button" class="button cancel" id="adminAwardsClear">Скрыть</button></div><p class="admin-hint" id="adminAwardsStatus" aria-live="polite"></p><div class="admin-list" id="adminAwardsList"></div></div>
  <div class="admin-card"><div id="adminHistoryPanel"><b>История действий</b><div class="actions"><button type="button" class="button" id="adminHistoryOpen">Загрузить историю</button><button type="button" class="button cancel" id="adminHistoryRefresh">Обновить</button><button type="button" class="button cancel" id="adminHistoryClose">Очистить</button></div><p class="admin-hint" id="adminHistoryStatus" aria-live="polite"></p><div class="admin-list" id="adminHistoryList"></div></div></div>
 </div>
 </div></section><div class="modal-bg" id="authModal"><div class="modal auth-modal"><h3>Вход в Лавку ✦</h3><div id="authPaneTwitch"><p>Войди через Twitch, чтобы увидеть свой профиль и пумпоны.</p><p class="auth-hint">Лавка получит твой Twitch ID, логин и отображаемое имя. Они нужны, чтобы найти твой профиль, баланс и заказы. Пароль Twitch мы не видим; доступ к чату и подпискам не запрашиваем.</p><button type="button" class="button auth-wide" id="twitchGo">Продолжить через Twitch 💜</button></div><div class="auth-err" id="authError" role="alert" hidden></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="authClose">Закрыть</button></div></div></div><div class="modal-bg" id="profileModal"><div class="modal auth-modal"><h3>Мой профиль ✦</h3><div class="profile-head"><div class="profile-ava">🌸</div><div><div class="profile-nick" id="pfNick">—</div><div class="profile-login" id="pfLogin"></div></div></div><div class="profile-badges" id="pfBadges"></div><div class="pstats"><div class="pstat"><b id="pfBalance">0</b><span>✦ баланс</span></div><div class="pstat"><b id="pfEarned">0</b><span>заработано</span></div><div class="pstat"><b id="pfSpent">0</b><span>потрачено</span></div></div><b style="font-size:12px;color:#405d43">Мои заказы</b><div class="porders" id="pfOrders"></div><div id="pfPumponRecovery" hidden><b>Заказ за пумпоны</b><p class="admin-hint" id="pfPumponStatus" aria-live="polite"></p><div class="porders" id="pfPumponDraft"></div><div class="actions"><button type="button" class="button" id="pfPumponPrepare" hidden>Повторить подготовку</button><button type="button" class="button" id="pfPumponSubmit" hidden>Подтвердить списание ✦</button><button type="button" class="button cancel" id="pfPumponCancel" hidden>Отменить черновик</button><button type="button" class="button" id="pfPumponAck" hidden>Понятно, закрыть</button><button type="button" class="button cancel" id="pfPumponRefresh">Проверить заказ</button></div></div><div id="pfRubRecovery" hidden><b>Незавершённые рублёвые заказы</b><p class="admin-hint">Если уже оплатил заказ, отправь оповещение. Повторно платить не нужно. Оплату проверят вручную.</p><p class="admin-hint" id="pfRubStatus" aria-live="polite"></p><div class="porders" id="pfRubOrders"></div><button type="button" class="button cancel" id="pfRubRefresh">Обновить список</button></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="pfClose">Закрыть</button></div><p style="text-align:center;margin:14px 0 0"><button type="button" id="logoutBtn" style="background:none;border:0;padding:4px;color:#b993a8;font:inherit;font-size:11px;text-decoration:underline;cursor:pointer">Выйти из аккаунта</button></p></div></div><div class="toast" id="toast"></div><div class="modal-bg" id="modal"><div class="modal"><h3 id="mt">Заказ</h3>
@@ -708,7 +710,15 @@ function finishOAuthFromUrl_(){
  const q=new URLSearchParams(location.search||''),code=q.get('code'),state=q.get('state'),err=q.get('error');
  if(!code&&!err)return;
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}};
- if(err){clean();switchAuthTab('twitch');document.getElementById('authModal').classList.add('show');showAuthError('Вход через Twitch отменён.');return}
+ const isChat=!!state&&/^chat_/.test(state);
+ if(err){clean();if(isChat){msg('Подключение чата отменено — можно попробовать ещё раз.');return}switchAuthTab('twitch');document.getElementById('authModal').classList.add('show');showAuthError('Вход через Twitch отменён.');return}
+ if(isChat){
+  clean();
+  apiRequest('twitchChatCallback',{code:code,state:state})
+   .then(r=>msg(r&&r.message?r.message:'Чат подключён — пумпоны начисляются ✦'))
+   .catch(e=>msg(e&&e.message?e.message:'Не удалось подключить чат.'));
+  return;
+ }
  if(!code||!state){clean();switchAuthTab('twitch');document.getElementById('authModal').classList.add('show');showAuthError('Twitch вернул неполный ответ — нажми «Войти через Twitch» ещё раз.');return}
  apiRequest('twitchCallback',{code:code,state:state}).then(res=>{
   clean();saveSession(res.token);applyServerUser(res.user,res.orders);msg('С возвращением, '+res.user.nick+'! ✦ '+Number(res.user.balance||0).toLocaleString('ru-RU'));
@@ -862,6 +872,27 @@ async function loadAdminHistory_(){
   status.textContent=(result.hasMore?'Показаны последние 100 действий. ':'Последние действия. ')+(result.warnings.length?'История неполная: '+result.warnings.join(' '):'');
  }catch(e){if(seq===adminHistorySeq_&&token===sessionToken)status.textContent=e.message||'Не удалось загрузить историю.';}
 }
+let adminAwardsSeq_=0;
+function clearAdminAwards_(){adminAwardsSeq_++;document.getElementById('adminAwardsList').innerHTML='';document.getElementById('adminAwardsStatus').textContent='';}
+async function loadAdminAwards_(){
+ const token=sessionToken,seq=++adminAwardsSeq_,status=document.getElementById('adminAwardsStatus'),list=document.getElementById('adminAwardsList');
+ if(!token||!pUser||!pUser.isAdmin)return;
+ list.innerHTML='';status.textContent='Смотрим, что начислилось…';
+ try{const r=await apiRequest('adminAwards',{token});
+  if(seq!==adminAwardsSeq_||token!==sessionToken||!pUser||!pUser.isAdmin)return;
+  if(!Array.isArray(r.awards))throw new Error('Не удалось прочитать начисления.');
+  const rates=r.rates||{};
+  status.textContent=(r.chatOn?'Чат подключён. ':'Чат ещё не подключён — запусти «Включить начисления» в Apps Script. ')
+   +(r.clipsTrigger?'Клипы проверяются каждые 10 минут. ':'Проверка клипов выключена. ')
+   +'Ставки: сообщение ✦ '+Number(rates.message||0)+', час ✦ '+Number(rates.hour||0)+', клип ✦ '+Number(rates.clip||0)+'. Всего начислений: '+Number(r.total||0)+'.';
+  list.innerHTML=r.awards.map(x=>{
+   const dt=new Date(x.date),when=Number.isNaN(dt.getTime())?String(x.date||''):dt.toLocaleString('ru-RU');
+   return '<div class="admin-row"><b>'+escHtml(x.nick)+' · ✦ '+escHtml(memeFmt(x.amount))+'</b><small>'+escHtml(x.kind)+' · '+escHtml(when)+'</small><small>'+escHtml(x.description)+'</small></div>';
+  }).join('')||'<div class="admin-row">Пока никого не награждали — начисления появятся здесь.</div>';
+ }catch(e){if(seq===adminAwardsSeq_&&token===sessionToken)status.textContent=e.message||'Не удалось загрузить начисления.';}
+}
+document.getElementById('adminAwardsRefresh').onclick=()=>loadAdminAwards_();
+document.getElementById('adminAwardsClear').onclick=()=>clearAdminAwards_();
 document.getElementById('adminHistoryOpen').onclick=()=>loadAdminHistory_();
 document.getElementById('adminHistoryRefresh').onclick=()=>loadAdminHistory_();
 document.getElementById('adminHistoryClose').onclick=()=>clearAdminHistory_();
@@ -1001,10 +1032,10 @@ async function loadAdminDashboard_(){
 function switchAdminTab_(name){
  document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('is-on',b.getAttribute('data-admin-tab')===name));
  document.querySelectorAll('[data-admin-pane]').forEach(p=>{p.hidden=p.getAttribute('data-admin-pane')!==name;});
- if(name==='history')loadAdminHistory_();
+ if(name==='history'){loadAdminHistory_();loadAdminAwards_();}
  if(name==='pumpon')loadPumponOrders_();
 }
-function closeAdmin_(){clearAdminHistory_();document.getElementById('adminPage').hidden=true;document.body.style.overflow='';}
+function closeAdmin_(){clearAdminHistory_();clearAdminAwards_();document.getElementById('adminPage').hidden=true;document.body.style.overflow='';}
 document.querySelectorAll('[data-admin-tab]').forEach(b=>b.onclick=()=>switchAdminTab_(b.getAttribute('data-admin-tab')));
 document.getElementById('adminOpen').onclick=()=>{if(!pUser||!pUser.isAdmin)return;const page=document.getElementById('adminPage');page.hidden=false;page.scrollTop=0;document.body.style.overflow='hidden';switchAdminTab_('prices');loadAdminDashboard_();};
 document.getElementById('adminRefresh').onclick=()=>loadAdminDashboard_();
