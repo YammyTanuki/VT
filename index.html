@@ -195,7 +195,7 @@ header{gap:14px}
 
 <div class="floating-magic" aria-hidden="true"><span>❀</span><span>✧</span><span>✿</span><span>✦</span><span>❀</span><span>✧</span><span>❁</span><span>✦</span><span>❀</span><span>✧</span><span>✿</span><span>❀</span></div><div class="topline">🌙 <span>Заглядывай в сказочную лавку</span> — здесь пумпоны превращаются в маленькие чудеса ✨</div>
 <header class="wrap"><a href="#home" class="brand"><span class="seal">🌸</span><span>Лавка Пумпон<br><small style="font:700 9px Manrope;color:#90788f">магазин YammyTanuki</small></span></a><nav class="nav"><div class="navlinks"><a href="#shop">Витрина</a><a href="#how">Как это работает</a><a href="https://www.twitch.tv/yammytanuki" target="_blank" rel="noopener noreferrer">Стрим ↗</a></div></nav><button class="button auth-btn" id="authBtn"><span class="auth-long">Войти через </span>Twitch</button><button class="button" id="adminOpen" type="button" hidden>⚙ Управление лавкой</button><button class="wallet user-chip" id="userChip" hidden title="Нажми, чтобы выйти"><span id="userNick"></span> ✕</button><div class="wallet">✦ Пумпоны: <span id="balance">0</span></div></header>
-<main id="home" class="wrap"><section class="hero"><div class="hero-copy"><div class="kicker"><span class="spark"></span> лавка на опушке волшебного леса</div><h1>Добро пожаловать<br>в <em>Пумпоную!</em></h1><p>Тут за пумпоны, так называемые монеты сайта, можно прикупить полезные штуки, исполнить маленькое желание и отправить тануки в новое приключение.</p><a class="button" href="#shop">Открыть витрину <span>✧</span></a></div><div class="portrait-frame"><img class="portrait" src="avatar.webp" alt="YammyTanuki — хозяйка лавки" width="420" height="420" decoding="async" fetchpriority="high"></div><div class="hero-note">🪙 Пумпоны — местная валюта</div></section>
+<main id="home" class="wrap"><section class="hero"><div class="hero-copy"><div class="kicker"><span class="spark"></span> лавка на опушке волшебного леса</div><h1>Добро пожаловать<br>в <em>Пумпоную!</em></h1><p>Тут за пумпоны, так называемые монеты сайта, можно прикупить полезные штуки, исполнить маленькое желание и отправить тануки в новое приключение.</p><a class="button" href="#shop">Открыть витрину <span>✧</span></a></div><div class="portrait-frame"><img class="portrait" src="avatar.webp" alt="YammyTanuki" width="420" height="420" decoding="async" fetchpriority="high"></div><div class="hero-note">🪙 Пумпоны — местная валюта</div></section>
 <section class="welcome"><div><h2>Что пожелаете?</h2><p>Выбирай занятие по душе — оплата пумпонами или рублями.</p></div><div class="balance">В кошельке: ✦ <span id="balance2">0</span> пумпонов</div></section>
 <section id="shop"><div class="filters"><button class="tab active" data-filter="all">Вся лавка</button><button class="tab" data-filter="watch">Кино-вечеринка</button><button class="tab" data-filter="games">Полочка с играми</button><button class="tab" data-filter="magic">Магия и мемы</button><button class="tab" data-filter="idea">Подать идею</button><button class="tab" data-filter="ultimate">✦ Мистическая лавка</button></div>
 <div class="watch-subnav" id="watchSubnav"><button class="tab active" data-watch="all">Все просмотры</button><button class="tab" data-watch="watch-movie">Фильмы и мультфильмы</button><button class="tab" data-watch="watch-anime">Аниме и сериалы</button><button class="tab" data-watch="watch-adult">18+ на Бусти</button></div><div class="grid" id="cards">
@@ -206,13 +206,13 @@ header{gap:14px}
 <article class="card" data-category="games"><div class="card-top"><span class="icon">🎮</span><span class="label">на Бусти · игровой вечер</span></div><h3>Игра на Бусти</h3><p>Подкинь идею для игрового вечера, а тануки приготовит контроллер.</p><div class="bottom"><span class="cost" id="cost-boosty">✦ 3 000 пумпонов или 1 500 ₽</span><button class="order" data-name="Игра на Бусти">Выбрать</button></div></article>
 <article class="card" data-category="games"><div class="card-top"><span class="icon">⚔️</span><span class="label">испытание героя</span></div><h3>Соулс-игра</h3><p>Без выбора сложности. Играем 2 часа; если не нравится — скип.</p><div class="bottom"><span class="cost" id="cost-souls">✦ 4 500 пумпонов или 3 500 ₽</span><button class="order" data-name="Соулс-игра">Выбрать</button></div></article>
 <div class="shelf-subtitle" data-sub="magic">Магия и мемы <span>❀</span></div><article class="card" data-category="magic"><div class="card-top"><span class="icon">🌱</span><span class="label">стартовая награда</span></div><h3>Мини-Таро · одна карта</h3><p>Быстрый ответ одной картой в личке Telegram — попробовать магию лавки. Хватает уже после первого стрима!</p><div class="bottom"><span class="cost" id="cost-minitarot">✦ 300 пумпонов или 60 ₽</span><button class="order" data-name="Мини-Таро · одна карта">Попробовать</button></div></article><article class="card" data-category="magic"><div class="card-top"><span class="icon">🔮</span><span class="label">карты судьбы</span></div><h3>Гадание на таро</h3><p>Гадание делаю только после стрима, в личке Telegram. Если не хотите делиться своей личкой, не выбирайте эту награду.</p><div class="bottom"><span class="cost" id="cost-tarot">✦ 1 250 пумпонов или 250 ₽</span><button class="order" data-name="Гадание на таро">Выбрать</button></div></article>
-<article class="card" data-category="magic"><div class="card-top"><span class="icon">🎉</span><span class="label">мемы для MemeAlert</span></div><h3>Мем-пакет для MemeAlert</h3><p>Мемы для сайта MemeAlert пакетами от 100 до 1 000 штук. Нажми «Купить» и выбери количество ползунком: чем больше пакет, тем выгоднее цена за мем.</p><div class="bottom"><span class="cost">от ✦ 1 000 или 450 ₽</span><button class="order" id="memeOpen" data-meme="1" data-name="Мем-пакет для MemeAlert">Купить</button></div></article><div class="shelf-subtitle" data-sub="idea">Подать идею <span>✦</span></div><article class="card" data-category="idea"><div class="card-top"><span class="icon">💡</span><span class="label">бесплатно</span></div><h3>Предложить идею</h3><p>Придумал что-то чудесное? Оставь записку хозяйке лавки — это бесплатно.</p><div class="bottom"><span class="cost">Даром ✧</span><button class="order suggest" data-name="Предложить идею">Написать</button></div></article>
+<article class="card" data-category="magic"><div class="card-top"><span class="icon">🎉</span><span class="label">мемы для MemeAlert</span></div><h3>Мем-пакет для MemeAlert</h3><p>Мемы для сайта MemeAlert пакетами от 100 до 1 000 штук. Нажми «Купить» и выбери количество ползунком: чем больше пакет, тем выгоднее цена за мем.</p><div class="bottom"><span class="cost">от ✦ 1 000 или 450 ₽</span><button class="order" id="memeOpen" data-meme="1" data-name="Мем-пакет для MemeAlert">Купить</button></div></article><div class="shelf-subtitle" data-sub="idea">Подать идею <span>✦</span></div><article class="card" data-category="idea"><div class="card-top"><span class="icon">💡</span><span class="label">бесплатно</span></div><h3>Предложить идею</h3><p>Придумал что-то чудесное? Оставь записку в лавке — это бесплатно.</p><div class="bottom"><span class="cost">Даром ✧</span><button class="order suggest" data-name="Предложить идею">Написать</button></div></article>
 </div><div class="ultimate-heading">✦ МИСТИЧЕСКАЯ ЛАВКА ✦</div><div class="grid ultimate">
 <article class="card" data-category="ultimate"><div class="card-top"><span class="icon">🌙</span><span class="label">редкий дар</span></div><h3>12-часовой стрим</h3><p>Иногда я могу отстримить 12 часов за раз, а иногда — провести два стрима по 6 часов. Чем заниматься, выбирает стример; можете что-то посоветовать — я подумаю.</p><div class="bottom"><span class="cost" id="cost-stream12">✦ 25 000 пумпонов или 5 000 ₽</span><button class="order" data-name="12-часовой стрим">Призвать</button></div></article>
 <article class="card" data-category="ultimate"><div class="card-top"><span class="icon">🧸</span><span class="label">редкий дар</span></div><h3>Заказ чиби-модели</h3><p>Рисую как умею; если вам не нравится мой стиль, значит, вам не по адресу. Две эмоции входят в заказ бесплатно. Дополнения к модельке — за реальные деньги.</p><div class="bottom"><span class="cost" id="cost-chibi">✦ 30 000 пумпонов или 6 000 ₽</span><button class="order" data-name="Заказ чиби-модели">Призвать</button></div></article>
-<article class="card" data-category="ultimate"><div class="card-top"><span class="icon">🃏</span><span class="label">редкий дар</span></div><h3>Большой расклад Таро</h3><p>Десять и больше карт, полный разбор и подробная расшифровка в личные сообщения Telegram.</p><div class="bottom"><span class="cost" id="cost-bigtarot">✦ 7 500 пумпонов или 1 500 ₽</span><button class="order" data-name="Ультимативное гадание на 10+ карт">Призвать</button></div></article><article class="card" data-category="ultimate"><div class="card-top"><span class="icon">🎀</span><span class="label">арт · на заказ</span></div><h3>Всратусик</h3><p>Иллюстрация на заказ — нарисуем твоего всратусика. Сроки обсудим с хозяйкой.</p><div class="bottom"><span class="cost" id="cost-vsrato">✦ 15 000 пумпонов или 350 ₽</span><button class="order" data-name="Всратусик">Призвать</button></div></article>
+<article class="card" data-category="ultimate"><div class="card-top"><span class="icon">🃏</span><span class="label">редкий дар</span></div><h3>Большой расклад Таро</h3><p>Десять и больше карт, полный разбор и подробная расшифровка в личные сообщения Telegram.</p><div class="bottom"><span class="cost" id="cost-bigtarot">✦ 7 500 пумпонов или 1 500 ₽</span><button class="order" data-name="Ультимативное гадание на 10+ карт">Призвать</button></div></article><article class="card" data-category="ultimate"><div class="card-top"><span class="icon">🎀</span><span class="label">арт · на заказ</span></div><h3>Всратусик</h3><p>Иллюстрация на заказ — нарисуем твоего всратусика. Сроки обсудим в Telegram.</p><div class="bottom"><span class="cost" id="cost-vsrato">✦ 15 000 пумпонов или 350 ₽</span><button class="order" data-name="Всратусик">Призвать</button></div></article>
 </div></section>
-<section id="how" class="how"><div><h2>Правила лавки</h2><p>Пумпоны — благодарность за то, что ты с нами. Стример тоже человек: давайте уважать друг друга и внимательно читать описания. Перед заказом лучше уточните у стримера, будет ли он это делать. Вход — через Twitch. Пумпоны списываются только после твоего подтверждения в профиле, а заказ сразу приходит хозяйке в Telegram.</p></div><div class="steps"><div class="step"><i>📺</i><b>Смотри трансляцию</b><small>Смотри эфиры и копи пумпоны.</small></div><div class="step"><i>💬</i><b>Будь частью чата</b><small>Общайся, клипуй, возвращайся.</small></div><div class="step"><i>🌷</i><b>Получай награду</b><small>Обменивай пумпоны на награды.</small></div></div>
+<section id="how" class="how"><div><h2>Правила лавки</h2><p>Пумпоны — благодарность за то, что ты с нами. Стример тоже человек: давайте уважать друг друга и внимательно читать описания. Перед заказом лучше уточните у стримера, будет ли он это делать. Вход — через Twitch. Пумпоны списываются только после твоего подтверждения в профиле, а заказ сразу приходит в Telegram.</p></div><div class="steps"><div class="step"><i>📺</i><b>Смотри трансляцию</b><small>Смотри эфиры и копи пумпоны.</small></div><div class="step"><i>💬</i><b>Будь частью чата</b><small>Общайся, клипуй, возвращайся.</small></div><div class="step"><i>🌷</i><b>Получай награду</b><small>Обменивай пумпоны на награды.</small></div></div>
 <div class="earn" id="earn"><h3>Как заработать пумпоны ✦</h3>
 <div class="earn-grid">
 <div class="earn-chip"><b>+100 ✦</b>за каждый час на стриме ⏰</div>
@@ -232,12 +232,12 @@ header{gap:14px}
 <div class="calc-result" id="calcResult" aria-live="polite"></div>
 <p class="rate-note">Считаем без клипов и бонуса за серию 7 дней — с ними накопишь ещё быстрее ✦</p></div>
 <div class="faq-wrap" id="faq"><h3>Частые вопросы ❀</h3>
-<details><summary>Как оплатить награду рублями?</summary><p>Выбери награду, нажми «Купить» и переключись на «₽ Рубли» — появится QR-код на донат и код заказа вида <b>LP-…</b>. После перевода нажми «Я оплатил(а)»: хозяйка получит оповещение, проверит оплату и подтвердит заказ в Telegram.</p></details>
+<details><summary>Как оплатить награду рублями?</summary><p>Выбери награду, нажми «Купить» и переключись на «₽ Рубли» — появится QR-код на донат и код заказа вида <b>LP-…</b>. После перевода нажми «Я оплатил(а)»: оповещение уйдёт само, оплату проверят вручную, а заказ подтвердим в Telegram.</p></details>
 <details><summary>Что будет с пумпонами, если награду отклонят?</summary><p>Некоторые идеи стример может отклонить (треш, слишком страшный хоррор и т.п.). В этом случае пумпоны <b>возвращаются полностью</b> либо вместе подберём замену — ты ничего не теряешь.</p></details>
-<details><summary>Когда я получу заказ?</summary><p>Кино, аниме и игры планируем на ближайшие эфиры — договоримся в Telegram. Таро делается после стрима в личке TG. Мем-пакеты и арт — по договорённости в TG; если очередь заполнится, хозяйка сможет временно приостановить приём заказов.</p></details>
+<details><summary>Когда я получу заказ?</summary><p>Кино, аниме и игры планируем на ближайшие эфиры — договоримся в Telegram. Таро делается после стрима в личке TG. Мем-пакеты и арт — по договорённости в TG; если очередь заполнится, приём заказов можно временно приостановить.</p></details>
 <details><summary>Можно ли нафармить пумпоны флудом?</summary><p>Нет 🌿 Пумпоны за сообщения начисляются не чаще одного раза в минуту, а флуд, спам и накрутки модерация обнуляет. Пумпоны — за живое общение и время вместе.</p></details>
-<details><summary>Потеряю ли я пумпоны при смене ника на Twitch?</summary><p>Нет: при входе через Twitch аккаунт привязывается к неизменному <b>twitch_id</b>, и ник можно менять свободно. Если сменил ник раньше — просто напиши хозяйке в Telegram при заказе.</p></details>
-<details><summary>Нужен ли Telegram?</summary><p>Для таро — да, гадание проходит в личке. Для остальных наград TG очень желателен: там подтверждаем заказ, время и детали, и так хозяйка точно поймёт, что заказ твой.</p></details>
+<details><summary>Потеряю ли я пумпоны при смене ника на Twitch?</summary><p>Нет: при входе через Twitch аккаунт привязывается к неизменному <b>twitch_id</b>, и ник можно менять свободно. Если сменил ник раньше — просто напиши в Telegram при заказе.</p></details>
+<details><summary>Нужен ли Telegram?</summary><p>Для таро — да, гадание проходит в личке. Для остальных наград TG очень желателен: там подтверждаем заказ, время и детали, и так точно поймут, что заказ твой.</p></details>
 </div></section>
 </main>
 <footer class="wrap foot"><span>© Лавка Пумпон · YammyTanuki</span><a href="https://www.twitch.tv/yammytanuki" target="_blank" rel="noopener noreferrer">Навестить стрим ↗</a><span>Пусть в кошельке звенит ✦</span></footer>
@@ -266,7 +266,7 @@ header{gap:14px}
 <div class="admin-pane" data-admin-pane="history" hidden>
  <div class="admin-card"><div id="adminHistoryPanel"><b>История действий</b><div class="actions"><button type="button" class="button" id="adminHistoryOpen">Загрузить историю</button><button type="button" class="button cancel" id="adminHistoryRefresh">Обновить</button><button type="button" class="button cancel" id="adminHistoryClose">Очистить</button></div><p class="admin-hint" id="adminHistoryStatus" aria-live="polite"></p><div class="admin-list" id="adminHistoryList"></div></div></div>
 </div>
-</div></section><div class="modal-bg" id="authModal"><div class="modal auth-modal"><h3>Вход в Лавку ✦</h3><div id="authPaneTwitch"><p>Войди через Twitch, чтобы увидеть свой профиль и пумпоны.</p><p class="auth-hint">Лавка получит твой Twitch ID, логин и отображаемое имя. Они нужны, чтобы найти твой профиль, баланс и заказы. Пароль Twitch мы не видим; доступ к чату и подпискам не запрашиваем.</p><button type="button" class="button auth-wide" id="twitchGo">Продолжить через Twitch 💜</button></div><div class="auth-err" id="authError" role="alert" hidden></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="authClose">Закрыть</button></div></div></div><div class="modal-bg" id="profileModal"><div class="modal auth-modal"><h3>Мой профиль ✦</h3><div class="profile-head"><div class="profile-ava">🌸</div><div><div class="profile-nick" id="pfNick">—</div><div class="profile-login" id="pfLogin"></div></div></div><div class="profile-badges" id="pfBadges"></div><div class="pstats"><div class="pstat"><b id="pfBalance">0</b><span>✦ баланс</span></div><div class="pstat"><b id="pfEarned">0</b><span>заработано</span></div><div class="pstat"><b id="pfSpent">0</b><span>потрачено</span></div></div><b style="font-size:12px;color:#405d43">Мои заказы</b><div class="porders" id="pfOrders"></div><div id="pfPumponRecovery" hidden><b>Заказ за пумпоны</b><p class="admin-hint" id="pfPumponStatus" aria-live="polite"></p><div class="porders" id="pfPumponDraft"></div><div class="actions"><button type="button" class="button" id="pfPumponPrepare" hidden>Повторить подготовку</button><button type="button" class="button" id="pfPumponSubmit" hidden>Подтвердить списание ✦</button><button type="button" class="button cancel" id="pfPumponCancel" hidden>Отменить черновик</button><button type="button" class="button" id="pfPumponAck" hidden>Понятно, закрыть</button><button type="button" class="button cancel" id="pfPumponRefresh">Проверить заказ</button></div></div><div id="pfRubRecovery" hidden><b>Незавершённые рублёвые заказы</b><p class="admin-hint">Если уже оплатил заказ, отправь оповещение. Повторно платить не нужно. Оплату хозяйка проверит вручную.</p><p class="admin-hint" id="pfRubStatus" aria-live="polite"></p><div class="porders" id="pfRubOrders"></div><button type="button" class="button cancel" id="pfRubRefresh">Обновить список</button></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="pfClose">Закрыть</button></div><p style="text-align:center;margin:14px 0 0"><button type="button" id="logoutBtn" style="background:none;border:0;padding:4px;color:#b993a8;font:inherit;font-size:11px;text-decoration:underline;cursor:pointer">Выйти из аккаунта</button></p></div></div><div class="toast" id="toast"></div><div class="modal-bg" id="modal"><div class="modal"><h3 id="mt">Заказ</h3>
+</div></section><div class="modal-bg" id="authModal"><div class="modal auth-modal"><h3>Вход в Лавку ✦</h3><div id="authPaneTwitch"><p>Войди через Twitch, чтобы увидеть свой профиль и пумпоны.</p><p class="auth-hint">Лавка получит твой Twitch ID, логин и отображаемое имя. Они нужны, чтобы найти твой профиль, баланс и заказы. Пароль Twitch мы не видим; доступ к чату и подпискам не запрашиваем.</p><button type="button" class="button auth-wide" id="twitchGo">Продолжить через Twitch 💜</button></div><div class="auth-err" id="authError" role="alert" hidden></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="authClose">Закрыть</button></div></div></div><div class="modal-bg" id="profileModal"><div class="modal auth-modal"><h3>Мой профиль ✦</h3><div class="profile-head"><div class="profile-ava">🌸</div><div><div class="profile-nick" id="pfNick">—</div><div class="profile-login" id="pfLogin"></div></div></div><div class="profile-badges" id="pfBadges"></div><div class="pstats"><div class="pstat"><b id="pfBalance">0</b><span>✦ баланс</span></div><div class="pstat"><b id="pfEarned">0</b><span>заработано</span></div><div class="pstat"><b id="pfSpent">0</b><span>потрачено</span></div></div><b style="font-size:12px;color:#405d43">Мои заказы</b><div class="porders" id="pfOrders"></div><div id="pfPumponRecovery" hidden><b>Заказ за пумпоны</b><p class="admin-hint" id="pfPumponStatus" aria-live="polite"></p><div class="porders" id="pfPumponDraft"></div><div class="actions"><button type="button" class="button" id="pfPumponPrepare" hidden>Повторить подготовку</button><button type="button" class="button" id="pfPumponSubmit" hidden>Подтвердить списание ✦</button><button type="button" class="button cancel" id="pfPumponCancel" hidden>Отменить черновик</button><button type="button" class="button" id="pfPumponAck" hidden>Понятно, закрыть</button><button type="button" class="button cancel" id="pfPumponRefresh">Проверить заказ</button></div></div><div id="pfRubRecovery" hidden><b>Незавершённые рублёвые заказы</b><p class="admin-hint">Если уже оплатил заказ, отправь оповещение. Повторно платить не нужно. Оплату проверят вручную.</p><p class="admin-hint" id="pfRubStatus" aria-live="polite"></p><div class="porders" id="pfRubOrders"></div><button type="button" class="button cancel" id="pfRubRefresh">Обновить список</button></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="pfClose">Закрыть</button></div><p style="text-align:center;margin:14px 0 0"><button type="button" id="logoutBtn" style="background:none;border:0;padding:4px;color:#b993a8;font:inherit;font-size:11px;text-decoration:underline;cursor:pointer">Выйти из аккаунта</button></p></div></div><div class="toast" id="toast"></div><div class="modal-bg" id="modal"><div class="modal"><h3 id="mt">Заказ</h3>
 <div class="pay-toggle" id="payToggle"><button type="button" class="active" id="payP">За пумпоны ✦</button><button type="button" id="payR">За рубли ₽</button></div>
 <div class="pay-sum" id="paySum"></div>
 <p class="rate-note" id="goalProgress" hidden></p>
@@ -277,10 +277,10 @@ header{gap:14px}
 <div class="donate-box" id="donateBox" hidden>
 <div class="donate-head"><span>💰 Заказ за деньги</span><span class="order-code" id="orderCode">LP-0000</span></div>
 <div class="donate-flex" id="donateQrRow"><div class="qr-box" id="qrBox"></div>
-<ol class="donate-steps" id="stepsManual"><li>Отсканируй QR-код или открой страницу оплаты.</li><li>Укажи сумму <b id="donateSum"></b> и оплати.</li><li>После оплаты отправь оповещение хозяйке.</li></ol><ol class="donate-steps" id="stepsAuto" hidden><li>Отсканируй QR-код или открой страницу оплаты.</li><li>Проверь сумму <b id="donateSumAuto"></b> и оплати.</li><li>После оплаты отправь оповещение хозяйке.</li></ol></div>
+<ol class="donate-steps" id="stepsManual"><li>Отсканируй QR-код или открой страницу оплаты.</li><li>Укажи сумму <b id="donateSum"></b> и оплати.</li><li>После оплаты нажми «Я оплатил(а)» — оповещение уйдёт само.</li></ol><ol class="donate-steps" id="stepsAuto" hidden><li>Отсканируй QR-код или открой страницу оплаты.</li><li>Проверь сумму <b id="donateSumAuto"></b> и оплати.</li><li>После оплаты нажми «Я оплатил(а)» — оповещение уйдёт само.</li></ol></div>
 <a class="donate-link" id="donateLink" href="#" target="_blank" rel="noopener noreferrer">Открыть страницу доната ↗</a>
 <p class="rate-note" id="donateMissing" hidden>Оплата и отправка заявок пока не подключены. Пожалуйста, не переводите деньги.</p>
-<div class="actions" style="margin-top:8px"><button type="button" class="button" id="rubPrepare">Подготовить заказ</button><button type="button" class="button" id="tgShare" disabled>Отправить оповещение в Telegram</button></div>
+<div class="actions" style="margin-top:8px"><button type="button" class="button" id="rubPrepare">Подготовить заказ</button><button type="button" class="button" id="tgShare" disabled>Я оплатил(а) — отправить оповещение</button></div>
 <p class="rate-note" id="notifyStatus" aria-live="polite">Оповещения пока подключаются.</p>
 </div>
 <div class="actions"><button type="button" class="button cancel" id="close">Закрыть</button><button type="button" class="button" id="send">Оставить заявку</button></div></div></div>
@@ -360,15 +360,16 @@ function buildDonateComment_(compact){
  let what=itemLabel();if(selectedMeme)what='Мем-пакет MemeAlert '+document.querySelector('#memeRange').value+' шт.';
  if(det)what+=': '+det;
  return orderCode+' | @'+n.replace(/^@/,'')+' | '+what+' | '+memeFmt(pr.pR)+' ₽'+(tg?' | TG: '+tg:'');}
-let lastQrUrl_=null;
+let lastQrUrl_=null,rubAutoErr_=false;
 function buildDonateLink_(){
  if(!DONATE_URL||!DONATE_PREFILL)return DONATE_URL;
- try{const u=new URL(DONATE_URL);u.searchParams.set(DONATE_AMOUNT_PARAM,String(rubReserved&&rubEntry?rubEntry.expectedPrice:currentPrice().pR));
+ try{const u=new URL(DONATE_URL);u.searchParams.set(DONATE_AMOUNT_PARAM,String(rubEntry?rubEntry.expectedPrice:currentPrice().pR));
   u.searchParams.set(DONATE_MESSAGE_PARAM,buildDonateComment_(true));return u.toString();}catch(e){return DONATE_URL}}
 function renderDonateQr_(){
  const box=document.querySelector('#qrBox'),row=document.querySelector('#donateQrRow'),link=document.querySelector('#donateLink'),miss=document.querySelector('#donateMissing');
- if(!DONATE_URL||IS_DEV_HOST||!apiStatus||!apiStatus.rubOrdersReady||!rubReserved||!rubEntry||rubEntry.reported||rubSubmitted){row.hidden=true;link.hidden=true;miss.hidden=false;box.innerHTML='';lastQrUrl_=null;
-  miss.textContent=IS_DEV_HOST?'Предпросмотр: настоящая оплата отключена.':(!apiStatus||!apiStatus.rubOrdersReady?'Оплата и отправка заявок пока не подключены. Пожалуйста, не переводите деньги.':rubEntry&&rubEntry.reported?'Ты уже сообщил об оплате. Не оплачивай повторно.':'Сначала подготовь заказ — после этого появится оплата.');return}
+ const ready=!!(apiStatus&&apiStatus.rubOrdersReady),loggedIn=!!(pUser&&pUser.server&&pUser.twitchId&&sessionToken);
+ if(!DONATE_URL||IS_DEV_HOST||!ready||!rubEntry||rubEntry.reported||rubSubmitted||rubAutoErr_){row.hidden=true;link.hidden=true;miss.hidden=false;box.innerHTML='';lastQrUrl_=null;
+  miss.textContent=IS_DEV_HOST?'Предпросмотр: настоящая оплата отключена.':!ready?'Оплата и отправка заявок пока не подключены. Пожалуйста, не переводите деньги.':!rubEntry?(loggedIn?'Секунду — открываем оплату…':'Войди через Twitch — и QR-код появится сразу.'):rubAutoErr_?'Оплата не открылась. Нажми «Повторить подготовку».':'Ты уже сообщил об оплате. Не оплачивай повторно.';return}
  const url=buildDonateLink_();
  row.hidden=false;link.hidden=false;miss.hidden=true;link.href=url;
  if(url===lastQrUrl_&&box.innerHTML)return;lastQrUrl_=url;
@@ -381,7 +382,7 @@ function syncNickLock_(){
  if(locked){inp.value=pUser.nick;document.querySelector('#nickLockedName').textContent='@'+pUser.nick;}}
 function refreshOrder(){
  if(!selected)return;syncNickLock_();
- const current=currentPrice(),pr=(payMethod==='r'&&rubReserved&&rubEntry)?{pP:current.pP,pR:rubEntry.expectedPrice}:current,free=!selectedMeme&&pr.pP===0&&pr.pR===0;
+ const current=currentPrice(),pr=(payMethod==='r'&&rubEntry)?{pP:current.pP,pR:rubEntry.expectedPrice}:current,free=!selectedMeme&&pr.pP===0&&pr.pR===0;
  const progress=document.querySelector('#goalProgress'),hasBalance=!!(pUser&&pUser.server&&Number.isFinite(pUser.balance));
  progress.hidden=!hasBalance||free||payMethod!=='p';
  if(!progress.hidden){const remaining=Math.max(0,pr.pP-Math.max(0,pUser.balance));progress.textContent=remaining?'До этой награды осталось ✦ '+memeFmt(remaining)+' пумпонов':'На эту награду хватает пумпонов ✦';}
@@ -414,7 +415,7 @@ function detailsHint_(sku){
 }
 function openOrder(b){const pausedItem=catalogItem(b),pendingBefore=pendingPumpon_(),rubPendingBefore=pendingRub_();
  if(pausedItem&&pausedItem.available===false&&!((pendingBefore&&pUser&&pendingBefore.actorId===pUser.twitchId&&pendingBefore.sku===pausedItem.sku)||(rubPendingBefore&&pUser&&rubPendingBefore.actorId===pUser.twitchId&&rubPendingBefore.sku===pausedItem.sku))){msg('Заказы на эту награду временно приостановлены.');return;}
- selected=b;selectedMeme=b.dataset.meme==='1';payMethod='p';orderCode=makeOrderCode_();rubRequestId=orderCode;rubSubmitted=false;rubReserved=false;rubEntry=null;
+ selected=b;selectedMeme=b.dataset.meme==='1';payMethod='p';orderCode=makeOrderCode_();rubRequestId=orderCode;rubSubmitted=false;rubReserved=false;rubEntry=null;rubAutoErr_=false;
  ['nick','tg','details','memeRange','payP','payR'].forEach(id=>document.getElementById(id).disabled=false);updateRubNotify_();
  document.querySelector('#memePicker').hidden=!selectedMeme;
  document.querySelector('#mt').textContent=b.dataset.name;
@@ -428,21 +429,26 @@ function openOrder(b){const pausedItem=catalogItem(b),pendingBefore=pendingPumpo
  const idea=pendingIdea_();if(catalogItem(b)&&catalogItem(b).sku==='idea'&&idea&&pUser&&idea.actorId===pUser.twitchId){document.getElementById('details').value=idea.details;document.getElementById('tg').value=idea.contact;document.getElementById('details').disabled=true;document.getElementById('tg').disabled=true;document.getElementById('send').textContent='Повторить отправку идеи';}}
 document.querySelectorAll('.order').forEach(b=>b.onclick=()=>openOrder(b));
 document.querySelector('#payP').onclick=()=>{payMethod='p';refreshOrder()};
-document.querySelector('#payR').onclick=()=>{payMethod='r';renderDonateQr_();refreshOrder()};
+document.querySelector('#payR').onclick=()=>{payMethod='r';refreshOrder();prepareRub_(true)};
 ['nick','tg','details'].forEach(id=>{document.querySelector('#'+id).oninput=()=>refreshOrder()});
-document.querySelector('#nickLoginHint').onclick=()=>{const ab=document.getElementById('authBtn');
- if(ab&&ab.onclick)ab.onclick();else document.getElementById('authModal').classList.add('show');};
+
 function updateRubNotify_(){
  const notify=document.getElementById('tgShare'),prepare=document.getElementById('rubPrepare'),note=document.getElementById('notifyStatus');
- const ready=!!(API_BASE&&apiStatus&&apiStatus.rubOrdersReady),pending=pendingRub_();
- prepare.hidden=!ready||rubReserved||rubSubmitted;prepare.disabled=!ready||rubBusy;
- if(pending&&!rubReserved)prepare.textContent='Восстановить заказ';else prepare.textContent='Подготовить заказ';
+ const ready=!!(API_BASE&&apiStatus&&apiStatus.rubOrdersReady),pending=pendingRub_(),loggedIn=!!(pUser&&pUser.server&&pUser.twitchId&&sessionToken);
+ prepare.hidden=!ready||rubReserved||rubSubmitted||(loggedIn&&!rubAutoErr_);prepare.disabled=!ready||rubBusy;
+ prepare.textContent=!loggedIn?'Войти через Twitch':(pending&&!rubReserved?'Восстановить заказ':'Повторить подготовку');
  notify.disabled=!ready||!rubReserved||rubSubmitted||rubBusy;
- note.textContent=rubSubmitted?(apiStatus&&apiStatus.devMock?'Демо: сообщение в Telegram не отправлено.':'Оповещение отправлено. Оплату проверит хозяйка.'):!ready?'Оповещения пока подключаются.':rubReserved?(rubEntry&&rubEntry.reported?'Ты сообщил об оплате. Если оповещение не подтвердилось, повтори отправку.':'После оплаты отправь оповещение хозяйке.'):'Подготовь заказ перед оплатой.';
+ note.textContent=rubSubmitted?(apiStatus&&apiStatus.devMock?'Демо: сообщение в Telegram не отправлено.':'Оповещение отправлено. Оплату проверят вручную.'):!ready?'Оповещения пока подключаются.':rubReserved?(rubEntry&&rubEntry.reported?'Ты сообщил об оплате. Если оповещение не подтвердилось, повтори отправку.':'Оплати по QR и нажми «Я оплатил(а)».'):!loggedIn?'Войди через Twitch, чтобы получить QR-код на оплату.':rubAutoErr_?'Не получилось открыть оплату. Нажми «Повторить подготовку».':'Готовим оплату — QR появится через секунду.';
 }
-document.getElementById('rubPrepare').onclick=async()=>{
- if(rubBusy||!apiStatus||!apiStatus.rubOrdersReady)return;
- if(!pUser||!pUser.server||!pUser.twitchId||!sessionToken){msg('Войди через Twitch, чтобы подготовить заказ ✨');return;}
+function openAuth_(){const ab=document.getElementById('authBtn');if(ab&&ab.onclick)ab.onclick();else document.getElementById('authModal').classList.add('show')}
+document.getElementById('nickLoginHint').onclick=openAuth_;
+document.getElementById('rubPrepare').onclick=()=>prepareRub_(false);
+async function prepareRub_(auto){
+ rubAutoErr_=false;
+ if(rubBusy||!apiStatus||!apiStatus.rubOrdersReady){refreshOrder();return;}
+ if(!pUser||!pUser.server||!pUser.twitchId||!sessionToken){
+  if(auto){rubEntry=null;refreshOrder();return;}
+  msg('Войди через Twitch, чтобы получить QR-код ✨');openAuth_();return;}
  const item=catalogItem(selected),pending=pendingRub_();
  if(pending&&pending.actorId!==pUser.twitchId){msg('Незавершённый заказ принадлежит другому Twitch-аккаунту.');return;}
  if(pending&&(!item||pending.sku!==item.sku)){msg('Сначала восстанови заказ «'+pending.name+'».');return;}
@@ -454,8 +460,11 @@ document.getElementById('rubPrepare').onclick=async()=>{
   entry={actorId:pUser.twitchId,requestId:orderCode,sku:item.sku,name:item.name,expectedPrice:currentPrice().pR,memes:selectedMeme?Number(document.getElementById('memeRange').value):0,contact:document.getElementById('tg').value,details:document.getElementById('details').value,reported:false};
   if(!storeRub_(entry)){msg('Разреши хранение данных вкладки для восстановления заказа.');return;}
  }
- rubEntry=entry;orderCode=entry.requestId;rubRequestId=entry.requestId;lockRubDraft_(entry);
- const token=sessionToken;rubBusy=true;updateRubNotify_();document.getElementById('notifyStatus').textContent='Подготавливаем заказ…';
+ rubEntry=entry;orderCode=entry.requestId;rubRequestId=entry.requestId;
+ if(!document.getElementById('details').value)document.getElementById('details').value=entry.details||'';
+ if(!document.getElementById('tg').value)document.getElementById('tg').value=entry.contact||'';
+ refreshOrder();
+ const token=sessionToken;rubBusy=true;updateRubNotify_();document.getElementById('notifyStatus').textContent='Открываем оплату…';
  try{const result=await apiRequest('rubReserve',{token,requestId:entry.requestId,sku:entry.sku,expectedPrice:entry.expectedPrice,memes:entry.memes,details:entry.details,contact:entry.contact});
   if(token!==sessionToken)return;
   if(result.id!==entry.requestId||result.price!==entry.expectedPrice)throw new Error('Ответ сервера не совпал с заказом.');
@@ -464,6 +473,7 @@ document.getElementById('rubPrepare').onclick=async()=>{
   else {rubEntry=null;try{sessionStorage.removeItem(RUB_PENDING_KEY)}catch(_){}throw new Error('Статус заказа изменился. Проверь профиль.');}
   refreshOrder();
  }catch(e){if(token!==sessionToken)return;
+  rubAutoErr_=true;
   if(['price_changed','item_paused','rate_limited','catalog_unavailable','bad_request'].includes(e.code)){try{sessionStorage.removeItem(RUB_PENDING_KEY)}catch(_){}rubEntry=null;['nick','tg','details','memeRange','payP','payR'].forEach(id=>document.getElementById(id).disabled=false);if(e.code==='price_changed'||e.code==='item_paused')refreshCatalogPrices_();}
   document.getElementById('notifyStatus').textContent=(e.message||'Ответ не получен.')+' Проверь заказ и повтори подготовку.';rubBusy=false;document.getElementById('rubPrepare').disabled=false;return;
  }finally{rubBusy=false;}
@@ -474,7 +484,7 @@ document.getElementById('tgShare').onclick=async()=>{
  const entry=rubEntry,token=sessionToken;entry.reported=true;
  if(!storeRub_(entry)){msg('Разреши хранение данных вкладки для восстановления заказа.');return;}
  rubBusy=true;updateRubNotify_();renderDonateQr_();document.getElementById('notifyStatus').textContent='Отправляем оповещение…';
- try{const result=await apiRequest('rubNotify',{token,requestId:entry.requestId});
+ try{const result=await apiRequest('rubNotify',{token,requestId:entry.requestId,details:document.getElementById('details').value,contact:document.getElementById('tg').value});
   if(token!==sessionToken)return;if(result.id!==entry.requestId)throw new Error('Ответ сервера не совпал с заказом.');
   rubSubmitted=true;try{sessionStorage.removeItem(RUB_PENDING_KEY)}catch(_){}
  }catch(e){if(token===sessionToken){rubBusy=false;updateRubNotify_();document.getElementById('notifyStatus').textContent=(e.message||'Оповещение не подтверждено.')+' Повтори отправку; повторно оплачивать не нужно.';}return;}
@@ -513,7 +523,7 @@ async function loadPumponRecovery_(){
    else {note.textContent='Заказ подготовлен, пумпоны ещё не списаны. Проверь детали перед подтверждением.';document.getElementById('pfPumponSubmit').hidden=false;document.getElementById('pfPumponCancel').hidden=false;}
   }else if(local){
    if(local.actorId!==pUser.twitchId){note.textContent='В этой вкладке есть запрос другого Twitch-аккаунта. Войди под ним, чтобы проверить его.';return;}
-   if(!validPumponDraft_(local)||!Number.isSafeInteger(local.generation)||local.generation<0){note.textContent='Не удалось проверить версию локального запроса. Обратись к хозяйке.';return;}
+   if(!validPumponDraft_(local)||!Number.isSafeInteger(local.generation)||local.generation<0){note.textContent='Не удалось проверить версию локального запроса. Обнови страницу и попробуй снова.';return;}
    note.textContent='Ответ на подготовку не получен. Повтори подготовку того же заказа: списания при подготовке нет.';document.getElementById('pfPumponPrepare').hidden=false;
   }else note.textContent='Незавершённых заказов за пумпоны нет.';
  }catch(e){if(seq===pumponRecoverySeq_&&token===sessionToken)note.textContent=(e.message||'Не удалось проверить заказ.')+' Обнови проверку перед новым заказом.';}
@@ -577,7 +587,7 @@ async function finishPumponRecovery_(action){
    pumponRecoverySeq_++;pumponRecoveryDraft_=null;
    document.getElementById('pfPumponDraft').innerHTML='';
    ['pfPumponPrepare','pfPumponSubmit','pfPumponCancel','pfPumponAck'].forEach(id=>document.getElementById(id).hidden=true);
-   note.textContent='Заказ оформлен: списано ✦ '+memeFmt(draft.expectedPrice)+'. Хозяйке ушло уведомление.';
+   note.textContent='Заказ оформлен: списано ✦ '+memeFmt(draft.expectedPrice)+'. Уведомление отправлено.';
    msg('Заказ оформлен ✦ '+memeFmt(draft.expectedPrice));
    if(token===sessionToken)apiRequest('me',{token}).then(r=>{if(token===sessionToken)applyServerUser(r.user,r.orders);}).catch(()=>{});
   }else{
@@ -740,7 +750,7 @@ async function loadRubRecovery_(){
   if(!Array.isArray(result.orders))throw new Error('Не удалось прочитать список заказов.');
   rubRecoveryOrders_=result.orders.filter(o=>/^LP-[a-f0-9]{24}$/.test(o.id)&&['ожидает оплаты','ожидает проверки · уведомление не отправлено'].includes(o.status));
   box.innerHTML=rubRecoveryOrders_.map(o=>'<div class="porder"><div class="porder-top"><span>'+escHtml(o.title)+'</span><span>'+escHtml(o.price)+'</span></div><div class="porder-meta">'+escHtml(fmtDate(o.date))+' · #'+escHtml(o.id)+'</div><div class="porder-meta">'+(o.status==='ожидает оплаты'?'Оплата ещё не отмечена.':'Оповещение не подтверждено.')+'</div><button type="button" class="button" data-rub-recovery="'+escHtml(o.id)+'">Я оплатил(а) — отправить оповещение</button></div>').join('');
-  status.textContent=rubRecoveryOrders_.length?(result.hasMore?'Показаны последние 50 заявок. За остальными обратись к хозяйке.':'Выбери только заказ, который действительно оплачен.'):'Незавершённых рублёвых заказов не найдено.';
+  status.textContent=rubRecoveryOrders_.length?(result.hasMore?'Показаны последние 50 заявок. Остальные — в истории заказов Telegram.':'Выбери только заказ, который действительно оплачен.'):'Незавершённых рублёвых заказов не найдено.';
  }catch(e){if(seq===rubRecoverySeq_&&token===sessionToken)status.textContent=(e.message||'Не удалось загрузить заказы.')+' Попробуй обновить список.';}
 }
 document.getElementById('pfRubRefresh').onclick=()=>loadRubRecovery_();
@@ -754,7 +764,7 @@ document.getElementById('pfRubOrders').onclick=async e=>{
   if(result.id!==id)throw new Error('Ответ сервера не совпал с заказом.');
   const pending=pendingRub_();if(pending&&pending.requestId===id&&pUser&&pending.actorId===pUser.twitchId)try{sessionStorage.removeItem(RUB_PENDING_KEY)}catch(_){}
   if(rubEntry&&rubEntry.requestId===id){rubSubmitted=true;updateRubNotify_();renderDonateQr_();}
-  await loadRubRecovery_();if(token===sessionToken)status.textContent=apiStatus&&apiStatus.devMock?'Демо: сообщение в Telegram не отправлено.':'Оповещение отправлено. Хозяйка проверит оплату вручную.';
+  await loadRubRecovery_();if(token===sessionToken)status.textContent=apiStatus&&apiStatus.devMock?'Демо: сообщение в Telegram не отправлено.':'Оповещение отправлено. Оплату проверят вручную.';
  }catch(err){if(token===sessionToken){status.textContent=(err.message||'Ответ не получен.')+' Повтори отправку этого же оповещения; повторно оплачивать не нужно.';e.target.disabled=false;}}
  finally{rubRecoveryBusy_=false;}
 };
