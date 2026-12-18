@@ -316,6 +316,14 @@ function findRow_(table, pred) {
   return null;
 }
 
+/** Число из листа «Настройки» с запасным значением, если ключа нет или он пустой. */
+function settingNum_(cfg, key, fallback) {
+  var raw = cfg ? cfg[key] : undefined;
+  if (raw === undefined || raw === null || String(raw).replace(/\s/g, '') === '') return fallback;
+  var n = Number(String(raw).replace(/\s|\u00a0/g, '').replace(',', '.'));
+  return isFinite(n) ? n : fallback;
+}
+
 function settings_() {
   var out = {};
   try {
@@ -384,17 +392,32 @@ function ensureUser_(key, nick, twitchId) {
     }
     return userPublic_(found.rec.row);
   }
+  var cfg = settings_();
+  var bonus = settingNum_(cfg, 'монет_за_первый_вход', LAVKA.FIRST_ENTRY_BONUS);
   var row = {
     'ключ': key,
     'twitch_id': twitchId || '',
     'ник': nick || key,
-    'баланс': 0,
-    'всего_заработано': 0,
+    'баланс': bonus,
+    'всего_заработано': bonus,
     'всего_потрачено': 0,
     'дата_регистрации': now,
     'статус': 'активен'
   };
   appendByHeaders_(found.table, row);
+  if (bonus > 0) {
+    appendByHeaders_(readTable_('Транзакции', LAVKA.TRANSACTIONS_HEADERS), {
+      'id': 'TX-WELCOME-' + randomHex_(4),
+      'дата': now,
+      'twitch_id': twitchId || '',
+      'ник': row['ник'],
+      'тип': 'бонус',
+      'монеты': bonus,
+      'причина': 'Приветственный бонус за первый вход',
+      'баланс_после': bonus,
+      'кто_выполнил': 'сайт'
+    });
+  }
   return userPublic_(row);
 }
 
