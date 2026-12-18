@@ -22,8 +22,8 @@
 <link rel="apple-touch-icon" href="avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- ── Настройки лавки: их читает сайт. lavka-api-url пока пустой = демо-режим ── -->
-<meta name="lavka-api-url" content="">
+<!-- ── Настройки лавки: их читает сайт. lavka-api-url = веб-приложение Apps Script (/exec) ── -->
+<meta name="lavka-api-url" content="https://script.google.com/macros/s/AKfycbyc46x0pHrxR9EK8wvnOckRC_1bdzzK3F-9NebdJnOBelyEeboFNAGcNjTt9EUB8eO1/exec">
 <meta name="lavka-donation-url" content="https://finance.ozon.ru/apps/sbp/ozonbankpay/019d44af-477e-72ba-a88d-68ad68f77327">
 <meta name="lavka-donation-amount-param" content="">
 <meta name="lavka-telegram" content="">
@@ -446,6 +446,52 @@ header{background:#9fae91ed;border-color:#7f9478;box-shadow:0 8px 24px #34452e30
   function byId(id) {
     for (var i = 0; i < S.catalog.length; i++) if (S.catalog[i].id === id) return S.catalog[i];
     return null;
+  }
+
+  /* ───────── каталог из Google-таблицы ───────── */
+  var SHELF_BY_CATEGORY = {
+    'watch-movie': 'movies', 'watch-anime': 'anime', 'watch-adult': 'adult',
+    'games': 'games', 'magic': 'magic', 'idea': 'idea', 'ultimate': 'ultimate'
+  };
+  function num(v) { var n = Number(v); return isFinite(n) ? n : null; }
+  function syncCatalog(items) {
+    if (!items || !items.length) return false;
+    var changed = false;
+    var known = {};
+    S.catalog.forEach(function (it) { known[it.id] = it; });
+    items.forEach(function (srv) {
+      var id = String(srv.id || '');
+      if (!id) return;
+      var it = known[id];
+      if (!it) {
+        var shelf = SHELF_BY_CATEGORY[srv.category] || 'magic';
+        it = {
+          id: id, category: srv.category || 'magic', shelf: shelf,
+          name: srv.name || id, desc: srv.desc || '',
+          icon: srv.icon || '✦', label: shelf === 'ultimate' ? 'редкий дар' : 'новая награда',
+          cta: shelf === 'ultimate' ? 'Призвать' : ''
+        };
+        S.catalog.push(it);
+        changed = true;
+      }
+      if (srv.kind === 'meme') {
+        it.kind = 'meme';
+        it.min = num(srv.min) || 100;
+        it.max = num(srv.max) || 1000;
+        it.step = num(srv.step) || 50;
+        it.pomponsMin = num(srv.pomponsMin) || it.pomponsMin;
+        it.pomponsMax = num(srv.pomponsMax) || it.pomponsMax;
+        it.rublesMin = num(srv.rublesMin) || it.rublesMin;
+        it.rublesMax = num(srv.rublesMax) || it.rublesMax;
+      } else {
+        var pom = num(srv.pompons), rub = num(srv.rubles);
+        if (pom !== null) { if (it.pompons !== pom) changed = true; it.pompons = pom; }
+        if (rub !== null) { if (it.rubles !== rub) changed = true; it.rubles = rub; }
+        it.free = !!srv.free || (it.pompons === 0 && it.rubles === 0 && it.kind !== 'meme');
+      }
+      if (typeof srv.limit === 'string') it.limit = srv.limit;
+    });
+    return changed;
   }
 
   /* ───────── отрисовка витрины ───────── */
@@ -968,6 +1014,11 @@ header{background:#9fae91ed;border-color:#7f9478;box-shadow:0 8px 24px #34452e30
     bind();
     recalc();
     twitchFinish();
+    if (!DEMO) {
+      api('catalog').then(function (res) {
+        if (res && res.ok && syncCatalog(res.items)) { renderShop(); recalc(); }
+      }).catch(function () {});
+    }
     var saved = demoSession();
     if (saved && saved.nick && saved.demo) {
       var found = demoFind(saved.nick);
