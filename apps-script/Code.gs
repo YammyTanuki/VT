@@ -1629,6 +1629,7 @@ function journalHas_(requestId) {
 
 function journalLog_(user, kind, target, description, status, requestId) {
   try {
+    ensureSheet_('Журнал', ADMIN_HEADERS);   // иначе первая запись попадёт в строку заголовков
     appendByHeaders_(journalTable_(), {
       'дата': new Date(),
       'кто': user.nick,
