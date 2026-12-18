@@ -478,7 +478,7 @@ document.getElementById('pfPumponPrepare').onclick=()=>{const local=pendingPumpo
 async function finishPumponRecovery_(action){
  const draft=pumponRecoveryDraft_,token=sessionToken;
  if(pumponBusy_||!token||!pUser||!validPumponDraft_(draft)||!['submit','cancel','ack'].includes(action))return;
- if(action==='submit'&&(draft.submitted||!window.confirm('Подтвердить заказ и списать ✦ '+memeFmt(draft.expectedPrice)+' пумпонов?')))return;
+ if(action==='submit'&&draft.submitted)return;
  if(action==='cancel'&&(draft.submitted||!window.confirm('Отменить этот черновик? Пумпоны не будут списаны.')))return;
  if(action==='ack'&&!draft.submitted)return;
  pumponBusy_=true;const note=document.getElementById('pfPumponStatus');note.textContent=action==='submit'?'Отправляем заказ…':'Сохраняем…';
@@ -487,9 +487,18 @@ async function finishPumponRecovery_(action){
   if(action==='submit'&&result.id!==draft.requestId)throw new Error('Ответ сервера не совпал с заказом.');
   if(action!=='submit'&&result.state!==(action==='ack'?'завершён':'отменён'))throw new Error('Не удалось подтвердить закрытие черновика.');
   if(action!=='submit'){const local=pendingPumpon_();if(local&&local.actorId===pUser.twitchId&&local.requestId===draft.requestId)try{sessionStorage.removeItem(PUMPON_PENDING_KEY)}catch(_){}}
-  if(action==='submit'&&Number.isSafeInteger(result.balance)){pUser.balance=result.balance;balance=result.balance;sync();}
-  await loadPumponRecovery_();
-  if(token===sessionToken){try{const me=await apiRequest('me',{token});if(token===sessionToken)applyServerUser(me.user,me.orders);}catch(_){}}
+  if(action==='submit'){
+   if(Number.isSafeInteger(result.balance)){pUser.balance=result.balance;balance=result.balance;sync();}
+   pumponRecoverySeq_++;pumponRecoveryDraft_=null;
+   document.getElementById('pfPumponDraft').innerHTML='';
+   ['pfPumponPrepare','pfPumponSubmit','pfPumponCancel','pfPumponAck'].forEach(id=>document.getElementById(id).hidden=true);
+   note.textContent='Заказ оформлен: списано ✦ '+memeFmt(draft.expectedPrice)+'. Хозяйке ушло уведомление.';
+   msg('Заказ оформлен ✦ '+memeFmt(draft.expectedPrice));
+   if(token===sessionToken)apiRequest('me',{token}).then(r=>{if(token===sessionToken)applyServerUser(r.user,r.orders);}).catch(()=>{});
+  }else{
+   await loadPumponRecovery_();
+   if(token===sessionToken){try{const me=await apiRequest('me',{token});if(token===sessionToken)applyServerUser(me.user,me.orders);}catch(_){}}
+  }
  }catch(e){if(token===sessionToken){await loadPumponRecovery_();if(token===sessionToken)note.textContent=(e.message||'Ответ не получен.')+' Проверь состояние заказа перед повтором.';}}
  finally{pumponBusy_=false;}
 }
