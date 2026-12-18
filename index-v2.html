@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лавка Пумпон — магический магазин YammyTanuki</title>
+<meta name="description" content="Лавка Пумпон — магазин наград стримера YammyTanuki: совместные просмотры, игры, Таро, мем-пакеты и подарки судьбы за пумпоны или рубли.">
+<link rel="canonical" href="https://yammytanuki.github.io/VT/">
+<meta name="theme-color" content="#3d6144">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Лавка Пумпон">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Лавка Пумпон — магический магазин YammyTanuki">
+<meta property="og:description" content="Пумпоны за активность на стриме превращаются в маленькие чудеса: просмотры, игры, Таро, мемы и подарки судьбы.">
+<meta property="og:url" content="https://yammytanuki.github.io/VT/">
+<meta property="og:image" content="https://yammytanuki.github.io/VT/avatar.jpg">
+<meta property="og:image:alt" content="Хозяйка лавки YammyTanuki">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Лавка Пумпон — магический магазин YammyTanuki">
+<meta name="twitter:description" content="Пумпоны за активность на стриме превращаются в маленькие чудеса.">
+<meta name="twitter:image" content="https://yammytanuki.github.io/VT/avatar.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%233d6144'/><text x='50' y='70' font-size='58' text-anchor='middle'>🌸</text></svg>">
+<link rel="apple-touch-icon" href="avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- ── Настройки лавки: их читает сайт. lavka-api-url = веб-приложение Apps Script (/exec) ── -->
+<meta name="lavka-api-url" content="https://script.google.com/macros/s/AKfycbyc46x0pHrxR9EK8wvnOckRC_1bdzzK3F-9NebdJnOBelyEeboFNAGcNjTt9EUB8eO1/exec">
+<meta name="lavka-donation-url" content="https://finance.ozon.ru/apps/sbp/ozonbankpay/019d44af-477e-72ba-a88d-68ad68f77327">
+<meta name="lavka-donation-amount-param" content="">
+<meta name="lavka-telegram" content="">
+<meta name="lavka-channel" content="https://www.twitch.tv/yammytanuki">
+<meta name="lavka-demo-start" content="5000">
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap');
+:root{--night:#171524;--deep:#211b35;--plum:#372746;--ink:#30253c;--gold:#f4cf82;--lilac:#d8b6f0;--rose:#f4aeca;--mist:#8d789f;--paper:#fffaf2;--line:#eadac5}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f1e8;color:var(--ink);font:14px Manrope, sans-serif}body:before{content:'✦  ·  ✧  ·  ✦';position:fixed;inset:0;z-index:-1;pointer-events:none;color:#b18fbc22;font-size:25px;letter-spacing:55px;line-height:120px;word-break:break-all}.wrap{max-width:1150px;padding:0 26px;margin:auto}a{color:inherit;text-decoration:none}.topline{background:#201a30;color:#e8d8ef;font-size:10px;text-align:center;padding:8px;letter-spacing:.6px}.topline span{color:var(--gold)}header{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center;font:700 13px Unbounded}.seal{width:40px;height:40px;border:1px solid #ddc18a;border-radius:50%;display:grid;place-items:center;color:#6f4b54;background:radial-gradient(circle,#fff4d9,#ebd9f1);font-size:22px;box-shadow:0 0 18px #dec88c70}.nav{display:flex;gap:28px;color:#756780;font-size:12px;font-weight:800}.nav a:hover{color:#a96987}.wallet{background:#fffaf2;border:1px solid #e8d4a6;padding:10px 14px;border-radius:999px;color:#76592a;font-size:11px;font-weight:800;box-shadow:0 4px 16px #61482410}.hero{min-height:398px;position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(circle at 79% 35%,#885c83 0,transparent 31%),radial-gradient(circle at 95% 93%,#554064 0,transparent 37%),linear-gradient(115deg,#231d36,#382746 62%,#52344b);box-shadow:0 18px 45px #31223a24;color:white;display:flex;align-items:center;padding:48px 55px}.hero:before{content:'✧';position:absolute;left:52%;top:14%;font-size:44px;color:#f6dc9d;animation:twinkle 2s infinite alternate}.hero:after{content:'✦';position:absolute;left:61%;bottom:22%;font-size:26px;color:#e6c5fa;animation:twinkle 1.4s infinite alternate}@keyframes twinkle{to{opacity:.25;transform:scale(.7) rotate(25deg)}}.hero-copy{max-width:560px;position:relative;z-index:2}.kicker{color:#f1d58f;font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;display:flex;align-items:center;gap:8px}.spark{width:7px;height:7px;border-radius:50%;background:#f7d681;box-shadow:0 0 13px #ffdc7d}.hero h1{font:600 clamp(34px,5vw,57px)/1.13 Unbounded;margin:20px 0 14px;letter-spacing:-2px}.hero h1 em{font-style:normal;color:#f3c9e1}.hero p{color:#e3d7e9;line-height:1.75;font-size:13px;max-width:415px;margin:0 0 25px}.button{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(110deg,#f1d48d,#e8b86c);color:#342443;border:0;border-radius:11px;padding:13px 18px;font:800 12px Manrope;cursor:pointer;box-shadow:0 6px 20px #15101a50;transition:.22s}.button:hover{transform:translateY(-3px);box-shadow:0 10px 25px #e4ba6260}.portrait{position:absolute;right:43px;bottom:-32px;width:360px;height:360px;object-fit:cover;object-position:center 41%;border:4px solid #f8e5ef;border-radius:48% 48% 18px 18px;box-shadow:0 0 0 9px #f1d48d30,0 0 45px #eca4d177;animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}.hero-note{position:absolute;right:30%;bottom:30px;background:#fff8e8;color:#64454f;padding:11px 14px;border-radius:12px;font-size:10px;font-weight:800;box-shadow:0 7px 25px #17101d55;transform:rotate(-4deg)}.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:34px 0 25px}.welcome h2{font:600 24px Unbounded;margin:0 0 7px}.welcome p{margin:0;color:#7b6f80;font-size:12px}.balance{background:#fff8e6;color:#7c5f2d;border:1px solid #ead8a6;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:800}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:19px}.tab{border:1px solid #e8d9c8;border-radius:999px;background:#fffaf4;color:#746a79;padding:9px 14px;font:800 10px Manrope;cursor:pointer;transition:.2s}.tab:hover,.tab.active{background:#352743;border-color:#352743;color:#f5d58d;box-shadow:0 5px 13px #30213b28;transform:translateY(-1px)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(150deg,#fffdf8,#fff7f2);border:1px solid #ebdfd0;border-radius:18px;padding:19px;min-height:218px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.25s;box-shadow:0 6px 19px #3525440b}.card:after{content:'✧';position:absolute;right:15px;top:12px;color:#d7badb;font-size:17px;opacity:.7;transition:.3s}.card:hover{transform:translateY(-6px);border-color:#dbb7db;box-shadow:0 15px 30px #38284418}.card:hover:after{transform:rotate(40deg) scale(1.4);color:#b382c8}.card-top{display:flex;align-items:center;justify-content:space-between}.icon{width:44px;height:44px;border-radius:14px;background:#f5e6ef;display:grid;place-items:center;font-size:22px}.label{font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:#967e9b;font-weight:800}.card h3{font-size:15px;margin:15px 0 6px}.card p{font-size:11px;color:#817788;line-height:1.6;margin:0 0 18px;flex:1}.bottom{border-top:1px solid #f0e7dd;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.cost{font-size:11px;color:#9b793b;font-weight:800}.order{border:0;background:#eee2f0;color:#604369;border-radius:9px;padding:9px 12px;font:800 10px Manrope;cursor:pointer;transition:.2s}.order:hover{background:#e1c8e6;transform:scale(1.04)}.coins{margin:30px 0 0;background:linear-gradient(110deg,#fff7df,#fff9ef 65%,#f6e8f3);border:1px solid #ead9b4;border-radius:20px;padding:22px 25px;display:grid;grid-template-columns:1.1fr 1.5fr auto;align-items:center;gap:20px}.coins h3{font:600 16px Unbounded;margin:0 0 6px}.coins p{font-size:10px;color:#887b84;margin:0;line-height:1.5}.slider-head{display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin-bottom:9px;color:#725b69}.slider-head b{color:#947331}.range{width:100%;accent-color:#9b6aa4}.ticks{display:flex;justify-content:space-between;font-size:9px;color:#978891}.note{grid-column:1/-1;font-size:9px;color:#9b8c94;margin-top:-13px}.ultimate-heading{display:flex;align-items:center;gap:10px;margin:36px 0 14px;color:#967127;font:700 12px Unbounded}.ultimate-heading:after{content:'';height:1px;background:#e3ce99;flex:1}.ultimate .card{background:linear-gradient(145deg,#fff6d8,#fffaf7);border-color:#e9cf87}.ultimate .card:before{content:'ПОДАРОК СУДЬБЫ';position:absolute;right:-30px;top:17px;transform:rotate(35deg);font-size:7px;font-weight:900;letter-spacing:.7px;background:linear-gradient(90deg,#ddbd69,#ffedaa);color:#604b22;padding:5px 31px}.ultimate .icon{background:#fff0c5}.ultimate .order{background:#f3e2aa;color:#68521e}.ultimate .card:hover{animation:golden 1.25s ease-in-out infinite alternate}@keyframes golden{to{box-shadow:0 0 27px #e8cc7c77,0 15px 25px #654c1412;transform:translateY(-4px)}}.how{margin:48px 0 55px;border-radius:20px;background:linear-gradient(110deg,#eee5f2,#fff3ed);border:1px solid #e8d9e7;padding:26px 30px;display:grid;grid-template-columns:1fr 2fr;gap:25px;align-items:center}.how h2{font:600 19px Unbounded;margin:0 0 8px}.how p{font-size:11px;color:#817485;line-height:1.6;margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{background:#fffaf4;border:1px solid #ede2dd;border-radius:13px;padding:14px}.step i{font-style:normal;font-size:20px}.step b{display:block;font-size:10px;margin:7px 0 4px}.step small{color:#857a88;font-size:9px;line-height:1.4}.foot{border-top:1px solid #e7d9e1;padding:19px 0 28px;color:#8e8290;display:flex;justify-content:space-between;font-size:10px}.foot a{color:#85608f;font-weight:800}.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,130px);transition:.3s;background:#2d223a;color:#fff8ed;padding:13px 18px;border-radius:11px;font-size:12px;box-shadow:0 10px 30px #160d2070;z-index:5}.toast.show{transform:translate(-50%,0)}.modal-bg{position:fixed;inset:0;z-index:4;background:#171222b8;display:none;place-items:center;padding:20px}.modal-bg.show{display:grid}.modal{background:#fffaf3;border:1px solid #e3c98b;box-shadow:0 20px 65px #0d091355;border-radius:20px;padding:25px;max-width:390px;width:100%}.modal h3{font:600 20px Unbounded;margin:0 0 10px}.modal p{font-size:12px;line-height:1.6;color:#817485}.modal input,.modal textarea{width:100%;border:1px solid #e8d9df;border-radius:10px;padding:11px;font:12px Manrope;margin:5px 0 10px;background:white}.modal textarea{height:78px;resize:vertical}.actions{display:flex;gap:9px}.actions button{flex:1}.cancel{background:#eee7ed;color:#62546a}.reveal{animation:reveal .55s both}@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.wrap{padding:0 16px}.nav{height:68px}.navlinks{display:none}.hero{min-height:440px;padding:34px 24px;align-items:flex-start}.hero h1{font-size:35px}.hero p{max-width:320px}.portrait{width:54%;height:230px;right:0;bottom:0;object-position:center 40%;border-radius:48% 48% 0 0}.hero-note{right:42%;bottom:25px;font-size:9px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:15px;min-height:220px}.coins{grid-template-columns:1fr 1fr;padding:18px;gap:14px}.coins .button{grid-column:1/-1;justify-content:center}.welcome{align-items:flex-start;flex-direction:column}.how{grid-template-columns:1fr;padding:22px}.foot{flex-direction:column;gap:9px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.coins{grid-template-columns:1fr}.coins .button{grid-column:auto}.note{margin-top:0}.hero{min-height:460px}.portrait{width:63%}}
+@media(prefers-reduced-motion:no-preference){.hero-copy{animation:reveal .65s both}.card{animation:reveal .55s both}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}}
+
+/* Green + blossom palette, inspired by the supplied garden reference */
+:root{--night:#20392a;--deep:#294634;--plum:#385546;--ink:#304337;--gold:#e9cb7d;--lilac:#d7e7be;--rose:#efadc2;--mist:#6e8b70;--paper:#fffaf5;--line:#d9e4ce}
+body{background:linear-gradient(130deg,#f5f7e9,#fdf1f4 48%,#f5f7e9);color:#304337}
+body:after{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,#f4f6e9a8,#fff3f5b0),url('pink-books.jpg') center 18%/cover no-repeat;opacity:.22}
+body:before{color:#6e9a6330}
+.topline{background:#304b37;color:#f7f2e4}.topline span{color:#ffc0d0}.seal{border-color:#cedaa6;background:radial-gradient(circle,#fff4e2,#d9e9c8);color:#496348;box-shadow:0 0 18px #90b47555}.nav{color:#536c55}.nav a:hover{color:#d66e91}.wallet,.balance{background:#fff8e8;border-color:#d9d59f;color:#687442}
+.hero{background:radial-gradient(circle at 83% 37%,#dc9cac 0,transparent 32%),radial-gradient(circle at 94% 90%,#7d9a67 0,transparent 39%),linear-gradient(115deg,#354f39,#496746 55%,#78614e);box-shadow:0 18px 45px #344b3030}.hero:before{color:#f4d3d3}.hero:after{color:#e9eebd}.kicker{color:#f1dfaa}.spark{background:#f1dfaa;box-shadow:0 0 13px #f4e1a0}.hero h1 em{color:#ffc5d4}.hero p{color:#f0e9dd}.button{background:linear-gradient(110deg,#f1c1ce,#f0d994);color:#354936;box-shadow:0 6px 20px #18231750}.button:hover{box-shadow:0 10px 25px #edb0c780}.portrait{border-color:#fff0e7;box-shadow:0 0 0 9px #d7edb434,0 0 45px #edb5c977}.hero-note{background:#fff8e9;color:#566647}.welcome p{color:#758575}.tab{border-color:#dbe3ce;background:#fffaf4;color:#627265}.tab:hover,.tab.active{background:#3d5c42;border-color:#3d5c42;color:#f5d99a;box-shadow:0 5px 13px #334a3430}.card{background:linear-gradient(150deg,#fffdf7,#f8fff3);border-color:#dfe6d4;box-shadow:0 6px 19px #41583e10}.card:hover{border-color:#d9a7b8;box-shadow:0 15px 30px #735d4c1b}.card:after{color:#e5afc0}.card:hover:after{color:#cb7f98}.icon{background:#e9f0db}.label{color:#738663}.card p{color:#788477}.bottom{border-color:#e8eddf}.cost{color:#818354}.order{background:#e7efdc;color:#4f6849}.order:hover{background:#f1d8dd}.coins{background:linear-gradient(110deg,#edf3d9,#fff9ec 58%,#fbe9ed);border-color:#d9e3c9}.coins p{color:#73816c}.slider-head{color:#617354}.slider-head b{color:#9c6b58}.range{accent-color:#c8788c}.ticks{color:#818a76}.note{color:#82907b}.ultimate-heading{color:#70844b}.ultimate-heading:after{background:#d8dfbe}.ultimate .card{background:linear-gradient(145deg,#fff5d9,#fffaf4 70%);border-color:#e4d294}.ultimate .card:before{background:linear-gradient(90deg,#d2d89a,#f4e6b5);color:#53613b}.ultimate .icon{background:#f4efce}.ultimate .order{background:#ece7c3;color:#637044}.ultimate .card:hover{animation:golden-garden 1.25s ease-in-out infinite alternate}@keyframes golden-garden{to{box-shadow:0 0 28px #d6d9958a,0 15px 25px #654c1412;transform:translateY(-4px)}}.how{background:linear-gradient(110deg,#e9f0dc,#fae9ed);border-color:#dce5d2}.how p{color:#778477}.step{background:#fffaf4;border-color:#e3e9da}.step small{color:#788477}.foot{border-color:#dfe6d7;color:#788675}.foot a{color:#728b5b}.toast{background:#304a36;color:#fff8ed}.modal{border-color:#d8e1bd}.modal input,.modal textarea{border-color:#dde5d8}.cancel{background:#e9efdf;color:#52634f}
+
+
+/* Spring garden atmosphere — no stark white surfaces */
+body{background:linear-gradient(135deg,#d8e4c5,#e8e7c7 34%,#f0cbd5 68%,#d9e5c9);color:#2e4435}
+body:after{background:linear-gradient(180deg,#dce8c755,#f3dce077),url('pink-books.jpg') center 25%/cover no-repeat;opacity:.39}
+.wrap{position:relative}.topline{background:#314b37eF}header{background:#dce7c9c9;border:1px solid #bdcda9;border-radius:0 0 18px 18px;padding-left:20px;padding-right:20px;box-shadow:0 7px 20px #485c3920}.hero{background:radial-gradient(circle at 82% 33%,#d58eaa 0,transparent 34%),radial-gradient(circle at 95% 92%,#75965e 0,transparent 43%),linear-gradient(118deg,#304c36,#486b45 58%,#78596c);border:1px solid #b2c69b;box-shadow:0 19px 50px #38563735}.hero:before{content:'❀';left:55%;top:12%;font-size:56px;color:#f9d5dc;animation:petal-drift 5s ease-in-out infinite}.hero:after{content:'✧';left:68%;bottom:20%;color:#fff0b8}@keyframes petal-drift{50%{transform:translateY(12px) rotate(22deg);opacity:.5}}
+/* model portrait in a proper circular enchanted frame */
+.portrait{width:310px;height:310px;right:54px;bottom:36px;object-fit:cover;object-position:center 40%;border-radius:50%;border:5px solid #f8d8dd;box-shadow:0 0 0 4px #f1d891,0 0 0 12px #bfd49b8c,0 0 44px #f0a8c780;animation:bob 5s ease-in-out infinite,ring-glow 4s ease-in-out infinite alternate}@keyframes ring-glow{to{box-shadow:0 0 0 4px #f1d891,0 0 0 13px #e5bad2ba,0 0 52px #f0a8c7a6}}
+.hero-note{right:31%;bottom:33px;background:#f7edda;color:#4c6541}.welcome{background:#e3ebd4c9;border:1px solid #c9d8b8;border-radius:17px;padding:18px 20px}.welcome h2{color:#344d39}.balance{background:#f3ead1;border-color:#d8ca99;color:#657043}
+.tab{background:#e8eddc;border-color:#c6d5b8;color:#526a52}.tab.active,.tab:hover{background:#3d6144;color:#f6dfad;border-color:#3d6144}.card{background:linear-gradient(145deg,#f5eddf,#e6edd9 76%);border-color:#c8d8bc;box-shadow:0 8px 23px #3e593520}.card:hover{background:linear-gradient(145deg,#f9e1e5,#e6efd9);border-color:#d49cac}.icon{background:#f2dfe2}.card h3{color:#314b39}.card p{color:#657363}.bottom{border-color:#d5deca}.order{background:#d6e4c6;color:#456048}.order:hover{background:#f0cbd5}.coins{background:linear-gradient(110deg,#e1eacb,#f5ebd9 55%,#f2dce1);border-color:#c8d7b9;box-shadow:0 10px 28px #435c3515}.ultimate .card{background:linear-gradient(145deg,#f3edcf,#f2e4e5 75%);border-color:#d8cc91}.ultimate .icon{background:#ece9c8}.ultimate .order{background:#e8dfb0;color:#58613b}.how{background:linear-gradient(110deg,#dce8cb,#f0dce2);border-color:#c8d9bb}.step{background:#eaf0df;border-color:#d1dfc3}.foot{border-color:#bdcfae;color:#52684e}.foot a{color:#7c4c67}.modal{background:#edf0de;border-color:#c9d8b1}.modal input,.modal textarea{background:#f9f3e8;border-color:#cddbc4}
+@media(max-width:760px){.portrait{width:220px;height:220px;right:18px;bottom:24px;object-position:center 39%;border-width:4px;box-shadow:0 0 0 3px #f1d891,0 0 0 8px #bfd49b8c,0 0 34px #f0a8c780}.hero-note{right:43%;bottom:20px}.welcome{margin-top:24px}}@media(max-width:430px){.portrait{width:190px;height:190px;right:10px;bottom:20px}.hero-note{right:42%}}
+
+
+/* Blooming motion and category shelves */
+.portrait-frame{position:absolute;width:330px;height:330px;right:44px;bottom:30px;border-radius:50%;z-index:1;display:grid;place-items:center;isolation:isolate}
+.portrait-frame:before{content:'❀';position:absolute;left:50%;top:-22px;z-index:4;font-size:39px;line-height:1;color:#ffc3d5;text-shadow:0 0 9px #fff1b9,0 0 20px #f8a4c5;transform-origin:0 187px;animation:flowerOrbit 9s linear infinite}
+.portrait-frame:after{content:'✦';position:absolute;inset:-17px;border:1px dashed #f0d592;border-radius:50%;color:#fff1b0;font-size:21px;text-shadow:0 0 12px #fff;animation:ringTurn 18s linear infinite}
+.portrait-frame .portrait{position:relative;inset:auto;width:100%;height:100%;right:auto;bottom:auto;z-index:2;border-radius:50%;object-fit:cover;object-position:center 40%;border:5px solid #f8d8dd;box-shadow:0 0 0 4px #f1d891,0 0 0 12px #bfd49b8c,0 0 44px #f0a8c780;animation:bob 5s ease-in-out infinite,ring-glow 4s ease-in-out infinite alternate}
+@keyframes flowerOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes ringTurn{to{transform:rotate(360deg)}}
+.hero{overflow:hidden}.hero:before{animation:petal-drift 5s ease-in-out infinite,twinkle 3s ease-in-out infinite alternate}.hero{background-image:radial-gradient(circle at 82% 33%,#d58eaa 0,transparent 34%),radial-gradient(circle at 95% 90%,#75965e 0,transparent 43%),linear-gradient(118deg,#304c36,#486b45 58%,#78596c)}
+.hero-copy{max-width:565px}.shelf-subtitle{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:11px 0 0;color:#596f4e;font:700 12px Unbounded}.shelf-subtitle:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,#bdce9e,transparent)}.shelf-subtitle span{color:#d7839e;font-size:17px}.shelf-subtitle.hidden{display:none!important}
+@media(max-width:760px){.portrait-frame{width:225px;height:225px;right:17px;bottom:22px}.portrait-frame:before{font-size:30px;transform-origin:0 131px;top:-16px}.portrait-frame:after{inset:-12px}.portrait-frame .portrait{width:100%;height:100%;right:auto;bottom:auto}}@media(max-width:430px){.portrait-frame{width:193px;height:193px;right:10px;bottom:18px}.portrait-frame:before{transform-origin:0 112px}}
+
+
+/* Blossoms and diamond stars drift throughout the garden */
+.floating-magic{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;color:#e995ae}.floating-magic span{position:absolute;display:block;opacity:.55;text-shadow:0 0 10px #fff1d6,0 0 17px #eaa5bd;animation:petal-float 9s ease-in-out infinite,petal-turn 13s linear infinite}.floating-magic span:nth-child(1){left:5%;top:23%;font-size:23px;animation-delay:-2s}.floating-magic span:nth-child(2){left:17%;top:61%;font-size:19px;color:#ecd187;animation-delay:-5s}.floating-magic span:nth-child(3){left:31%;top:13%;font-size:16px;animation-delay:-1s}.floating-magic span:nth-child(4){left:45%;top:77%;font-size:22px;color:#e7cb7b;animation-delay:-6s}.floating-magic span:nth-child(5){left:57%;top:34%;font-size:18px;animation-delay:-3s}.floating-magic span:nth-child(6){left:69%;top:83%;font-size:25px;color:#efd17e;animation-delay:-7s}.floating-magic span:nth-child(7){left:78%;top:15%;font-size:20px;animation-delay:-4s}.floating-magic span:nth-child(8){left:91%;top:53%;font-size:23px;color:#f0d78f;animation-delay:-2.5s}.floating-magic span:nth-child(9){left:12%;top:91%;font-size:17px;animation-delay:-7.5s}.floating-magic span:nth-child(10){left:38%;top:48%;font-size:16px;animation-delay:-1.5s}.floating-magic span:nth-child(11){left:85%;top:72%;font-size:18px;animation-delay:-3.5s}.floating-magic span:nth-child(12){left:62%;top:6%;font-size:19px;animation-delay:-5.5s}@keyframes petal-float{0%,100%{transform:translate3d(0,0,0) scale(.82);opacity:.25}50%{transform:translate3d(10px,-22px,0) scale(1.15);opacity:.75}}@keyframes petal-turn{to{rotate:360deg}}
+.hero .kicker:after{content:'✧';font-size:16px;color:#f0d78f;animation:twinkle 1.5s ease-in-out infinite alternate}.welcome h2:after,.how h2:after{content:'  ✧ ❀';font:17px Manrope;color:#d7829e;display:inline-block;animation:soft-glimmer 2.3s ease-in-out infinite alternate}@keyframes soft-glimmer{to{transform:scale(1.12) rotate(6deg);color:#d8bd67;text-shadow:0 0 12px #ffd9e2}}
+.card:not(.ultimate .card):before{content:'✿';position:absolute;left:17px;top:14px;color:#d990a8;font-size:13px;opacity:.7;animation:mini-bloom 3s ease-in-out infinite alternate}@keyframes mini-bloom{to{transform:rotate(28deg) scale(1.22);color:#cbb65e}}.card:not(.ultimate .card) .card-top{padding-left:13px}
+.ultimate .card{background:linear-gradient(115deg,#fff4d5 0%,#f7e4e5 24%,#fff5db 48%,#f4dfeb 70%,#fff0c8 100%);background-size:220% 220%;animation:ultimate-shift 6s ease-in-out infinite,ultimate-glow 3s ease-in-out infinite alternate;border-color:#e0c274;box-shadow:0 0 15px #eacb7140,0 9px 27px #dc94aa24}.ultimate .card:after{content:'✧';right:16px;bottom:14px;top:auto;color:#d3aa4a;font-size:23px;animation:twinkle 1.7s ease-in-out infinite alternate}.ultimate .card:before{background:linear-gradient(90deg,#e9cf80,#f6c4d6,#f4d989);background-size:200% 100%;animation:badge-shimmer 3s linear infinite}@keyframes ultimate-shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes ultimate-glow{to{box-shadow:0 0 29px #e8c56c91,0 0 38px #e99bb675,0 12px 26px #d795a434}}@keyframes badge-shimmer{to{background-position:200% center}}
+.portrait-frame:before{content:'❀';animation:flowerOrbit 7s linear infinite;filter:drop-shadow(0 0 8px #fff4ce)}.portrait-frame:after{border:1px dashed #efc4d3;box-shadow:0 0 18px #efd99a70, inset 0 0 10px #f5c5d866}.hero-note{animation:note-bob 4s ease-in-out infinite}@keyframes note-bob{50%{transform:rotate(2deg) translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.floating-magic span,.portrait-frame:before,.portrait-frame:after,.ultimate .card{animation:none!important}}
+
+
+/* Site-wide motes travel through the entire page height */
+body{position:relative}.floating-magic{position:absolute;inset:0 0 auto;height:100%;min-height:100vh;overflow:hidden;z-index:8}.floating-magic span{pointer-events:none;animation:petal-float 8s ease-in-out infinite,petal-turn 12s linear infinite;will-change:transform}.floating-magic span:nth-child(1){top:5%}.floating-magic span:nth-child(2){top:14%}.floating-magic span:nth-child(3){top:24%}.floating-magic span:nth-child(4){top:34%}.floating-magic span:nth-child(5){top:43%}.floating-magic span:nth-child(6){top:53%}.floating-magic span:nth-child(7){top:62%}.floating-magic span:nth-child(8){top:71%}.floating-magic span:nth-child(9){top:80%}.floating-magic span:nth-child(10){top:89%}.floating-magic span:nth-child(11){top:96%}.floating-magic span:nth-child(12){top:38%}.coins .slider-head b{color:#986b56}.coins .button{background:linear-gradient(110deg,#f1bfd0,#f0d994);color:#354936}.balance{white-space:normal}
+
+
+/* Wallpaper update: soft vintage diamond garden pattern from the supplied reference */
+body{background:#e7e7d2;}
+body:after{background-image:linear-gradient(180deg,#fff9f1a8,#f8eef1ad),url('pink-books.jpg');background-size:auto,390px auto;background-repeat:repeat; background-position:center top;opacity:.72}
+
+
+/* Soft blurred, viewport-filling wallpaper from the new reference */
+body{background:#e8ece0}
+body:after{background-image:linear-gradient(180deg,#fff9f1a0,#f8eef1a0),url('pink-books.jpg');background-size:cover;background-repeat:no-repeat;background-position:center center;opacity:.84;filter:blur(2px);transform:scale(1.025)}
+
+.watch-subnav{display:none;gap:8px;flex-wrap:wrap;margin:-5px 0 18px;padding:12px;background:#d9e4c8cc;border:1px solid #c2d1b2;border-radius:14px}.watch-subnav.show{display:flex}.watch-subnav .tab{background:#f0e7d7}.watch-subnav .tab.active{background:#8c5f77;border-color:#8c5f77;color:#fff4dc}.shelf-subtitle{padding:5px 0}
+
+/* More contrast: shaded garden background and deeper, readable panels */
+body{background:#bac3a9;color:#283d31}
+body:after{background-image:linear-gradient(180deg,#434a3d73,#57494f72),url('pink-books.jpg');background-size:cover;background-repeat:no-repeat;background-position:center center;opacity:.9;filter:blur(1.5px);transform:scale(1.03)}
+header{background:#9fae91ed;border-color:#7f9478;box-shadow:0 8px 24px #34452e30}.brand small{color:#5d7457!important}.nav{color:#455d48}.wallet{background:#d2d6b7;border-color:#a5ad7b;color:#455a3b}.welcome{background:#aebd9fef;border-color:#899d7e;box-shadow:0 8px 22px #33452c24}.welcome p{color:#526a54}.balance{background:#d4d1ac;border-color:#a9a16a;color:#555b36}
+.tab{background:#cad3b8;border-color:#a8b79b;color:#425844}.tab:hover,.tab.active{background:#405d43;border-color:#405d43;color:#fff0c7}.watch-subnav{background:#aaba9b;border-color:#83977c;box-shadow:0 7px 18px #35482f22}.watch-subnav .tab{background:#d1d9be}.watch-subnav .tab.active{background:#895a72;border-color:#895a72;color:#fff1df}
+.card{background:linear-gradient(150deg,#cbd5bd,#b9c9ad 78%);border-color:#9daf91;box-shadow:0 9px 24px #253c2b25}.card:hover{background:linear-gradient(145deg,#e2c7c8,#c2d0b2);border-color:#c17f96;box-shadow:0 14px 29px #30213235}.card h3{color:#2d4436}.card p{color:#4e6350}.label{color:#566e50}.bottom{border-color:#9ead92}.cost{color:#686d42}.order{background:#8fa582;color:#fff8df}.order:hover{background:#c78298;color:#fff}.icon{background:#e2cbd0}.coins{background:linear-gradient(110deg,#aebc9e,#d0c49d 58%,#d3aeb9);border-color:#8e9e7c;box-shadow:0 10px 26px #273d2c30}.coins p{color:#4a5e4b}.slider-head{color:#465c46}.slider-head b{color:#77485d}.note,.ticks{color:#55644f}.how{background:linear-gradient(110deg,#aabb9a,#d3b9c4);border-color:#899d7c;box-shadow:0 10px 28px #283b2e2b}.how p{color:#4a604b}.step{background:#c7d2b6;border-color:#a0b194}.step small{color:#536553}.foot{border-color:#889a7a;color:#405842}.foot a{color:#794f68}.modal{background:#d0d9c0;border-color:#899b72}.modal input,.modal textarea{background:#e2e5d1;border-color:#aab69d}.shelf-subtitle{color:#3f5940}.shelf-subtitle:after{background:linear-gradient(90deg,#819975,transparent)}
+
+
+.auth-btn{padding:11px 15px;font-size:11px;white-space:nowrap}.user-chip{cursor:pointer;line-height:1.2}@media(max-width:760px){.auth-btn{padding:9px 11px;font-size:10px}.auth-long{display:none}}
+
+.meme-panel{grid-column:1/-1;background:linear-gradient(110deg,#e1eacb,#f5ebd9 55%,#f2dce1);border:1px solid #c8d7b9;border-radius:20px;padding:22px 25px;display:grid;grid-template-columns:1.05fr 1.4fr auto;align-items:center;gap:20px;box-shadow:0 10px 28px #435c3515}.meme-panel h3{font:600 16px Unbounded;margin:12px 0 6px;color:#344d39}.meme-panel p{font-size:10px;color:#73816c;margin:0;line-height:1.5}.meme-panel .mnote{display:block;font-size:9px;color:#82907b;margin-top:8px}@media(max-width:760px){.meme-panel{grid-template-columns:1fr;padding:18px}}
+
+
+/* ── Лавка: новые блоки (заказ, вход, профиль, калькулятор, FAQ) ── */
+.shop-note{grid-column:1/-1;margin:16px 0 0;font-size:10px;line-height:1.6;color:#5d7358}
+.tiny{font-size:10px!important;line-height:1.55;color:#6e7f68!important;margin:2px 0 8px}
+.tiny a{color:#8c5f77;font-weight:700}
+.tiny.center{text-align:center;margin-top:10px}
+.mini-or{display:flex;align-items:center;gap:8px;font-size:10px;color:#6e7f68;margin:14px 0 4px}
+.mini-or:before,.mini-or:after{content:'';height:1px;flex:1;background:#c3d2b4}
+.twitch-btn{width:100%;justify-content:center;margin-top:8px;background:linear-gradient(110deg,#a970bd,#8e5bb0);color:#fff6ff;box-shadow:0 8px 22px #6e4a8b45}
+.twitch-btn:hover{background:linear-gradient(110deg,#b57ac9,#9a66bd)}
+.pay-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}
+.pay-opt{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;border:1px solid #c2d1b2;background:#eef2e2;border-radius:12px;padding:10px 12px;cursor:pointer;font:700 12px Manrope;color:#41543c;transition:.18s}
+.pay-opt small{font-weight:600;font-size:9px;color:#6f8168}
+.pay-opt.sel{background:#3d6144;border-color:#3d6144;color:#f8e9b8;box-shadow:0 8px 18px #3d61442e}
+.pay-opt.sel small{color:#dfe8c4}
+.pay-opt[disabled]{opacity:.45;cursor:not-allowed}
+.code-box{display:flex;flex-direction:column;gap:2px;align-items:center;margin:14px 0;padding:14px;border:1px dashed #c9a35f;border-radius:14px;background:linear-gradient(110deg,#fff7dc,#fbeef1)}
+.code-box small{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#96814f;font-weight:800}
+.code-box b{font:700 24px Unbounded;letter-spacing:2px;color:#5b4630}
+.pay-done{width:100%;justify-content:center;margin-top:10px;background:linear-gradient(110deg,#e8c887,#f0b9c9);color:#42302f}
+.limit-badge{position:absolute;left:14px;bottom:12px;font-size:8px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#7a5f33;background:#f6e8bf;border:1px solid #e3cd92;border-radius:999px;padding:3px 8px}
+.card.has-limit{padding-bottom:44px}
+/* калькулятор */
+.calc-box{display:flex;flex-direction:column;gap:9px}
+.calc-row{display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:800;color:#4f6449}
+.calc-row b{color:#8a5f45}
+.calc-row .range{margin:0}
+.calc-total{text-align:center;min-width:150px}
+.calc-total small{display:block;font-size:9px;color:#6e8168;margin-bottom:3px}
+.calc-total b{display:block;font:700 20px Unbounded;color:#4c6438;margin-bottom:4px}
+/* FAQ */
+.faq{margin:0 0 46px;background:linear-gradient(110deg,#dce8cb,#f0dce2);border:1px solid #c8d9bb;border-radius:20px;padding:26px 30px}
+.faq h2{font:600 19px Unbounded;margin:0 0 14px;color:#344d39}
+.faq details{border-top:1px solid #b9caa9;padding:11px 0}
+.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font:800 12px Manrope;color:#3c5340;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'＋';color:#9a6f86;font-weight:800}
+.faq details[open] summary:after{content:'－'}
+.faq p{font-size:11px;line-height:1.65;color:#4a604b;margin:8px 0 0}
+/* профиль */
+.prow{display:flex;justify-content:space-between;gap:12px;font-size:11px;padding:7px 0;border-bottom:1px dashed #c2d1b2;color:#41543c}
+.prow b{font-weight:800}
+.prow.total{border-bottom:0;font-size:12px}
+.plist{max-height:190px;overflow:auto;margin:10px 0 4px;padding-right:4px}
+.pitem{font-size:10px;line-height:1.5;padding:8px 0;border-bottom:1px dashed #ccd8bf;color:#4c6146}
+.pitem b{color:#3c5340}
+.pitem span{display:block;color:#74856d;font-size:9px}
+.badge-status{display:inline-block;font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;padding:2px 7px;border-radius:999px;background:#e8e0b6;color:#6f5a2b;margin-left:6px}
+.badge-status.ok{background:#cfe3bc;color:#40602f}
+.badge-status.wait{background:#f0d4dc;color:#8a4f68}
+.demo-note{margin:0 0 16px;padding:11px 14px;border-radius:12px;font-size:10px;line-height:1.55;background:#f2eccd;border:1px dashed #d5c68c;color:#75652f}
+@media(max-width:760px){.faq{padding:20px}.pay-row{grid-template-columns:1fr}.calc-total{min-width:0}.code-box b{font-size:20px}}
+
+</style>
+</head><body>
+<div class="floating-magic" aria-hidden="true"><span>❀</span><span>✧</span><span>✿</span><span>✦</span><span>❀</span><span>✧</span><span>❁</span><span>✦</span><span>❀</span><span>✧</span><span>✿</span><span>❀</span></div>
+<div class="topline">🌙 <span>Заглядывай в сказочную лавку</span> — здесь пумпоны превращаются в маленькие чудеса ✨</div>
+<header class="wrap">
+  <a href="#home" class="brand"><span class="seal">🌸</span><span>Лавка Пумпон<br><small style="font:700 9px Manrope;color:#8f9a84">магазин YammyTanuki</small></span></a>
+  <nav class="nav"><div class="navlinks"><a href="#shop">Витрина</a><a href="#calc">Калькулятор</a><a href="#how">Правила</a><a href="#faq">Вопросы</a><a href="https://www.twitch.tv/yammytanuki" target="_blank" rel="noopener noreferrer">Стрим ↗</a></div></nav>
+  <button class="button auth-btn" id="authBtn"><span class="auth-long">Войти через </span>Twitch</button>
+  <button class="wallet user-chip" id="userChip" hidden title="Открыть профиль"><span id="userNick"></span> ✧</button>
+  <div class="wallet">✦ Пумпоны: <span id="balance">0</span></div>
+</header>
+<main id="home" class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker"><span class="spark"></span> лавка на опушке волшебного леса</div>
+      <h1>Добро пожаловать<br>в <em>Пумпоную!</em></h1>
+      <p>Тут за пумпоны, так называемые монеты сайта, можно прикупить полезные штуки, исполнить маленькое желание и отправить тануки в новое приключение.</p>
+      <a class="button" href="#shop">Открыть витрину <span>✧</span></a>
+    </div>
+    <div class="portrait-frame"><img class="portrait" src="avatar.jpg" alt="YammyTanuki — хозяйка лавки" width="640" height="594"></div>
+    <div class="hero-note">🪙 Пумпоны — местная валюта</div>
+  </section>
+
+  <section class="welcome">
+    <div><h2>Что пожелаете?</h2><p>Выбирай занятие по душе — оплата пумпонами или рублями.</p></div>
+    <div class="balance">В кошельке: ✦ <span id="balance2">0</span> пумпонов</div>
+  </section>
+
+  <section id="shop">
+    <div class="filters" id="tabs">
+      <button class="tab active" data-filter="all">Вся лавка</button>
+      <button class="tab" data-filter="watch">🍿 Кино-вечеринка</button>
+      <button class="tab" data-filter="games">🕹️ Полочка с играми</button>
+      <button class="tab" data-filter="magic">🔮 Магия и мемы</button>
+      <button class="tab" data-filter="idea">💡 Подать идею</button>
+      <button class="tab" data-filter="ultimate">✦ Мистическая лавка</button>
+    </div>
+    <div class="watch-subnav" id="watchSubnav">
+      <button class="tab active" data-watch="all">Все просмотры</button>
+      <button class="tab" data-watch="watch-movie">Фильмы и мультфильмы</button>
+      <button class="tab" data-watch="watch-anime">Аниме и сериалы</button>
+      <button class="tab" data-watch="watch-adult">Полочка 18+</button>
+    </div>
+    <div class="grid" id="cards"></div>
+    <div class="ultimate-heading" id="ultimateHeading">✦ МИСТИЧЕСКАЯ ЛАВКА ✦</div>
+    <div class="grid ultimate" id="ultimate"></div>
+    <p class="shop-note">Не уверен(а), что тебе это по силам? Спроси в чате стрима — хозяйка честно скажет, возьмётся ли. Некоторые награды она может отклонить.</p>
+  </section>
+
+  <section id="calc" class="coins">
+    <div>
+      <h3>Калькулятор пумпонов</h3>
+      <p>Прикинь, сколько накопишь за месяц: 100 ✦ за час в онлайне, 5 ✦ за сообщение (не чаще одного в минуту), 100 ✦ за клип, 50 ✦ за первый вход за день и 300 ✦ за серию из 7 дней.</p>
+    </div>
+    <div class="calc-box">
+      <label class="calc-row"><span>Часов в эфире в день: <b id="calcHoursV">2</b></span><input class="range" id="calcHours" type="range" min="0" max="10" value="2" step="1"></label>
+      <label class="calc-row"><span>Сообщений в день: <b id="calcMsgsV">20</b></span><input class="range" id="calcMsgs" type="range" min="0" max="200" value="20" step="5"></label>
+      <label class="calc-row"><span>Клипов в неделю: <b id="calcClipsV">1</b></span><input class="range" id="calcClips" type="range" min="0" max="10" value="1" step="1"></label>
+      <label class="calc-row"><span>Дней в месяце: <b id="calcDaysV">30</b></span><input class="range" id="calcDays" type="range" min="1" max="31" value="30" step="1"></label>
+    </div>
+    <div class="calc-total">
+      <div><small>примерно за период</small><b id="calcTotal">0 ✦</b></div>
+      <small id="calcHint">Выбери ползунки — посчитаю.</small>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div>
+      <h2>Правила лавки</h2>
+      <p>Пумпоны — благодарность за то, что ты с нами. Хозяйка тоже человек: давайте уважать друг друга и внимательно читать описания. Перед заказом лучше уточнить в чате, возьмётся ли она за награду. Заказ в рублях оплачивается переводом по ссылке; заказ за пумпоны списывается с баланса сразу.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><i>📺</i><b>Смотри трансляцию</b><small>Смотри эфиры и копи пумпоны.</small></div>
+      <div class="step"><i>💬</i><b>Будь частью чата</b><small>Общайся, клипуй, возвращайся.</small></div>
+      <div class="step"><i>🌷</i><b>Получай награду</b><small>Обменивай пумпоны на награды.</small></div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Частые вопросы</h2>
+    <details><summary>Как войти в лавку?</summary><p>Через Twitch — ник и пумпоны подтянутся сами. Пока Twitch-вход не подключён, можно войти по нику и паролю Лавки: это отдельный пароль, он не имеет отношения к паролю от Twitch.</p></details>
+    <details><summary>Куда попадает заказ?</summary><p>Заказ уходит хозяйке в Telegram-чат бота вместе с кодом вида LP-XXXX. Код называй в чате или в личке — по нему хозяйка найдёт заказ.</p></details>
+    <details><summary>Как оплатить рублями?</summary><p>В окне заказа выбери «₽» — откроется ссылка перевода. В комментарии к переводу укажи код заказа, чтобы хозяйка его узнала.</p></details>
+    <details><summary>Что если пумпонов не хватает?</summary><p>Заказ за пумпоны не пройдёт. Можно оплатить рублями или дождаться, пока накопится: калькулятор выше подскажет, сколько времени это займёт.</p></details>
+    <details><summary>Про награды 18+</summary><p>Полочка 18+ показывается без подтверждения — просто имей в виду, что там контент для взрослых, и он идёт по правилам площадки (Бусти).</p></details>
+    <details><summary>Отмена и перенос</summary><p>Напиши хозяйке в чат как можно раньше. Если заказ ещё не начат, пумпоны вернутся на баланс.</p></details>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>© Лавка Пумпон · YammyTanuki</span>
+  <a href="https://www.twitch.tv/yammytanuki" target="_blank" rel="noopener noreferrer">Навестить стрим ↗</a>
+  <span>Пусть в кошельке звенит ✦</span>
+</footer>
+
+<div class="modal-bg" id="authModal"><div class="modal">
+  <h3>Вход в лавку 💜</h3>
+  <div id="authMain">
+    <p>Ник и пумпоны привязаны к аккаунту. Через Twitch — самый простой путь; пароль Лавки — если Twitch пока недоступен.</p>
+    <button class="button twitch-btn" id="twitchBtn" hidden>Войти через Twitch <span>➜</span></button>
+    <p class="mini-or">или по нику и паролю Лавки</p>
+    <input id="authNick" placeholder="Твой Twitch-ник" autocomplete="username" maxlength="25">
+    <input id="authPass" type="password" placeholder="Пароль Лавки" autocomplete="current-password">
+    <p class="tiny">Пароль Лавки — отдельный, не от Twitch. Первый раз? Поставь пароль при регистрации.</p>
+    <div class="actions"><button class="button cancel" id="authClose">Закрыть</button><button class="button" id="authGo">Войти ✦</button></div>
+    <p class="tiny center"><a href="#" id="toReg">Первый раз здесь — зарегистрироваться</a></p>
+  </div>
+  <div id="authReg" hidden>
+    <p>Регистрация создаёт кошелёк Лавки для твоего ника. Пароль Лавки — только для этого сайта.</p>
+    <input id="regNick" placeholder="Твой Twitch-ник" maxlength="25">
+    <input id="regPass" type="password" placeholder="Придумай пароль (от 8 символов)">
+    <input id="regPass2" type="password" placeholder="Повтори пароль">
+    <div class="actions"><button class="button cancel" id="regBack">Назад</button><button class="button" id="regGo">Создать кошелёк ✦</button></div>
+  </div>
+</div></div>
+
+<div class="modal-bg" id="orderModal"><div class="modal">
+  <div id="oForm">
+    <h3 id="oTitle">Заказ</h3>
+    <p id="oDesc"></p>
+    <div id="oMeme" class="hidden">
+      <div class="slider-head"><span id="oMemeAmount">100 мемов</span><b id="oMemePrice"></b></div>
+      <input class="range" id="oMemeRange" type="range" min="100" max="1000" step="50" value="100">
+      <div class="ticks"><span>100 мемов</span><span>побольше</span><span>1000 мемов</span></div>
+    </div>
+    <div class="pay-row" id="oPay"></div>
+    <p class="tiny" id="oNickLine">Ник: <b id="oNick">—</b> · <a href="#" id="oLogin">войти</a></p>
+    <textarea id="oDetails" placeholder="Пожелание: какой фильм, игра, вопрос к картам…"></textarea>
+    <div class="actions"><button class="button cancel" id="oClose">Закрыть</button><button class="button" id="oSend">Подтвердить заказ</button></div>
+  </div>
+  <div id="oDone" hidden>
+    <h3>Заказ принят ✦</h3>
+    <p id="oDoneText"></p>
+    <div class="code-box"><small>код заказа</small><b id="oCode">LP-XXXX</b></div>
+    <div class="actions"><button class="button" id="oCopy">Скопировать текст</button><button class="button cancel" id="oDoneClose">Готово</button></div>
+    <button class="button pay-done hidden" id="oPayLink">Перейти к оплате ₽ <span>➜</span></button>
+  </div>
+</div></div>
+
+<div class="modal-bg" id="profileModal"><div class="modal">
+  <h3>Мой кошелёк</h3>
+  <div id="profileBody"></div>
+  <div class="actions"><button class="button cancel" id="profClose">Закрыть</button><button class="button" id="profLogout">Выйти</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────── конфигурация из meta-тегов ───────── */
+  function meta(name) {
+    var el = document.querySelector('meta[name="' + name + '"]');
+    return el ? String(el.getAttribute('content') || '').trim() : '';
+  }
+  var CFG = {
+    apiUrl: meta('lavka-api-url'),
+    donationUrl: meta('lavka-donation-url'),
+    donationAmountParam: meta('lavka-donation-amount-param'),
+    telegram: meta('lavka-telegram').replace(/^@/, ''),
+    channel: meta('lavka-channel') || 'https://www.twitch.tv/yammytanuki',
+    demoStart: Number(meta('lavka-demo-start') || 5000)
+  };
+  var DEMO = !CFG.apiUrl;
+
+  /* ───────── каталог (свежий снимок листа «Каталог») ───────── */
+  var CATALOG = [
+    { id: 'movie', name: 'Фильм / мультфильм', category: 'watch-movie', shelf: 'movies', pompons: 3500, rubles: 500, icon: '🍿', label: 'совместный просмотр',
+      desc: 'Треш вроде «Зелёного слоника» не заказывать! Некоторые фильмы я могу отклонить.' },
+    { id: 'anime', name: 'Аниме / сериал', category: 'watch-anime', shelf: 'anime', pompons: 3500, rubles: 500, icon: '🌸', label: 'совместный просмотр',
+      desc: 'Смотрим 2 часа; если не нравится — скип, если нравится — продолжаем.' },
+    { id: 'hentai', name: 'Хентай-аниме на Бусти', category: 'watch-adult', shelf: 'adult', pompons: 3500, rubles: 500, icon: '🔞', label: '18+ · по правилам площадки',
+      desc: 'Совместный просмотр 18+ на Бусти, по правилам площадки (раздел «Кино-вечеринка»).' },
+    { id: 'game', name: 'Обычная игра', category: 'games', shelf: 'games', pompons: 3000, rubles: 1500, icon: '🕹️', label: 'игровой портал',
+      desc: 'Хорроры я не люблю и могу отклонить: у меня очень слабое сердечко, я ссыкло 😅 Играем 2 часа; если не нравится — скип.' },
+    { id: 'souls', name: 'Соулс-игра', category: 'games', shelf: 'games', pompons: 4500, rubles: 3500, icon: '⚔️', label: 'испытание героя',
+      desc: 'Без выбора сложности. Играем 2 часа; если не нравится — скип.' },
+    { id: 'boosty', name: 'Игра на Бусти', category: 'games', shelf: 'games', pompons: 3000, rubles: 1500, icon: '🎮', label: 'игровой вечер',
+      desc: 'Подкинь идею для игрового вечера, а тануки приготовит контроллер.' },
+    { id: 'minitarot', name: 'Мини-Таро · одна карта', category: 'magic', shelf: 'magic', pompons: 300, rubles: 60, icon: '🌱', label: 'стартовая награда',
+      desc: 'Быстрый ответ одной картой в личке Telegram после стрима. Хватает уже после первого стрима.' },
+    { id: 'tarot', name: 'Гадание на таро', category: 'magic', shelf: 'magic', pompons: 1250, rubles: 250, icon: '🔮', label: 'карты судьбы',
+      desc: 'Гадание делаю только после стрима, в личке Telegram. Если не хочешь делиться личкой — не выбирай эту награду.' },
+    { id: 'memes', name: 'Мем-пакет для MemeAlert', category: 'magic', shelf: 'magic', kind: 'meme', icon: '🎉', label: 'мемы для MemeAlert',
+      min: 100, max: 1000, step: 50, pomponsMin: 1000, pomponsMax: 9439, rublesMin: 450, rublesMax: 3500,
+      desc: 'Мемы для сайта MemeAlert. Двигай ползунок: чем больше мемов в пакете, тем выгоднее цена за штуку.' },
+    { id: 'idea', name: 'Предложить идею', category: 'idea', shelf: 'idea', pompons: 0, rubles: 0, free: true, icon: '💡', label: 'бесплатно', cta: 'Написать',
+      desc: 'Придумал(а) что-то чудесное? Оставь записку хозяйке лавки — это бесплатно.' },
+    { id: 'stream12', name: '12-часовой стрим', category: 'ultimate', shelf: 'ultimate', pompons: 25000, rubles: 5000, icon: '🌙', label: 'редкий дар', cta: 'Призвать',
+      desc: 'Иногда я могу отстримить 12 часов за раз, а иногда — провести два стрима по 6 часов. Чем заниматься, выбирает стример; можешь что-то посоветовать — я подумаю.' },
+    { id: 'chibi', name: 'Заказ чиби-модели', category: 'ultimate', shelf: 'ultimate', pompons: 30000, rubles: 6000, icon: '🧸', label: 'редкий дар', cta: 'Призвать',
+      desc: 'Рисую как умею; если тебе не нравится мой стиль, значит, тебе не по адресу. Две эмоции входят в заказ бесплатно. Дополнения к модельке — за реальные деньги.' },
+    { id: 'bigtarot', name: 'Большой расклад Таро', category: 'ultimate', shelf: 'ultimate', pompons: 7500, rubles: 1500, icon: '🃏', label: 'редкий дар', cta: 'Призвать',
+      desc: 'Десять и больше карт, полный разбор и подробная расшифровка в личные сообщения Telegram.' },
+    { id: 'vsrato', name: 'Всратусик', category: 'ultimate', shelf: 'ultimate', pompons: 15000, rubles: 350, icon: '🎀', label: 'арт · 1 заказ в месяц', cta: 'Призвать',
+      limit: '1 заказ в месяц', desc: 'Иллюстрация на заказ — нарисуем твоего всратусика. Один заказ в месяц, чтобы уделить время каждому рисунку.' }
+  ];
+
+  var SHELVES = [
+    { key: 'movies', title: 'Фильмы и мультфильмы', mark: '✿' },
+    { key: 'anime', title: 'Аниме и сериалы', mark: '✧' },
+    { key: 'adult', title: 'Полочка 18+', mark: '❀' },
+    { key: 'games', title: 'Полочка с играми', mark: '✧' },
+    { key: 'magic', title: 'Магия и мемы', mark: '❀' },
+    { key: 'idea', title: 'Подать идею', mark: '✦' }
+  ];
+
+  /* ───────── состояние ───────── */
+  var S = {
+    tab: 'all',
+    sub: 'all',
+    user: null,
+    token: '',
+    catalog: CATALOG,
+    order: null,
+    pay: 'pompons'
+  };
+
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  var K_USERS = 'lavka.demo.users.v1';
+  var K_SESSION = 'lavka.session.v1';
+
+  function $(sel) { return document.querySelector(sel); }
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function fmt(n) { return Number(n || 0).toLocaleString('ru-RU'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var toastEl = $('#toast'), toastTimer;
+  function msg(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  /* ───────── пароль: PBKDF2 в браузере, на сервер уходит только хеш ───────── */
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function hasCrypto() {
+    return !!(window.crypto && window.crypto.subtle && window.crypto.subtle.importKey);
+  }
+  function cryptoHint() {
+    msg('Пароли работают только на защищённом соединении — открой сайт по https.');
+  }
+  function pbkdf2(pass) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']).then(function (key) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('lavka-pumpon:v1'), iterations: 120000, hash: 'SHA-256' }, key, 256);
+    }).then(hex);
+  }
+
+  /* ───────── транспорт: Apps Script /exec или демо-режим ───────── */
+  function api(action, payload) {
+    if (!CFG.apiUrl) return Promise.reject({ demo: true });
+    var body = Object.assign({ action: action }, payload || {});
+    return fetch(CFG.apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      redirect: 'follow'
+    }).then(function (r) { return r.json(); });
+  }
+
+  /* ───────── цены ───────── */
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function priceOf(item, amount) {
+    if (!item) return { pompons: 0, rubles: 0 };
+    if (item.kind === 'meme') {
+      var n = Number(amount) || item.min;
+      var t = (n - item.min) / (item.max - item.min);
+      return { pompons: Math.round(lerp(item.pomponsMin, item.pomponsMax, t)), rubles: Math.round(lerp(item.rublesMin, item.rublesMax, t)) };
+    }
+    return { pompons: item.pompons || 0, rubles: item.rubles || 0 };
+  }
+  function priceLine(item) {
+    if (item.free) return 'Даром ✧';
+    if (item.kind === 'meme') return '✦ от ' + fmt(item.pomponsMin) + ' или от ' + fmt(item.rublesMin) + ' ₽';
+    return '✦ ' + fmt(item.pompons) + ' пумпонов или ' + fmt(item.rubles) + ' ₽';
+  }
+  function byId(id) {
+    for (var i = 0; i < S.catalog.length; i++) if (S.catalog[i].id === id) return S.catalog[i];
+    return null;
+  }
+
+  /* ───────── каталог из Google-таблицы ───────── */
+  var SHELF_BY_CATEGORY = {
+    'watch-movie': 'movies', 'watch-anime': 'anime', 'watch-adult': 'adult',
+    'games': 'games', 'magic': 'magic', 'idea': 'idea', 'ultimate': 'ultimate'
+  };
+  function num(v) { var n = Number(v); return isFinite(n) ? n : null; }
+  function syncCatalog(items) {
+    if (!items || !items.length) return false;
+    var changed = false;
+    var known = {};
+    S.catalog.forEach(function (it) { known[it.id] = it; });
+    items.forEach(function (srv) {
+      var id = String(srv.id || '');
+      if (!id) return;
+      var it = known[id];
+      if (!it) {
+        var shelf = SHELF_BY_CATEGORY[srv.category] || 'magic';
+        it = {
+          id: id, category: srv.category || 'magic', shelf: shelf,
+          name: srv.name || id, desc: srv.desc || '',
+          icon: srv.icon || '✦', label: shelf === 'ultimate' ? 'редкий дар' : 'новая награда',
+          cta: shelf === 'ultimate' ? 'Призвать' : ''
+        };
+        S.catalog.push(it);
+        changed = true;
+      }
+      if (srv.kind === 'meme') {
+        it.kind = 'meme';
+        it.min = num(srv.min) || 100;
+        it.max = num(srv.max) || 1000;
+        it.step = num(srv.step) || 50;
+        it.pomponsMin = num(srv.pomponsMin) || it.pomponsMin;
+        it.pomponsMax = num(srv.pomponsMax) || it.pomponsMax;
+        it.rublesMin = num(srv.rublesMin) || it.rublesMin;
+        it.rublesMax = num(srv.rublesMax) || it.rublesMax;
+      } else {
+        var pom = num(srv.pompons), rub = num(srv.rubles);
+        if (pom !== null) { if (it.pompons !== pom) changed = true; it.pompons = pom; }
+        if (rub !== null) { if (it.rubles !== rub) changed = true; it.rubles = rub; }
+        it.free = !!srv.free || (it.pompons === 0 && it.rubles === 0 && it.kind !== 'meme');
+      }
+      if (typeof srv.limit === 'string') it.limit = srv.limit;
+    });
+    return changed;
+  }
+
+  /* ───────── отрисовка витрины ───────── */
+  function cardHTML(it) {
+    return '<article class="card' + (it.limit ? ' has-limit' : '') + '" data-category="' + esc(it.category) + '" data-shelf="' + esc(it.shelf) + '">' +
+      '<div class="card-top"><span class="icon">' + it.icon + '</span><span class="label">' + esc(it.label) + '</span></div>' +
+      '<h3>' + esc(it.name) + '</h3>' +
+      '<p>' + esc(it.desc) + '</p>' +
+      (it.limit ? '<span class="limit-badge">' + esc(it.limit) + '</span>' : '') +
+      '<div class="bottom"><span class="cost">' + priceLine(it) + '</span>' +
+      '<button class="order" data-id="' + esc(it.id) + '">' + esc(it.cta || (it.free ? 'Написать' : 'Выбрать')) + '</button></div>' +
+      '</article>';
+  }
+
+  function renderShop() {
+    var shelfCards = $('#cards'), ultimate = $('#ultimate');
+    var html = '';
+    SHELVES.forEach(function (sh) {
+      var items = S.catalog.filter(function (it) { return it.shelf === sh.key; });
+      if (!items.length) return;
+      html += '<div class="shelf-subtitle" data-sub="' + sh.key + '">' + esc(sh.title) + ' <span>' + sh.mark + '</span></div>';
+      items.forEach(function (it) { html += cardHTML(it); });
+    });
+    shelfCards.innerHTML = html;
+    var ult = S.catalog.filter(function (it) { return it.shelf === 'ultimate'; });
+    ultimate.innerHTML = ult.map(cardHTML).join('');
+    applyFilter();
+  }
+
+  function applyFilter() {
+    var sub = $('#watchSubnav');
+    if (sub) sub.classList.toggle('show', S.tab === 'watch');
+    var showCard = function (el) {
+      var cat = el.getAttribute('data-category');
+      var shelf = el.getAttribute('data-shelf');
+      var visible;
+      if (S.tab === 'all') visible = true;
+      else if (S.tab === 'watch') visible = cat.indexOf('watch-') === 0 && (S.sub === 'all' || cat === S.sub);
+      else visible = cat === S.tab;
+      el.classList.toggle('hidden', !visible);
+      return visible;
+    };
+    var anyShelfCards = false;
+    $$('#cards .card').forEach(function (el) { if (showCard(el)) anyShelfCards = true; });
+    $$('#cards .shelf-subtitle').forEach(function (h) {
+      var key = h.getAttribute('data-sub');
+      var hasVisible = $$('#cards .card[data-shelf="' + key + '"]').some(function (c) { return !c.classList.contains('hidden'); });
+      h.classList.toggle('hidden', !hasVisible);
+    });
+    var anyUltimate = false;
+    $$('#ultimate .card').forEach(function (el) { if (showCard(el)) anyUltimate = true; });
+    var uh = $('#ultimateHeading');
+    if (uh) uh.classList.toggle('hidden', !anyUltimate);
+    var shopNote = $('.shop-note');
+    if (shopNote) shopNote.classList.toggle('hidden', !(anyShelfCards || anyUltimate));
+  }
+
+  /* ───────── шапка / баланс ───────── */
+  function sync() {
+    var bal = S.user ? S.user.balance : 0;
+    ['#balance', '#balance2'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.textContent = fmt(bal);
+    });
+    var authBtn = $('#authBtn'), chip = $('#userChip');
+    if (authBtn) authBtn.hidden = !!S.user;
+    if (chip) {
+      chip.hidden = !S.user;
+      if (S.user) chip.querySelector('#userNick').textContent = S.user.nick;
+    }
+  }
+
+  /* ───────── демо-хранилище ───────── */
+  function demoUsers() { return LS.get(K_USERS, {}); }
+  function saveDemoUsers(u) { LS.set(K_USERS, u); }
+  function demoFind(nick) {
+    var users = demoUsers(), login = String(nick || '').trim().toLowerCase();
+    return users[login] ? { login: login, rec: users[login] } : null;
+  }
+  function demoSession() { return LS.get(K_SESSION, null); }
+
+  function applyUser(u) {
+    S.user = u;
+    if (u) {
+      S.token = u.token || S.token || '';
+      LS.set(K_SESSION, { nick: u.nick, token: S.token, demo: !!u.demo });
+    }
+    sync();
+  }
+
+  /* ───────── вход / регистрация ───────── */
+  function openAuth(mode) {
+    $('#authModal').classList.add('show');
+    $('#authMain').hidden = mode === 'reg';
+    $('#authReg').hidden = mode !== 'reg';
+    var t = $('#twitchBtn');
+    if (t) t.hidden = DEMO;
+    if (mode !== 'reg') { var n = $('#authNick'); if (n && S.user) n.value = S.user.nick; }
+  }
+  function closeAuth() { $('#authModal').classList.remove('show'); }
+
+  function validNick(n) { return /^[a-zA-Z0-9_]{4,25}$/.test(String(n || '').trim()); }
+
+  function doLogin() {
+    var nick = String($('#authNick').value || '').trim();
+    var pass = String($('#authPass').value || '');
+    if (!validNick(nick)) return msg('Ник: 4–25 символов — латиница, цифры и «_».');
+    if (pass.length < 8) return msg('Пароль Лавки — от 8 символов.');
+    if (!hasCrypto()) return cryptoHint();
+    if (DEMO) {
+      pbkdf2(pass).then(function (hash) {
+        var found = demoFind(nick);
+        if (!found) return msg('Такого кошелька нет. Нажми «зарегистрироваться».');
+        if (found.rec.hash !== hash) return msg('Неверный пароль Лавки.');
+        applyUser({ nick: found.rec.nick || nick, balance: found.rec.balance, earned: found.rec.earned, spent: found.rec.spent, orders: found.rec.orders || [], demo: true });
+        closeAuth();
+        msg('С возвращением, ' + (found.rec.nick || nick) + ' ✦');
+      });
+      return;
+    }
+    pbkdf2(pass).then(function (hash) {
+      return api('login', { nick: nick, passHash: hash });
+    }).then(function (res) {
+      if (!res.ok) return msg(res.message || 'Не получилось войти.');
+      S.token = res.token;
+      applyUser({ nick: res.user.nick, balance: res.user.balance, earned: res.user.earned, spent: res.user.spent, orders: res.user.orders || [] });
+      closeAuth();
+      msg('С возвращением, ' + res.user.nick + ' ✦');
+    }).catch(function () { msg('Сервер лавки не ответил. Попробуй ещё раз.'); });
+  }
+
+  function doRegister() {
+    var nick = String($('#regNick').value || '').trim();
+    var p1 = String($('#regPass').value || ''), p2 = String($('#regPass2').value || '');
+    if (!validNick(nick)) return msg('Ник: 4–25 символов — латиница, цифры и «_».');
+    if (p1.length < 8) return msg('Пароль Лавки — от 8 символов.');
+    if (p1 !== p2) return msg('Пароли не совпали.');
+    if (!hasCrypto()) return cryptoHint();
+    if (DEMO) {
+      if (demoFind(nick)) return msg('Для этого ника кошелёк уже есть — просто войди.');
+      pbkdf2(p1).then(function (hash) {
+        var users = demoUsers(), login = nick.toLowerCase();
+        users[login] = { nick: nick, hash: hash, balance: CFG.demoStart, earned: CFG.demoStart, spent: 0, orders: [], created: new Date().toISOString() };
+        saveDemoUsers(users);
+        applyUser({ nick: nick, balance: CFG.demoStart, earned: CFG.demoStart, spent: 0, orders: [], demo: true });
+        closeAuth();
+        msg('Кошелёк создан: на счёте ✦ ' + fmt(CFG.demoStart) + ' (демо-режим)');
+      });
+      return;
+    }
+    pbkdf2(p1).then(function (hash) {
+      return api('register', { nick: nick, passHash: hash });
+    }).then(function (res) {
+      if (!res.ok) return msg(res.message || 'Не получилось зарегистрироваться.');
+      S.token = res.token;
+      applyUser({ nick: res.user.nick, balance: res.user.balance, earned: res.user.earned, spent: res.user.spent, orders: res.user.orders || [] });
+      closeAuth();
+      msg('Кошелёк создан ✦');
+    }).catch(function () { msg('Сервер лавки не ответил. Попробуй ещё раз.'); });
+  }
+
+  /* ───────── Twitch OAuth (работает, когда подключён Apps Script) ───────── */
+  function randomStr(len) {
+    var bytes = new Uint8Array(len), out = '';
+    crypto.getRandomValues(bytes);
+    for (var i = 0; i < len; i++) out += 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_'[bytes[i] % 64];
+    return out;
+  }
+  function pkceChallenge(verifier) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)).then(function (buf) {
+      return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    });
+  }
+  function twitchLogin() {
+    var redirectUri = location.origin + location.pathname;
+    if (!hasCrypto()) return cryptoHint();
+    var verifier = randomStr(64);
+    sessionStorage.setItem('lavka.pkce', verifier);
+    pkceChallenge(verifier).then(function (challenge) {
+      return api('twitchBegin', { redirectUri: redirectUri, challenge: challenge });
+    }).then(function (res) {
+      if (!res.ok) return msg(res.message || 'Twitch-вход пока не настроен.');
+      sessionStorage.setItem('lavka.state', res.state || '');
+      location.href = res.url;
+    }).catch(function () { msg('Twitch-вход пока не настроен — войди по нику и паролю Лавки.'); });
+  }
+  function twitchFinish() {
+    var q = new URLSearchParams(location.search);
+    var code = q.get('code'), state = q.get('state');
+    if (!code) return;
+    var verifier = sessionStorage.getItem('lavka.pkce') || '';
+    var saved = sessionStorage.getItem('lavka.state') || '';
+    history.replaceState(null, '', location.origin + location.pathname + location.hash);
+    api('twitchCallback', { code: code, state: state, verifier: verifier, redirectUri: location.origin + location.pathname, savedState: saved })
+      .then(function (res) {
+        if (!res.ok) return msg(res.message || 'Не получилось войти через Twitch.');
+        S.token = res.token;
+        applyUser({ nick: res.user.nick, balance: res.user.balance, earned: res.user.earned, spent: res.user.spent, orders: res.user.orders || [] });
+        msg('Twitch-вход выполнен, ' + res.user.nick + ' ✦');
+      }).catch(function () { msg('Не получилось войти через Twitch.'); });
+  }
+
+  /* ───────── окно заказа ───────── */
+  function openOrder(id) {
+    var item = byId(id);
+    if (!item) return;
+    S.order = { item: item, amount: item.kind === 'meme' ? item.min : null };
+    S.pay = item.free ? 'free' : 'pompons';
+    $('#oForm').hidden = false;
+    $('#oDone').hidden = true;
+    $('#oTitle').textContent = item.name;
+    $('#oDesc').textContent = item.desc;
+    var meme = $('#oMeme');
+    meme.classList.toggle('hidden', item.kind !== 'meme');
+    if (item.kind === 'meme') {
+      var r = $('#oMemeRange');
+      r.min = item.min; r.max = item.max; r.step = item.step; r.value = item.min;
+      updateMemePrice();
+    }
+    $('#oDetails').value = '';
+    $('#oDetails').placeholder = item.id === 'idea'
+      ? 'Твоя идея для стрима или лавки'
+      : 'Пожелание: какой фильм, игра, вопрос к картам…';
+    renderPay();
+    $('#orderModal').classList.add('show');
+  }
+
+  function updateMemePrice() {
+    var item = S.order && S.order.item;
+    if (!item || item.kind !== 'meme') return;
+    var n = Number($('#oMemeRange').value);
+    S.order.amount = n;
+    var p = priceOf(item, n);
+    $('#oMemeAmount').textContent = fmt(n) + ' мемов';
+    $('#oMemePrice').textContent = '✦ ' + fmt(p.pompons) + ' или ' + fmt(p.rubles) + ' ₽';
+  }
+
+  function currentPrice() {
+    var o = S.order;
+    if (!o) return { pompons: 0, rubles: 0 };
+    return priceOf(o.item, o.amount);
+  }
+
+  function renderPay() {
+    var o = S.order, box = $('#oPay'), p = currentPrice();
+    if (!o) return;
+    if (o.item.free) { box.innerHTML = ''; $('#oNickLine').hidden = false; updateNickLine(); return; }
+    var bal = S.user ? S.user.balance : 0;
+    var canPompons = !!S.user && bal >= p.pompons;
+    if (S.pay === 'pompons' && !canPompons) S.pay = 'rubles';
+    var html = '';
+    html += '<button class="pay-opt' + (S.pay === 'pompons' ? ' sel' : '') + '" data-pay="pompons"' + (canPompons ? '' : ' disabled') + '>' +
+      '✦ Пумпоны<small>' + fmt(p.pompons) + ' ✦' + (S.user ? (canPompons ? ' · хватает' : ' · не хватает') : ' · нужен вход') + '</small></button>';
+    html += '<button class="pay-opt' + (S.pay === 'rubles' ? ' sel' : '') + '" data-pay="rubles">₽ Рубли<small>' + fmt(p.rubles) + ' ₽ · перевод</small></button>';
+    box.innerHTML = html;
+    $('#oNickLine').hidden = false;
+    updateNickLine();
+  }
+
+  function updateNickLine() {
+    var el = $('#oNick');
+    if (el) el.textContent = S.user ? S.user.nick : 'не выполнен вход';
+    var link = $('#oLogin');
+    if (link) link.hidden = !!S.user;
+  }
+
+  function closeOrder() { $('#orderModal').classList.remove('show'); }
+
+  function orderText(code, item, p, pay, nick, details) {
+    var sum = pay === 'pompons' ? ('✦ ' + fmt(p.pompons) + ' пумпонов') : (pay === 'rubles' ? (fmt(p.rubles) + ' ₽ переводом') : 'бесплатно');
+    var lines = [
+      'Заказ ' + code + ' в Лавке Пумпон',
+      'ник: ' + (nick || '—'),
+      'награда: ' + item.name,
+      'стоимость: ' + sum
+    ];
+    if (details) lines.push('пожелание: ' + details);
+    return lines.join('\n');
+  }
+
+  function submitOrder() {
+    var o = S.order;
+    if (!o) return;
+    var item = o.item, p = currentPrice();
+    var details = String($('#oDetails').value || '').trim();
+    if (item.free && !details) return msg('Напиши идею в поле — иначе хозяйке нечего читать ✦');
+    if (!item.free && !S.user) { openAuth('login'); return msg('Сначала войди — заказ подпишется твоим ником.'); }
+    if (!item.free && S.pay === 'pompons' && (!S.user || S.user.balance < p.pompons)) {
+      return msg('Пумпонов не хватает — выбери оплату рублями.');
+    }
+    var nick = S.user ? S.user.nick : '';
+
+    if (DEMO) {
+      var code = 'LP-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      if (!item.free && S.pay === 'pompons') {
+        var users = demoUsers(), login = nick.toLowerCase();
+        if (users[login]) {
+          users[login].balance = Math.max(0, users[login].balance - p.pompons);
+          users[login].spent = (users[login].spent || 0) + p.pompons;
+          users[login].orders = users[login].orders || [];
+          users[login].orders.unshift({ code: code, id: item.id, name: item.name, pay: S.pay, sum: p.pompons + ' ✦', details: details, status: 'новый', date: new Date().toISOString() });
+          saveDemoUsers(users);
+          S.user.balance = users[login].balance;
+          S.user.spent = users[login].spent;
+          S.user.orders = users[login].orders;
+          sync();
+        }
+      } else if (!item.free && S.pay === 'rubles' && S.user) {
+        var u2 = demoUsers(), l2 = nick.toLowerCase();
+        if (u2[l2]) {
+          u2[l2].orders = u2[l2].orders || [];
+          u2[l2].orders.unshift({ code: code, id: item.id, name: item.name, pay: 'rubles', sum: p.rubles + ' ₽', details: details, status: 'ждёт оплаты', date: new Date().toISOString() });
+          saveDemoUsers(u2);
+          S.user.orders = u2[l2].orders;
+        }
+      }
+      showDone({ code: code, item: item, price: p, pay: item.free ? 'free' : S.pay, nick: nick, details: details, demo: true });
+      return;
+    }
+
+    api('createOrder', {
+      token: S.token,
+      itemId: item.id,
+      amount: o.amount,
+      payWith: item.free ? 'free' : S.pay,
+      details: details
+    }).then(function (res) {
+      if (!res.ok) return msg(res.message || 'Заказ не ушёл, попробуй ещё раз.');
+      if (res.user) {
+        S.user.balance = res.user.balance;
+        S.user.earned = res.user.earned;
+        S.user.spent = res.user.spent;
+        sync();
+      }
+      showDone({ code: res.code, item: item, price: { pompons: res.pompons || 0, rubles: res.rubles || 0 }, pay: item.free ? 'free' : S.pay, nick: nick, details: details, notified: !!res.notified });
+    }).catch(function () { msg('Сервер лавки не ответил. Попробуй ещё раз.'); });
+  }
+
+  function showDone(o) {
+    $('#oForm').hidden = true;
+    $('#oDone').hidden = false;
+    $('#oCode').textContent = o.code;
+    var text = orderText(o.code, o.item, o.price, o.pay, o.nick, o.details);
+    var note;
+    if (o.notified) note = 'Заказ уже у хозяйки в Telegram — она увидит код ' + o.code + '.';
+    else if (o.demo) note = 'Сервер лавки ещё не подключён, поэтому текст заказа нужно отправить самой(му). Скопируй его и пришли хозяйке.';
+    else note = 'Заказ записан. Код ' + o.code + ' назови хозяйке, если она спросит.';
+    $('#oDoneText').textContent = note + (o.pay === 'rubles' ? ' Оплата — переводом по ссылке ниже.' : '');
+    var payLink = $('#oPayLink');
+    var url = donationLink(o.price.rubles);
+    payLink.classList.toggle('hidden', !(o.pay === 'rubles' && !!url));
+    payLink.dataset.url = (o.pay === 'rubles' && url) ? url : '';
+    $('#oCopy').dataset.text = text + (url ? '\nоплата: ' + url : '');
+    $('#oCopy').dataset.share = text;
+  }
+
+  function donationLink(rubles) {
+    if (!CFG.donationUrl) return '';
+    var url = CFG.donationUrl;
+    if (CFG.donationAmountParam && rubles) {
+      url += (url.indexOf('?') === -1 ? '?' : '&') + CFG.donationAmountParam + '=' + encodeURIComponent(rubles);
+    }
+    return url;
+  }
+
+  function copyText(text, okMessage) {
+    if (!text) return;
+    var done = function () { msg(okMessage || 'Скопировано ✦'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { msg('Скопируй текст вручную'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ───────── профиль ───────── */
+  function openProfile() {
+    if (!S.user) { openAuth('login'); return; }
+    var u = S.user;
+    var orders = u.orders || [];
+    var html = '';
+    if (u.demo || DEMO) {
+      html += '<p class="demo-note">Демо-кошелёк: пумпоны и заказы пока хранятся в этом браузере. Когда хозяйка подключит сервер лавки, баланс будет общим для всех устройств.</p>';
+    }
+    html += '<div class="prow"><span>Ник</span><b>' + esc(u.nick) + '</b></div>';
+    html += '<div class="prow total"><span>В кошельке</span><b>✦ ' + fmt(u.balance) + '</b></div>';
+    html += '<div class="prow"><span>Всего заработано</span><b>✦ ' + fmt(u.earned) + '</b></div>';
+    html += '<div class="prow"><span>Всего потрачено</span><b>✦ ' + fmt(u.spent) + '</b></div>';
+    html += '<h4 style="font:700 12px Manrope;margin:16px 0 6px;color:#3c5340">Мои заказы</h4>';
+    if (!orders.length) html += '<p class="tiny">Пока пусто. Выбери награду на витрине ✦</p>';
+    else {
+      html += '<div class="plist">';
+      orders.slice(0, 20).forEach(function (o) {
+        var when = o.date ? new Date(o.date).toLocaleDateString('ru-RU') : '';
+        var status = o.status || 'новый';
+        var cls = /выполн|готов/i.test(status) ? ' ok' : (/ждёт|оплат/i.test(status) ? ' wait' : '');
+        html += '<div class="pitem"><b>' + esc(o.code || '—') + '</b> · ' + esc(o.name || '') +
+          '<span>' + when + (o.sum ? ' · ' + esc(o.sum) : '') + ' · <span class="badge-status' + cls + '">' + esc(status) + '</span></span></div>';
+      });
+      html += '</div>';
+    }
+    $('#profileBody').innerHTML = html;
+    $('#profileModal').classList.add('show');
+  }
+
+  function logout() {
+    if (!DEMO) api('logout', { token: S.token }).catch(function () {});
+    S.user = null;
+    S.token = '';
+    LS.del(K_SESSION);
+    $('#profileModal').classList.remove('show');
+    sync();
+    msg('Вышла из лавки. Возвращайся ✦');
+  }
+
+  /* ───────── калькулятор ───────── */
+  function recalc() {
+    var h = Number($('#calcHours').value), m = Number($('#calcMsgs').value);
+    var c = Number($('#calcClips').value), d = Number($('#calcDays').value);
+    $('#calcHoursV').textContent = h;
+    $('#calcMsgsV').textContent = m;
+    $('#calcClipsV').textContent = c;
+    $('#calcDaysV').textContent = d;
+    var perDay = h * 100 + m * 5 + 50;
+    var clips = Math.round(c / 7 * 100 * d);
+    var streak = d >= 7 ? Math.floor(d / 7) * 300 : 0;
+    var total = perDay * d + clips + streak;
+    $('#calcTotal').textContent = '✦ ' + fmt(total);
+    var affordable = [];
+    ['minitarot', 'tarot', 'movie', 'memes', 'bigtarot'].forEach(function (id) {
+      var it = byId(id);
+      if (!it) return;
+      var cost = it.kind === 'meme' ? it.pomponsMin : it.pompons;
+      var n = Math.floor(total / cost);
+      if (n >= 1) affordable.push(esc(it.name) + ' ×' + n);
+    });
+    $('#calcHint').innerHTML = affordable.length
+      ? 'хватит на: ' + affordable.slice(0, 3).join(', ')
+      : 'пока маловато — добавь часов в эфире';
+  }
+
+  /* ───────── события ───────── */
+  function bind() {
+    var tabs = $('#tabs');
+    if (tabs) tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('.tab');
+      if (!b) return;
+      S.tab = b.getAttribute('data-filter');
+      S.sub = 'all';
+      $$('#tabs .tab').forEach(function (t) { t.classList.toggle('active', t === b); });
+      $$('#watchSubnav .tab').forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-watch') === 'all'); });
+      applyFilter();
+    });
+    var sub = $('#watchSubnav');
+    if (sub) sub.addEventListener('click', function (e) {
+      var b = e.target.closest('.tab');
+      if (!b) return;
+      S.sub = b.getAttribute('data-watch');
+      $$('#watchSubnav .tab').forEach(function (t) { t.classList.toggle('active', t === b); });
+      applyFilter();
+    });
+    document.addEventListener('click', function (e) {
+      var orderBtn = e.target.closest('.order');
+      if (orderBtn) { openOrder(orderBtn.getAttribute('data-id')); return; }
+      var payBtn = e.target.closest('.pay-opt');
+      if (payBtn && !payBtn.disabled) {
+        S.pay = payBtn.getAttribute('data-pay');
+        renderPay();
+        return;
+      }
+      if (e.target.closest('#authBtn')) { openAuth('login'); return; }
+      if (e.target.closest('#userChip')) { openProfile(); return; }
+      if (e.target.closest('#authClose')) { closeAuth(); return; }
+      if (e.target.closest('#authGo')) { doLogin(); return; }
+      if (e.target.closest('#toReg')) { e.preventDefault(); openAuth('reg'); return; }
+      if (e.target.closest('#regBack')) { openAuth('login'); return; }
+      if (e.target.closest('#regGo')) { doRegister(); return; }
+      if (e.target.closest('#twitchBtn')) { twitchLogin(); return; }
+      if (e.target.closest('#oClose') || e.target.closest('#oDoneClose')) { closeOrder(); return; }
+      if (e.target.closest('#oSend')) { submitOrder(); return; }
+      if (e.target.closest('#oLogin')) { e.preventDefault(); closeOrder(); openAuth('login'); return; }
+      if (e.target.closest('#oCopy')) {
+        var btn = e.target.closest('#oCopy');
+        copyText(btn.dataset.share, 'Текст заказа скопирован — отправь хозяйке ✦');
+        return;
+      }
+      if (e.target.closest('#oPayLink')) {
+        var l = e.target.closest('#oPayLink');
+        if (l.dataset.url) window.open(l.dataset.url, '_blank', 'noopener');
+        return;
+      }
+      if (e.target.closest('#profClose')) { $('#profileModal').classList.remove('show'); return; }
+      if (e.target.closest('#profLogout')) { logout(); return; }
+    });
+    $$('.modal-bg').forEach(function (bg) {
+      bg.addEventListener('click', function (e) { if (e.target === bg) bg.classList.remove('show'); });
+    });
+    var mr = $('#oMemeRange');
+    if (mr) mr.addEventListener('input', function () { updateMemePrice(); renderPay(); });
+    ['#calcHours', '#calcMsgs', '#calcClips', '#calcDays'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.addEventListener('input', recalc);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') $$('.modal-bg.show').forEach(function (m) { m.classList.remove('show'); });
+    });
+  }
+
+  /* ───────── старт ───────── */
+  function boot() {
+    renderShop();
+    bind();
+    recalc();
+    twitchFinish();
+    if (!DEMO) {
+      api('catalog').then(function (res) {
+        if (res && res.ok && syncCatalog(res.items)) { renderShop(); recalc(); }
+      }).catch(function () {});
+    }
+    var saved = demoSession();
+    if (saved && saved.nick && saved.demo) {
+      var found = demoFind(saved.nick);
+      if (found) {
+        applyUser({ nick: found.rec.nick || saved.nick, balance: found.rec.balance, earned: found.rec.earned, spent: found.rec.spent, orders: found.rec.orders || [], demo: true });
+      }
+    } else if (saved && saved.token && !DEMO) {
+      api('me', { token: saved.token }).then(function (res) {
+        if (res && res.ok) {
+          S.token = saved.token;
+          applyUser({ nick: res.user.nick, balance: res.user.balance, earned: res.user.earned, spent: res.user.spent, orders: res.user.orders || [] });
+        }
+      }).catch(function () {});
+    }
+    sync();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body></html>
