@@ -16,7 +16,7 @@
  */
 
 var LAVKA = {
-  VERSION: '3.0.2',
+  VERSION: '3.1.0',
   DEFAULT_SPREADSHEET_ID: '1STqysAqQ9rt5weMD57CLxmxkGabGLnfCVcTizRtOlX8',
   DEFAULT_REDIRECT_URIS: ['https://yammytanuki.github.io/VT/', 'http://localhost:8000/'],
   SESSION_DAYS: 30,
@@ -69,15 +69,14 @@ function doPost(e) {
       case 'rubNotify': return json_(withLock_(function () { return rubNotify_(body); }));
       case 'rubPending': return json_(rubPending_(body));
       case 'ideaSubmit': return json_(withLock_(function () { return ideaSubmit_(body); }));
-      case 'adminDashboard':
-      case 'adminHistory':
-      case 'adminSetPrice':
-      case 'adminSetAvailability':
-      case 'adminPumponOrders':
-      case 'adminPumponTransition':
-      case 'adminRubTransition':
-      case 'adminIdeaTransition':
-        return json_(fail_('admin_off', 'Админка ещё не подключена — заказы отмечаются функциями markOrderDone/markOrderCancelled.'));
+      case 'adminDashboard': return json_(adminDashboard_(body));
+      case 'adminHistory': return json_(adminHistory_(body));
+      case 'adminSetPrice': return json_(withLock_(function () { return adminSetPrice_(body); }));
+      case 'adminSetAvailability': return json_(withLock_(function () { return adminSetAvailability_(body); }));
+      case 'adminPumponOrders': return json_(adminPumponOrders_(body));
+      case 'adminPumponTransition': return json_(withLock_(function () { return adminPumponTransition_(body); }));
+      case 'adminRubTransition': return json_(withLock_(function () { return adminRubTransition_(body); }));
+      case 'adminIdeaTransition': return json_(withLock_(function () { return adminIdeaTransition_(body); }));
       case 'createOrder': return json_(withLock_(function () { return createOrder_(body); }));
       default: return json_(fail_('unknown_action', 'Неизвестное действие API.'));
     }
@@ -110,6 +109,7 @@ function setupLavka_() {
   ensureSheet_('Транзакции', LAVKA.TRANSACTIONS_HEADERS);
   ensureSheet_('Каталог', LAVKA.CATALOG_HEADERS);
   ensureSheet_('Настройки', ['Ключ', 'Значение', 'Описание']);
+  ensureSheet_('Журнал', ADMIN_HEADERS);
 
   try { CacheService.getScriptCache().removeAll(['lavka_catalog_v1', 'lavka_settings_v1']); } catch (e) {}
 
@@ -118,7 +118,7 @@ function setupLavka_() {
     spreadsheetId: prop_('SPREADSHEET_ID'),
     separateAuthBook: Boolean(prop_('AUTH_SPREADSHEET_ID')),
     redirectUris: allowedRedirects_(),
-    scripts: ['Пользователи', 'Доступ', 'Сессии', 'Заказы', 'Черновики', 'Транзакции', 'Каталог'],
+    scripts: ['Пользователи', 'Доступ', 'Сессии', 'Заказы', 'Черновики', 'Транзакции', 'Каталог', 'Журнал'],
     telegramReady: hasTelegram_(),
     twitchReady: hasTwitch_()
   };
@@ -133,14 +133,14 @@ function ping_() {
     ok: true,
     app: 'lavka-pumpon',
     version: LAVKA.VERSION,
-    build: 'cache-and-fast-submit',
+    build: 'admin-panel',
     telegram: hasTelegram_(),
     twitch: hasTwitch_(),
     // флаги, которые ждёт витрина от 17.12
     oauthReady: hasTwitch_(),
     pumponOrdersReady: true,
     rubOrdersReady: hasTelegram_(),
-    availabilityReady: false,
+    availabilityReady: true,
     memeAvailable: true,
     devMock: false,
     time: new Date().toISOString()
@@ -188,7 +188,8 @@ function catalogMine_() {
         rubles: num_(o['Рубли']),
         desc: str_(o['Описание']),
         limit: (function (l) { return l && l !== '0' ? l : ''; })(str_(o['Лимит'])),
-        icon: str_(o['Иконка']) || '✦'
+        icon: str_(o['Иконка']) || '✦',
+        available: !/^(нет|no|false|0|скрыт|скрыта|пауза)$/i.test(str_(o['Доступна']))
       };
       if (item.id === 'memes' || /мем/i.test(item.name)) {
         item.kind = 'meme';
@@ -1101,7 +1102,7 @@ function shopPrices_() {
       sku: sku,
       pP: Math.max(0, Math.round(num_(it.pompons))),
       pR: Math.max(0, Math.round(num_(it.rubles))),
-      available: true
+      available: it.available !== false
     });
   });
   return items;
@@ -1111,7 +1112,7 @@ function shopCatalog_() {
   return {
     ok: true,
     items: shopPrices_(),
-    availabilityReady: false,
+    availabilityReady: true,
     memeAvailable: true,
     meme: memPrice_(),
     mine: catalogMine_(),
@@ -1125,7 +1126,7 @@ function skuMeta_(sku) {
   for (var i = 0; i < items.length; i++) {
     var it = items[i];
     if (it.id !== sku) continue;
-    return { sku: sku, name: it.name, pP: num_(it.pompons), pR: num_(it.rubles), meme: it.kind === 'meme', limit: it.limit || '' };
+    return { sku: sku, name: it.name, pP: num_(it.pompons), pR: num_(it.rubles), meme: it.kind === 'meme', limit: it.limit || '', available: it.available !== false };
   }
   return null;
 }
@@ -1145,7 +1146,7 @@ function shopUser_(row) {
     balance: num_(u.balance),
     earned: num_(u.earned),
     spent: num_(u.spent),
-    isAdmin: false,
+    isAdmin: isAdminUser_(row),
     auth: 'twitch',
     orders: u.orders || []
   };
@@ -1224,6 +1225,7 @@ function pumponDraftPrepare_(body) {
   var meta = skuMeta_(str_(body.sku));
   if (!meta) return fail_('bad_item', 'Такой награды нет в каталоге — обнови страницу.');
   if (meta.sku === 'idea') return fail_('bad_item', 'Идея отправляется бесплатно, отдельной кнопкой.');
+  if (meta.available === false) return fail_('unavailable', 'Эту награду хозяйка временно приостановила.');
 
   var price = meta.pP;
   var memes = 0;
@@ -1332,13 +1334,18 @@ function pumponDraftSubmit_(body) {
 
   updateRow_(table, rec.index, { 'state': 'завершён', 'submitted': 'да', 'обновлено': now });
 
-  notifyTelegram_('✦ Новый заказ за пумпоны\nкод: ' + orderId +
-    '\nник: ' + user.nick +
-    '\nнаграда: ' + name + (draft.memes ? ' · ' + draft.memes + ' шт.' : '') +
-    '\nоплата: ✦ ' + price + ' (остаток ✦ ' + newBalance + ')' +
-    (draft.details ? '\nпожелание: ' + draft.details : '') +
-    (draft.contact ? '\nTelegram: @' + draft.contact.replace(/^@/, '') : '') +
-    '\nкод черновика: ' + requestId);
+  notifyTelegram_([
+    '✦ Новый заказ за пумпоны',
+    'код: ' + orderId,
+    'ник: ' + user.nick,
+    'награда: ' + name + (draft.memes ? ' · ' + draft.memes + ' шт.' : ''),
+    'оплата: ✦ ' + price + ' (остаток ✦ ' + newBalance + ')',
+    '',
+    draft.details ? '💬 Что просят:\n«' + draft.details + '»' : '💬 Пожелание: не указано',
+    draft.contact ? 'Telegram зрителя: @' + str_(draft.contact).replace(/^@/, '') : 'Telegram зрителя: не указан',
+    '',
+    'черновик: ' + requestId
+  ].join('\n'));
 
   return { ok: true, id: requestId, orderId: orderId, balance: newBalance, draft: { requestId: requestId, state: 'завершён', submitted: true, expectedPrice: price, sku: draft.sku, memes: draft.memes, details: draft.details } };
 }
@@ -1366,6 +1373,7 @@ function pumponDraftResolve_(body) {
 function rubPriceFor_(sku, memes) {
   var meta = skuMeta_(sku);
   if (!meta) return null;
+  if (meta.available === false) return null;
   if (meta.meme) {
     var m = memPrice_();
     var n = Math.round(num_(memes));
@@ -1450,12 +1458,18 @@ function rubNotify_(body) {
     return fail_('order_closed', 'Этот заказ уже закрыт.');
   }
 
-  var sent = notifyTelegram_('💰 Зритель сообщил об оплате\nкод: ' + requestId +
-    '\nник: ' + user.nick +
-    '\nнаграда: ' + str_(order.rec.row['название']) +
-    '\nсумма: ' + str_(order.rec.row['цена']) +
-    (str_(order.rec.row['детали']) ? '\nдетали: ' + str_(order.rec.row['детали']) : '') +
-    '\nПроверь перевод и отметь заказ: markOrderDone(\'' + requestId + '\')');
+  var rubDetails = str_(order.rec.row['детали']);
+  var sent = notifyTelegram_([
+    '💰 Зритель сообщил об оплате',
+    'код: ' + requestId,
+    'ник: ' + user.nick,
+    'награда: ' + str_(order.rec.row['название']),
+    'сумма: ' + str_(order.rec.row['цена']),
+    '',
+    rubDetails ? '💬 Что просят:\n«' + rubDetails + '»' : '💬 Пожелание: не указано',
+    '',
+    'Проверь перевод в Ozon и отметь заказ в админке или через markOrderDone(\'' + requestId + '\')'
+  ].join('\n'));
   var next = sent ? RUB_SENT : RUB_NOTSENT;
   updateRow_(order.table, order.rec.index, { 'статус': next });
   return { ok: true, id: requestId, status: next, notified: sent };
@@ -1565,6 +1579,335 @@ function memePriceFor_(n, rubles) {
 }
 
 // ─────────────────────────── Twitch OAuth ───────────────────────────
+
+
+// ─────────────────────────── админка ───────────────────────────
+// Действия доступны только twitch_id из ADMIN_TWITCH_IDS (или «админы» в листе «Настройки»).
+
+var ADMIN_HEADERS = ['дата', 'кто', 'twitch_id', 'вид', 'объект', 'описание', 'статус', 'request_id'];
+
+function adminIds_() {
+  var raw = str_(prop_('ADMIN_TWITCH_IDS'));
+  if (!raw) raw = str_(settings_()['админы']);
+  if (!raw) raw = '114177183';
+  return raw.split(/[,\s;]+/).map(function (x) { return str_(x); }).filter(function (x) { return !!x; });
+}
+
+// админов можно задать и по twitch_id («админы»), и по нику («админы_логины»)
+function adminLogins_() {
+  var raw = str_(prop_('ADMIN_TWITCH_LOGINS'));
+  if (!raw) raw = str_(settings_()['админы_логины']);
+  if (!raw) raw = 'yammytanuki';
+  return raw.split(/[,\s;]+/).map(normLogin_).filter(function (x) { return !!x; });
+}
+
+function isAdminTwitch_(id) {
+  var sid = str_(id);
+  return !!sid && adminIds_().indexOf(sid) !== -1;
+}
+
+function isAdminUser_(row) {
+  if (isAdminTwitch_(str_(row['twitch_id']))) return true;
+  var login = normLogin_(str_(row['ник']));
+  return !!login && adminLogins_().indexOf(login) !== -1;
+}
+
+function journalTable_() { return readTable_('Журнал', ADMIN_HEADERS); }
+
+function bustCatalog_() {
+  try { CacheService.getScriptCache().removeAll(['lavka_catalog_v1', 'lavka_settings_v1']); } catch (e) {}
+}
+
+function journalHas_(requestId) {
+  if (!requestId) return false;
+  var t = journalTable_();
+  for (var i = 0; i < t.rows.length; i++) {
+    if (str_(t.rows[i].row['request_id']) === requestId) return true;
+  }
+  return false;
+}
+
+function journalLog_(user, kind, target, description, status, requestId) {
+  try {
+    appendByHeaders_(journalTable_(), {
+      'дата': new Date(),
+      'кто': user.nick,
+      'twitch_id': user.twitchId,
+      'вид': kind,
+      'объект': target,
+      'описание': description,
+      'статус': status,
+      'request_id': requestId
+    });
+  } catch (err) {
+    console.error('Журнал: ' + err);
+  }
+}
+
+function adminSession_(body) {
+  var key = sessionKey_(body.token);
+  if (!key) return { fail: fail_('unauthorized', 'Сессия истекла — войди заново.') };
+  var found = findUserByKey_(key);
+  if (!found.rec) return { fail: fail_('unauthorized', 'Профиль не найден.') };
+  var user = shopUser_(found.rec.row);
+  if (!user.isAdmin) return { fail: fail_('forbidden', 'Этот раздел — только для хозяйки лавки.') };
+  return { key: key, table: found.table, rec: found.rec, user: user };
+}
+
+function ordersRows_() { return readTable_('Заказы', LAVKA.ORDERS_HEADERS); }
+
+function orderOut_(r) {
+  return {
+    id: str_(r['id_заказа']),
+    title: str_(r['название']),
+    price: str_(r['цена']),
+    nick: str_(r['ник']),
+    status: str_(r['статус']),
+    details: str_(r['детали']),
+    twitchId: str_(r['twitch_id']),
+    date: r['дата']
+  };
+}
+
+function catalogRowBySku_(sku) {
+  var table = readTable_('Каталог', LAVKA.CATALOG_HEADERS);
+  var rec = null;
+  table.rows.forEach(function (r) {
+    if (!rec && str_(r.row['id']) === sku) rec = { index: r.index || (table.rows.indexOf(r) + 2), row: r.row };
+  });
+  return { table: table, rec: rec };
+}
+
+function adminDashboard_(body) {
+  var a = adminSession_(body);
+  if (a.fail) return a.fail;
+  var items = catalogMine_().map(function (it) {
+    return {
+      id: it.id,
+      name: it.name,
+      pumpons: Math.round(num_(it.pompons)),
+      rubles: Math.round(num_(it.rubles)),
+      available: it.available !== false
+    };
+  });
+  var rows = ordersRows_().rows.map(function (x) { return x.row; });
+  var orders = rows.slice(Math.max(0, rows.length - 100)).reverse().map(orderOut_);
+  return {
+    ok: true,
+    items: items,
+    orders: orders,
+    priceEditsReady: true,
+    availabilityEditsReady: true,
+    pendingPrice: null,
+    pendingOther: false,
+    rubAdminReady: true,
+    rubAdminPending: [],
+    ideaAdminReady: true,
+    ideaAdminPending: [],
+    pumponOrdersReady: true
+  };
+}
+
+function adminSetPrice_(body) {
+  var a = adminSession_(body);
+  if (a.fail) return a.fail;
+  var requestId = str_(body.requestId);
+  if (journalHas_(requestId)) return { ok: true, already: true };
+  var sku = str_(body.sku);
+  var found = catalogRowBySku_(sku);
+  if (!found.rec) return fail_('bad_item', 'Такой награды нет в «Каталоге».');
+  var curP = Math.round(num_(found.rec.row['Пумпоны']));
+  var curR = Math.round(num_(found.rec.row['Рубли']));
+  if (curP !== Math.round(num_(body.oldP)) || curR !== Math.round(num_(body.oldR))) {
+    return fail_('price_changed', 'Цены уже изменились — обнови панель.');
+  }
+  var newP = Math.round(num_(body.newP));
+  var newR = Math.round(num_(body.newR));
+  if (!(newP > 0) || !(newR > 0) || newP > 10000000 || newR > 10000000) {
+    return fail_('bad_request', 'Цены — целые числа от 1 до 10 000 000.');
+  }
+  updateRow_(found.table, found.rec.index, { 'Пумпоны': newP, 'Рубли': newR });
+  bustCatalog_();
+  journalLog_(a.user, 'цена', sku, '✦ ' + curP + ' → ' + newP + ' · ' + curR + ' → ' + newR + ' ₽', 'применено', requestId);
+  return { ok: true, sku: sku, pumpons: newP, rubles: newR };
+}
+
+function adminSetAvailability_(body) {
+  var a = adminSession_(body);
+  if (a.fail) return a.fail;
+  var requestId = str_(body.requestId);
+  if (journalHas_(requestId)) return { ok: true, already: true };
+  var sku = str_(body.sku);
+  var found = catalogRowBySku_(sku);
+  if (!found.rec) return fail_('bad_item', 'Такой награды нет в «Каталоге».');
+  var cur = !/^(нет|no|false|0|скрыт|скрыта|пауза)$/i.test(str_(found.rec.row['Доступна']));
+  if (cur !== (body.expected === true || body.expected === 'true')) {
+    return fail_('order_changed', 'Доступность уже изменилась — обнови панель.');
+  }
+  var want = body.available === true || body.available === 'true';
+  ensureHeaders_(found.table, ['Доступна']);
+  updateRow_(found.table, found.rec.index, { 'Доступна': want ? 'да' : 'нет' });
+  bustCatalog_();
+  journalLog_(a.user, 'доступность', sku, want ? 'снова открыта' : 'приостановлена', 'применено', requestId);
+  return { ok: true, sku: sku, available: want };
+}
+
+function adminPumponOrders_(body) {
+  var a = adminSession_(body);
+  if (a.fail) return a.fail;
+  var out = [];
+  ordersRows_().rows.forEach(function (x) {
+    var r = x.row;
+    if (!/^LP-[0-9A-Fa-f]{12}$/.test(str_(r['id_заказа']))) return;
+    out.push(orderOut_(r));
+  });
+  out.reverse();
+  return { ok: true, orders: out.slice(0, 100) };
+}
+
+function refundPompons_(orderRow, user, orderId, actor) {
+  var price = Math.round(num_(str_(orderRow['цена']).replace(/[^0-9]/g, '')));
+  if (!(price > 0)) return;
+  var found = findUserByKey_('tw:' + str_(orderRow['twitch_id']));
+  if (!found.rec) return;
+  var balance = num_(found.rec.row['баланс']) + price;
+  updateRow_(found.table, found.rec.index, {
+    'баланс': balance,
+    'всего_потрачено': Math.max(0, num_(found.rec.row['всего_потрачено']) - price)
+  });
+  appendByHeaders_(readTable_('Транзакции', LAVKA.TRANSACTIONS_HEADERS), {
+    'id': 'TX-R' + orderId.slice(3).slice(0, 10),
+    'дата': new Date(),
+    'twitch_id': str_(orderRow['twitch_id']),
+    'ник': str_(orderRow['ник']),
+    'тип': 'возврат',
+    'монеты': price,
+    'причина': 'Отклонён заказ ' + orderId,
+    'баланс_после': balance,
+    'кто_выполнил': actor.nick
+  });
+}
+
+function adminPumponTransition_(body) {
+  var a = adminSession_(body);
+  if (a.fail) return a.fail;
+  var type = str_(body.type);
+  if (['accept', 'complete', 'reject'].indexOf(type) === -1) return fail_('bad_request', 'Неизвестное действие.');
+  var orderId = str_(body.orderId);
+  var requestId = str_(body.requestId);
+  var table = ordersRows_();
+  var rec = null;
+  table.rows.forEach(function (x) { if (!rec && str_(x.row['id_заказа']) === orderId) rec = x; });
+  if (!rec) return fail_('order_missing', 'Заказ не найден.');
+  if (journalHas_(requestId)) return { ok: true, already: true, status: str_(rec.row['статус']) };
+  var status = str_(rec.row['статус']);
+  if (str_(body.expectedStatus) && status !== str_(body.expectedStatus)) {
+    return fail_('order_changed', 'Статус заказа уже изменился — обнови список.');
+  }
+  var now = new Date();
+  var patch = {};
+  if (type === 'accept') {
+    if (status !== 'новый') return fail_('order_changed', 'Принять можно только новый заказ.');
+    patch['статус'] = 'принят';
+  } else if (type === 'complete') {
+    if (status !== 'принят' && status !== 'новый') return fail_('order_changed', 'Этот заказ уже закрыт.');
+    patch['статус'] = 'выполнен';
+    patch['дата_выполнения'] = now;
+  } else {
+    if (status === 'выполнен' || status === 'отклонён') return fail_('order_changed', 'Этот заказ уже закрыт.');
+    patch['статус'] = 'отклонён';
+    refundPompons_(rec.row, a.user, orderId, a.user);
+  }
+  updateRow_(table, rec.index, patch);
+  journalLog_(a.user, 'заказ ✦', orderId, str_(rec.row['название']) + ' · ' + str_(rec.row['цена']), patch['статус'], requestId);
+  return { ok: true, status: patch['статус'], orderId: orderId };
+}
+
+function adminRubTransition_(body) {
+  var a = adminSession_(body);
+  if (a.fail) return a.fail;
+  var type = str_(body.type);
+  if (['accept', 'complete', 'reject'].indexOf(type) === -1) return fail_('bad_request', 'Неизвестное действие.');
+  var orderId = str_(body.orderId);
+  var requestId = str_(body.requestId);
+  var table = ordersRows_();
+  var rec = null;
+  table.rows.forEach(function (x) { if (!rec && str_(x.row['id_заказа']) === orderId) rec = x; });
+  if (!rec) return fail_('order_missing', 'Заказ не найден.');
+  if (journalHas_(requestId)) return { ok: true, already: true, status: str_(rec.row['статус']) };
+  var status = str_(rec.row['статус']);
+  if (str_(body.expectedStatus) && status !== str_(body.expectedStatus)) {
+    return fail_('order_changed', 'Статус заказа уже изменился — обнови панель.');
+  }
+  var now = new Date();
+  var patch = {};
+  if (type === 'accept') {
+    if (status !== RUB_SENT && status !== RUB_NOTSENT) return fail_('order_changed', 'Принять можно только заказ, о котором сообщил зритель.');
+    patch['статус'] = 'принят · оплата проверена';
+  } else if (type === 'complete') {
+    if (status !== 'принят · оплата проверена') return fail_('order_changed', 'Сначала прими оплату.');
+    patch['статус'] = 'выполнен';
+    patch['дата_выполнения'] = now;
+  } else {
+    if (status === 'выполнен' || status === 'отклонён') return fail_('order_changed', 'Этот заказ уже закрыт.');
+    patch['статус'] = 'отклонён';
+  }
+  updateRow_(table, rec.index, patch);
+  journalLog_(a.user, 'заказ ₽', orderId, str_(rec.row['название']) + ' · ' + str_(rec.row['цена']), patch['статус'], requestId);
+  return { ok: true, status: patch['статус'], orderId: orderId };
+}
+
+function adminIdeaTransition_(body) {
+  var a = adminSession_(body);
+  if (a.fail) return a.fail;
+  var type = str_(body.type);
+  if (['accept', 'complete', 'reject'].indexOf(type) === -1) return fail_('bad_request', 'Неизвестное действие.');
+  var orderId = str_(body.orderId);
+  var requestId = str_(body.requestId);
+  var table = ordersRows_();
+  var rec = null;
+  table.rows.forEach(function (x) { if (!rec && str_(x.row['id_заказа']) === orderId) rec = x; });
+  if (!rec) return fail_('order_missing', 'Идея не найдена.');
+  if (journalHas_(requestId)) return { ok: true, already: true, status: str_(rec.row['статус']) };
+  var status = str_(rec.row['статус']);
+  if (str_(body.expectedStatus) && status !== str_(body.expectedStatus)) {
+    return fail_('order_changed', 'Статус идеи уже изменился — обнови панель.');
+  }
+  var now = new Date();
+  var patch = {};
+  if (type === 'accept') {
+    if (!/^идея/.test(status) && status !== 'новый') return fail_('order_changed', 'Идея уже обработана.');
+    patch['статус'] = 'принят';
+  } else if (type === 'complete') {
+    patch['статус'] = 'выполнен';
+    patch['дата_выполнения'] = now;
+  } else {
+    if (status === 'выполнен' || status === 'отклонён') return fail_('order_changed', 'Идея уже закрыта.');
+    patch['статус'] = 'отклонён';
+  }
+  updateRow_(table, rec.index, patch);
+  journalLog_(a.user, 'идея', orderId, str_(rec.row['детали']), patch['статус'], requestId);
+  return { ok: true, status: patch['статус'], orderId: orderId };
+}
+
+function adminHistory_(body) {
+  var a = adminSession_(body);
+  if (a.fail) return a.fail;
+  var t = journalTable_();
+  var rows = t.rows.map(function (x) { return x.row; });
+  var events = rows.slice(Math.max(0, rows.length - 100)).reverse().map(function (r) {
+    return {
+      date: r['дата'],
+      actor: str_(r['twitch_id']),
+      kind: str_(r['вид']),
+      target: str_(r['объект']),
+      description: str_(r['описание']),
+      status: str_(r['статус']),
+      requestId: str_(r['request_id'])
+    };
+  });
+  return { ok: true, events: events, warnings: [], hasMore: rows.length > 100 };
+}
 
 function allowedRedirects_() {
   var raw = prop_('ALLOWED_REDIRECT_URIS');
