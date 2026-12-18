@@ -72,6 +72,9 @@ function doPost(e) {
  * Запустить один раз из редактора Apps Script: создаёт листы, соль и печеньку.
  * Ничего не затирает в существующих данных.
  */
+/** Публичное имя для выбора в редакторе Apps Script (как в прежней версии проекта). */
+function setupLavka() { return setupLavka_(); }
+
 function setupLavka_() {
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('SPREADSHEET_ID')) {
@@ -82,8 +85,8 @@ function setupLavka_() {
   if (!props.getProperty('ALLOWED_REDIRECT_URIS')) props.setProperty('ALLOWED_REDIRECT_URIS', LAVKA.DEFAULT_REDIRECT_URIS.join(','));
 
   ensureSheet_('Пользователи', LAVKA.USERS_HEADERS);
-  ensureSheet_('Доступ', LAVKA.ACCESS_HEADERS);
-  ensureSheet_('Сессии', LAVKA.SESSIONS_HEADERS);
+  ensureSheet_('Доступ', LAVKA.ACCESS_HEADERS, authBook_());
+  ensureSheet_('Сессии', LAVKA.SESSIONS_HEADERS, authBook_());
   ensureSheet_('Заказы', LAVKA.ORDERS_HEADERS);
   ensureSheet_('Транзакции', LAVKA.TRANSACTIONS_HEADERS);
   ensureSheet_('Каталог', LAVKA.CATALOG_HEADERS);
@@ -91,6 +94,7 @@ function setupLavka_() {
   var st = ping_();
   st.setup = {
     spreadsheetId: prop_('SPREADSHEET_ID'),
+    separateAuthBook: Boolean(prop_('AUTH_SPREADSHEET_ID')),
     redirectUris: allowedRedirects_(),
     scripts: ['Пользователи', 'Доступ', 'Сессии', 'Заказы', 'Транзакции', 'Каталог'],
     telegramReady: hasTelegram_(),
@@ -208,8 +212,12 @@ function db_() {
   return book;
 }
 
-function sheet_(name) {
-  var book = db_();
+function authBook_() {
+  var id = prop_('AUTH_SPREADSHEET_ID');
+  return id ? SpreadsheetApp.openById(id) : db_();
+}
+
+function sheetIn_(book, name) {
   var sh = book.getSheetByName(name);
   if (!sh) {
     sh = book.insertSheet(name);
@@ -217,8 +225,10 @@ function sheet_(name) {
   return sh;
 }
 
-function ensureSheet_(name, headers) {
-  var sh = sheet_(name);
+function sheet_(name) { return sheetIn_(db_(), name); }
+
+function ensureSheet_(name, headers, book) {
+  var sh = sheetIn_(book || db_(), name);
   if (sh.getLastRow() === 0) {
     sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
     sh.setFrozenRows(1);
@@ -226,8 +236,8 @@ function ensureSheet_(name, headers) {
   return sh;
 }
 
-function readTable_(name, fallbackHeaders) {
-  var sh = sheet_(name);
+function readTable_(name, fallbackHeaders, book) {
+  var sh = book ? sheetIn_(book, name) : sheet_(name);
   var lastRow = sh.getLastRow();
   var lastCol = Math.max(sh.getLastColumn(), 1);
   if (lastRow === 0) return { sheet: sh, headers: fallbackHeaders.slice(), rows: [] };
@@ -344,8 +354,8 @@ function keyOf_(row) {
 }
 
 function usersTable_() { return ensureHeaders_(readTable_('Пользователи', LAVKA.USERS_HEADERS), LAVKA.USERS_HEADERS); }
-function accessTable_() { return ensureHeaders_(readTable_('Доступ', LAVKA.ACCESS_HEADERS), LAVKA.ACCESS_HEADERS); }
-function sessionsTable_() { return ensureHeaders_(readTable_('Сессии', LAVKA.SESSIONS_HEADERS), LAVKA.SESSIONS_HEADERS); }
+function accessTable_() { return ensureHeaders_(readTable_('Доступ', LAVKA.ACCESS_HEADERS, authBook_()), LAVKA.ACCESS_HEADERS); }
+function sessionsTable_() { return ensureHeaders_(readTable_('Сессии', LAVKA.SESSIONS_HEADERS, authBook_()), LAVKA.SESSIONS_HEADERS); }
 
 function findUserByKey_(key) {
   var t = usersTable_();
