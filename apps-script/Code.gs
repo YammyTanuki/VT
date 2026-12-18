@@ -16,7 +16,7 @@
  */
 
 var LAVKA = {
-  VERSION: '3.0.0',
+  VERSION: '3.0.1',
   DEFAULT_SPREADSHEET_ID: '1STqysAqQ9rt5weMD57CLxmxkGabGLnfCVcTizRtOlX8',
   DEFAULT_REDIRECT_URIS: ['https://yammytanuki.github.io/VT/', 'http://localhost:8000/'],
   SESSION_DAYS: 30,
@@ -131,6 +131,7 @@ function ping_() {
     ok: true,
     app: 'lavka-pumpon',
     version: LAVKA.VERSION,
+    build: 'twitch-server-pkce',
     telegram: hasTelegram_(),
     twitch: hasTwitch_(),
     // флаги, которые ждёт витрина от 17.12
