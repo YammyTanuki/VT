@@ -16,7 +16,7 @@
  */
 
 var LAVKA = {
-  VERSION: '3.1.0',
+  VERSION: '3.2.0',
   DEFAULT_SPREADSHEET_ID: '1STqysAqQ9rt5weMD57CLxmxkGabGLnfCVcTizRtOlX8',
   DEFAULT_REDIRECT_URIS: ['https://yammytanuki.github.io/VT/', 'http://localhost:8000/'],
   SESSION_DAYS: 30,
@@ -53,7 +53,7 @@ function doPost(e) {
     var action = String(body.action || 'ping');
     switch (action) {
       case 'ping': return json_(ping_());
-      case 'catalog': return json_(publicCatalog_());
+      case 'catalog': return json_(publicCatalog_(body));
       case 'register': return json_(withLock_(function () { return register_(body); }));
       case 'login': return json_(withLock_(function () { return login_(body); }));
       case 'me': return json_(me_(body));
@@ -133,7 +133,7 @@ function ping_() {
     ok: true,
     app: 'lavka-pumpon',
     version: LAVKA.VERSION,
-    build: 'admin-panel',
+    build: 'fast-boot',
     telegram: hasTelegram_(),
     twitch: hasTwitch_(),
     // флаги, которые ждёт витрина от 17.12
@@ -147,10 +147,64 @@ function ping_() {
   };
 }
 
-function publicCatalog_() {
+/**
+ * Один запрос на загрузку страницы: каталог + состояние сервера + (если есть токен)
+ * профиль и заказы. Так витрина делает 1 запрос вместо трёх.
+ */
+function publicCatalog_(body) {
   var out = shopCatalog_();
   out.settings = catalogSettings_();
+  out.status = ping_();
+  var token = str_(body && body.token);
+  if (token) {
+    var key = sessionKey_(token);
+    if (key) {
+      var found = findUserByKey_(key);
+      if (found.rec) {
+        var user = shopUser_(found.rec.row);
+        user.orders = ordersOfKey_(key, 20);
+        out.user = user;
+        out.orders = user.orders;
+      }
+    }
+  }
   return out;
+}
+
+/**
+ * Хозяйке: прогрев. Один раз нажми Run — и раз в 5 минут Apps Script будет
+ * «будить» лавку, чтобы первые запросы зрителей не ждали холодного старта.
+ */
+function vkluchiPodogrev() {
+  var triggers = ScriptApp.getProjectTriggers();
+  var already = false;
+  triggers.forEach(function (t) {
+    if (t.getHandlerFunction() === 'podogrevLavki') already = true;
+  });
+  if (already) {
+    Logger.log('Прогрев уже включён — второй раз не нужно.');
+    return true;
+  }
+  ScriptApp.newTrigger('podogrevLavki').timeBased().everyMinutes(5).create();
+  Logger.log('✅ Прогрев включён: лавка будет просыпаться каждые 5 минут.');
+  return true;
+}
+
+/** Служебное: вызывается триггером, ничего не пишет и не шлёт. */
+function podogrevLavki() {
+  try {
+    ping_();
+    cacheDoc_();
+  } catch (err) {
+    console.error('Прогрев: ' + err);
+  }
+  return 'ok';
+}
+
+/** Держим открытыми таблицу и книгу доступа, чтобы следующий запрос был быстрее. */
+function cacheDoc_() {
+  try { db_(); } catch (e) {}
+  try { authBook_(); } catch (e) {}
 }
 
 function catalogSettings_() {
