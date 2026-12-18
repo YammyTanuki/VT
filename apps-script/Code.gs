@@ -16,7 +16,7 @@
  */
 
 var LAVKA = {
-  VERSION: '3.0.1',
+  VERSION: '3.0.2',
   DEFAULT_SPREADSHEET_ID: '1STqysAqQ9rt5weMD57CLxmxkGabGLnfCVcTizRtOlX8',
   DEFAULT_REDIRECT_URIS: ['https://yammytanuki.github.io/VT/', 'http://localhost:8000/'],
   SESSION_DAYS: 30,
@@ -111,6 +111,8 @@ function setupLavka_() {
   ensureSheet_('Каталог', LAVKA.CATALOG_HEADERS);
   ensureSheet_('Настройки', ['Ключ', 'Значение', 'Описание']);
 
+  try { CacheService.getScriptCache().removeAll(['lavka_catalog_v1', 'lavka_settings_v1']); } catch (e) {}
+
   var st = ping_();
   st.setup = {
     spreadsheetId: prop_('SPREADSHEET_ID'),
@@ -131,7 +133,7 @@ function ping_() {
     ok: true,
     app: 'lavka-pumpon',
     version: LAVKA.VERSION,
-    build: 'twitch-server-pkce',
+    build: 'cache-and-fast-submit',
     telegram: hasTelegram_(),
     twitch: hasTwitch_(),
     // флаги, которые ждёт витрина от 17.12
@@ -160,7 +162,19 @@ function catalogSettings_() {
 }
 
 /** Каталог в «моём» формате (id/название/цены/лимит) — из листа «Каталог». */
+// 60 секунд кэша: каталог читается почти на каждый запрос, а меняется раз в месяц
+function catalogCache_() {
+  try { return CacheService.getScriptCache(); } catch (e) { return null; }
+}
+
 function catalogMine_() {
+  var cache = catalogCache_();
+  if (cache) {
+    try {
+      var hit = cache.get('lavka_catalog_v1');
+      if (hit) return JSON.parse(hit);
+    } catch (e) {}
+  }
   var items = [];
   try {
     var table = readTable_('Каталог', LAVKA.CATALOG_HEADERS);
@@ -191,6 +205,9 @@ function catalogMine_() {
     }).filter(function (it) { return it.id && it.name; });
   } catch (err) {
     items = [];
+  }
+  if (cache && items.length) {
+    try { cache.put('lavka_catalog_v1', JSON.stringify(items), 60); } catch (e) {}
   }
   return items;
 }
@@ -363,6 +380,13 @@ function settingNum_(cfg, key, fallback) {
 }
 
 function settings_() {
+  var cache = catalogCache_();
+  if (cache) {
+    try {
+      var hit = cache.get('lavka_settings_v1');
+      if (hit) return JSON.parse(hit);
+    } catch (e) {}
+  }
   var out = {};
   try {
     var t = readTable_('Настройки', ['Ключ', 'Значение', 'Описание']);
@@ -371,6 +395,9 @@ function settings_() {
       if (key) out[key] = str_(r.row['Значение']);
     });
   } catch (err) {}
+  if (cache) {
+    try { cache.put('lavka_settings_v1', JSON.stringify(out), 120); } catch (e) {}
+  }
   return out;
 }
 
@@ -1266,8 +1293,9 @@ function pumponDraftSubmit_(body) {
   var price = draft.expectedPrice;
   if (user.balance < price) return fail_('not_enough', 'Не хватает ✦ ' + (price - user.balance) + ' пумпонов.');
 
-  var item = shopItem_(draft.sku);
-  var name = itemName_(draft.sku);
+  var meta = skuMeta_(draft.sku);
+  if (!meta) return fail_('bad_item', 'Такой награды больше нет в каталоге — напиши хозяйке.');
+  var name = meta.name;
   var now = new Date();
   var orderId = 'LP-' + randomHex_(6).toUpperCase();
   var orderTable = readTable_('Заказы', LAVKA.ORDERS_HEADERS);
