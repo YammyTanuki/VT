@@ -265,7 +265,7 @@ header{gap:14px}
 </div>
 
 <div class="admin-pane" data-admin-pane="history" hidden>
- <div class="admin-card"><b>Начисления за активность</b><div class="actions"><button type="button" class="button cancel" id="adminAwardsRefresh">Обновить</button><button type="button" class="button cancel" id="adminAwardsClear">Скрыть</button></div><p class="admin-hint" id="adminAwardsStatus" aria-live="polite"></p><div class="admin-list" id="adminAwardsList"></div><b style="display:block;margin-top:10px">Награды канала за баллы</b><p class="admin-hint">Сколько пумпонов давать за награду — числа в листе «Награды канала»: «пумпоны» за нажатие или «за_1000_баллов» для обмена баллов канала.</p><div class="admin-list" id="adminRewardsList"></div></div>
+ <div class="admin-card"><b>Начисления за активность</b><div class="actions"><button type="button" class="button cancel" id="adminAwardsRefresh">Обновить</button><button type="button" class="button cancel" id="adminAwardsClear">Скрыть</button></div><p class="admin-hint" id="adminAwardsStatus" aria-live="polite"></p><div class="admin-list" id="adminAwardsList"></div><b style="display:block;margin-top:10px">Награды канала за баллы</b><p class="admin-hint">Сколько пумпонов давать за награду — числа в листе «Награды канала»: «пумпоны» за нажатие или «за_1000_баллов» для обмена баллов канала.</p><p class="admin-hint">Связь с Twitch проверяется сама каждые 6 часов: даже если стрима не было неделю, ничего нажимать не нужно.</p><div class="admin-list" id="adminRewardsList"></div></div>
  <div class="admin-card"><div id="adminHistoryPanel"><b>История действий</b><div class="actions"><button type="button" class="button" id="adminHistoryOpen">Загрузить историю</button><button type="button" class="button cancel" id="adminHistoryRefresh">Обновить</button><button type="button" class="button cancel" id="adminHistoryClose">Очистить</button></div><p class="admin-hint" id="adminHistoryStatus" aria-live="polite"></p><div class="admin-list" id="adminHistoryList"></div></div></div>
 </div>
 </div></section><div class="modal-bg" id="authModal"><div class="modal auth-modal"><h3>Вход в Лавку ✦</h3><div id="authPaneTwitch"><p>Войди через Twitch, чтобы увидеть свой профиль и пумпоны.</p><p class="auth-hint">Лавка получит твой Twitch ID, логин и отображаемое имя. Они нужны, чтобы найти твой профиль, баланс и заказы. Пароль Twitch мы не видим; доступ к чату и подпискам не запрашиваем.</p><button type="button" class="button auth-wide" id="twitchGo">Продолжить через Twitch 💜</button></div><div class="auth-err" id="authError" role="alert" hidden></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="authClose">Закрыть</button></div></div></div><div class="modal-bg" id="profileModal"><div class="modal auth-modal"><h3>Мой профиль ✦</h3><div class="profile-head"><div class="profile-ava">🌸</div><div><div class="profile-nick" id="pfNick">—</div><div class="profile-login" id="pfLogin"></div></div></div><div class="profile-badges" id="pfBadges"></div><div class="pstats"><div class="pstat"><b id="pfBalance">0</b><span>✦ баланс</span></div><div class="pstat"><b id="pfEarned">0</b><span>заработано</span></div><div class="pstat"><b id="pfSpent">0</b><span>потрачено</span></div></div><b style="font-size:12px;color:#405d43">Мои заказы</b><div class="porders" id="pfOrders"></div><div id="pfPumponRecovery" hidden><b>Заказ за пумпоны</b><p class="admin-hint" id="pfPumponStatus" aria-live="polite"></p><div class="porders" id="pfPumponDraft"></div><div class="actions"><button type="button" class="button" id="pfPumponPrepare" hidden>Повторить подготовку</button><button type="button" class="button" id="pfPumponSubmit" hidden>Подтвердить списание ✦</button><button type="button" class="button cancel" id="pfPumponCancel" hidden>Отменить черновик</button><button type="button" class="button" id="pfPumponAck" hidden>Понятно, закрыть</button><button type="button" class="button cancel" id="pfPumponRefresh">Проверить заказ</button></div></div><div id="pfRubRecovery" hidden><b>Незавершённые рублёвые заказы</b><p class="admin-hint">Если уже оплатил заказ, отправь оповещение. Повторно платить не нужно. Оплату проверят вручную.</p><p class="admin-hint" id="pfRubStatus" aria-live="polite"></p><div class="porders" id="pfRubOrders"></div><button type="button" class="button cancel" id="pfRubRefresh">Обновить список</button></div><div class="actions auth-bottom"><button type="button" class="button cancel" id="pfClose">Закрыть</button></div><p style="text-align:center;margin:14px 0 0"><button type="button" id="logoutBtn" style="background:none;border:0;padding:4px;color:#b993a8;font:inherit;font-size:11px;text-decoration:underline;cursor:pointer">Выйти из аккаунта</button></p></div></div><div class="toast" id="toast"></div><div class="modal-bg" id="modal"><div class="modal"><h3 id="mt">Заказ</h3>
@@ -873,6 +873,18 @@ async function loadAdminHistory_(){
  }catch(e){if(seq===adminHistorySeq_&&token===sessionToken)status.textContent=e.message||'Не удалось загрузить историю.';}
 }
 let adminAwardsSeq_=0;
+// Подписки Twitch: таймер проверяет их сам каждые 6 часов, поэтому тут только показываем состояние.
+function subsLine_(s){
+ s=s||{};
+ if(s.state==='ok'){
+  const at=s.checkedAt?new Date(s.checkedAt):null;
+  const when=at&&!Number.isNaN(at.getTime())?at.toLocaleString('ru-RU'):'';
+  return 'Подписки Twitch на месте'+(when?' (проверено '+when+')':'')+(s.auto?', проверка идёт сама каждые 6 часов. ':'. ');
+ }
+ if(s.state==='need_chat_auth')return 'Подписки Twitch: нужно разрешить доступ к аккаунту канала — ссылка в отчёте «Включить начисления». ';
+ if(!s.state||s.state==='unknown')return 'Подписки Twitch ещё не проверялись — запусти один раз «Включить начисления». ';
+ return 'Подписки Twitch: '+String(s.text||'проверка не прошла')+' Ничего страшного: таймер попробует снова через 6 часов. ';
+}
 function clearAdminAwards_(){adminAwardsSeq_++;document.getElementById('adminAwardsList').innerHTML='';document.getElementById('adminAwardsStatus').textContent='';}
 async function loadAdminAwards_(){
  const token=sessionToken,seq=++adminAwardsSeq_,status=document.getElementById('adminAwardsStatus'),list=document.getElementById('adminAwardsList');
@@ -892,6 +904,7 @@ async function loadAdminAwards_(){
   status.textContent=(r.chatOn?'Чат подключён. ':'Чат ещё не подключён — запусти «Включить начисления» в Apps Script. ')
    +(r.redemptionsOn?'Награды канала подключены. ':'Награды канала ещё не подключены — нужно разрешение «channel:read:redemptions». ')
    +(r.clipsTrigger?'Клипы проверяются каждые 10 минут. ':'Проверка клипов выключена. ')
+   +subsLine_(r.subscriptions)
    +'Ставки: сообщение ✦ '+Number(rates.message||0)+', час ✦ '+Number(rates.hour||0)+', клип ✦ '+Number(rates.clip||0)+'. Всего начислений: '+Number(r.total||0)+'.';
   list.innerHTML=r.awards.map(x=>{
    const dt=new Date(x.date),when=Number.isNaN(dt.getTime())?String(x.date||''):dt.toLocaleString('ru-RU');
