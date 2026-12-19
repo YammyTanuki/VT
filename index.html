@@ -222,7 +222,13 @@ header{gap:14px}
 <div class="earn-chip"><b>+100 ✦</b>за клип со стрима ✂️</div>
 </div>
 <p class="rate-note">Пумпоны за эфир начисляются по чату: раз в час — если в этот час ты был(а) в чате, и за каждое сообщение (не чаще раза в минуту). Клипы считаются сами. Всё видно в профиле и в таблице лавки.</p>
-<p class="rate-note">Ориентир курса: <b>1 ₽ ≈ 5 ✦</b>. У «Всратусика» — фан-цена в рублях, а живая игра со стримером стоит дороже киновечера, потому что требует полного внимания. Пумпоны — виртуальные бонусы канала, в деньги не выводятся.</p></div>
+<p class="rate-note">Ориентир курса: <b>1 ₽ ≈ 5 ✦</b>. У «Всратусика» — фан-цена в рублях, а живая игра со стримером стоит дороже киновечера, потому что требует полного внимания. Пумпоны — виртуальные бонусы канала, в деньги не выводятся.</p>
+<div class="top-week" id="topWeek" hidden>
+<h3>Топ недели ✦</h3>
+<div class="earn-grid" id="topWeekList"></div>
+<p class="rate-note" id="topWeekNote">Сумма пумпонов за последние 7 дней: чат, часы, клипы и награды.</p>
+<button type="button" class="tab" id="topWeekHide" hidden>Скрыть меня из топа</button>
+</div></div>
 <div class="calc" id="calc"><h3>Когда я накоплю? 🌱</h3>
 <div class="calc-grid">
 <div class="calc-field"><label for="calcStreams">Стримов в неделю <output id="calcStreamsOut">3</output></label><input class="range" id="calcStreams" type="range" min="1" max="7" step="1" value="3"></div>
@@ -320,11 +326,48 @@ function applyCatalogPrices_(items,availabilityReady,memeAvailable){
 function refreshCatalogPrices_(){if(!API_BASE)return;apiRequest('catalog').then(r=>applyCatalogPrices_(r.items,r.availabilityReady,r.memeAvailable)).catch(()=>{});}
 const BOOT_CACHE_KEY='lavkaBootV1';
 function cachedBoot_(){try{const o=JSON.parse(localStorage.getItem(BOOT_CACHE_KEY)||'null');if(o&&Array.isArray(o.items)&&Date.now()-(Number(o.t)||0)<604800000)return o;}catch(e){}return null}
+let topWeekMine_=null;
+// Топ недели: сервер считает сумму начислений за 7 дней по листу «Начисления»
+function syncTopWeekMine_(mine){
+ topWeekMine_=mine||null;
+ const b=document.getElementById('topWeekHide');if(!b)return;
+ if(!topWeekMine_||!topWeekMine_.twitchId){b.hidden=true;return}
+ b.hidden=false;b.dataset.hide=topWeekMine_.hidden?'0':'1';
+ b.textContent=topWeekMine_.hidden?'Показывать меня в топе':'Скрыть меня из топа';
+}
+function renderTopWeek_(top){
+ const box=document.getElementById('topWeek'),list=document.getElementById('topWeekList'),note=document.getElementById('topWeekNote');
+ if(!box||!list)return;
+ const items=top&&Array.isArray(top.items)?top.items:[];
+ syncTopWeekMine_(top&&top.mine);
+ if(!items.length){box.hidden=true;return}
+ box.hidden=false;
+ const medals=['🥇','🥈','🥉','4 · ','5 · '];
+ list.innerHTML=items.map((x,i)=>'<div class="earn-chip"><b>'+medals[i]+escHtml(x.nick)+'</b>✦ '+escHtml(memeFmt(x.amount))+'</div>').join('');
+ if(note)note.textContent='Сумма пумпонов за последние '+Number(top.days||7)+' дней: чат, часы, клипы и награды.';
+}
+function refreshTopWeek_(){
+ if(!API_BASE)return;
+ apiRequest('topWeek',sessionToken?{token:sessionToken}:{}).then(r=>{if(r&&r.ok!==false)renderTopWeek_(r)}).catch(()=>{});
+}
+async function toggleTopWeek_(){
+ const btn=document.getElementById('topWeekHide');
+ if(!sessionToken){openAuth_();return}
+ const hide=btn.dataset.hide==='1';
+ btn.disabled=true;
+ try{const r=await apiRequest('topWeekHide',{token:sessionToken,hide});
+  if(r&&r.ok!==false){renderTopWeek_(r);msg(r.message||'Готово')}
+  else msg(r&&r.message?r.message:'Не получилось — попробуй ещё раз');
+ }catch(e){msg(e&&e.message?e.message:'Не получилось — попробуй ещё раз')}
+ finally{btn.disabled=false}
+}
+document.getElementById('topWeekHide').onclick=toggleTopWeek_;
 function applyBoot_(r){
  if(!r)return;
  if(Array.isArray(r.items))applyCatalogPrices_(r.items,r.availabilityReady,r.memeAvailable);
  if(r.status){apiStatus=r.status;renderApiStatus();updateRubNotify_();}
  if(r.user){applyServerUser(r.user,r.orders||[]);}
+ if(r.top)renderTopWeek_(r.top);
 }
 async function bootLavka_(){
  if(!API_BASE)return;
@@ -336,7 +379,7 @@ async function bootLavka_(){
   if(r.status)apiStatus=r.status;
   applyBoot_(r);
   if(sessionToken&&!r.user)clearAuthState();   // сессия истекла — не показываем чужой профиль
-  try{localStorage.setItem(BOOT_CACHE_KEY,JSON.stringify({t:Date.now(),items:r.items,availabilityReady:r.availabilityReady,memeAvailable:r.memeAvailable,status:r.status,user:r.user,orders:r.orders}))}catch(e){}
+  try{localStorage.setItem(BOOT_CACHE_KEY,JSON.stringify({t:Date.now(),items:r.items,availabilityReady:r.availabilityReady,memeAvailable:r.memeAvailable,status:r.status,user:r.user,orders:r.orders,top:r.top}))}catch(e){}
  }catch(e){
   if(cached)return;                     // кэш уже на экране — молчим
   refreshApiStatus();refreshCatalogPrices_();
@@ -721,13 +764,13 @@ function finishOAuthFromUrl_(){
  }
  if(!code||!state){clean();switchAuthTab('twitch');document.getElementById('authModal').classList.add('show');showAuthError('Twitch вернул неполный ответ — нажми «Войти через Twitch» ещё раз.');return}
  apiRequest('twitchCallback',{code:code,state:state}).then(res=>{
-  clean();saveSession(res.token);applyServerUser(res.user,res.orders);msg('С возвращением, '+res.user.nick+'! ✦ '+Number(res.user.balance||0).toLocaleString('ru-RU'));
+  clean();saveSession(res.token);applyServerUser(res.user,res.orders);refreshTopWeek_();msg('С возвращением, '+res.user.nick+'! ✦ '+Number(res.user.balance||0).toLocaleString('ru-RU'));
  }).catch(e=>{clean();switchAuthTab('twitch');document.getElementById('authModal').classList.add('show');showAuthError(e.message||'Не удалось завершить вход через Twitch.');});}
 
 function doLogout(){
  if(API_BASE&&sessionToken){const t=sessionToken;apiRequest('logout',{token:t}).catch(()=>{});}
  document.getElementById('profileModal').classList.remove('show');
- clearAuthState();msg('Вы вышли из аккаунта 👋');}
+ clearAuthState();syncTopWeekMine_(null);msg('Вы вышли из аккаунта 👋');}
 function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtDate(s){if(!s)return '';const d=new Date(s);return isNaN(d)?String(s):d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
 function renderProfile(){
@@ -885,6 +928,17 @@ function subsLine_(s){
  if(!s.state||s.state==='unknown')return 'Подписки Twitch ещё не проверялись — запусти один раз «Включить начисления». ';
  return 'Подписки Twitch: '+String(s.text||'проверка не прошла')+' Ничего страшного: таймер попробует снова через 6 часов. ';
 }
+// Проверка сайта раз в сутки: отвечает ли лавка и та ли версия в бою.
+function serverLine_(h){
+ const s=(h&&h.server)||{};
+ if(s.state==='ok'){
+  const at=s.checkedAt?new Date(s.checkedAt):null;
+  const when=at&&!Number.isNaN(at.getTime())?at.toLocaleString('ru-RU'):'';
+  return 'Сайт отвечает'+(when?' (проверено '+when+')':'')+(s.auto?', проверка раз в день. ':'. ');
+ }
+ if(!s.state||s.state==='unknown')return 'Сайт ещё не проверялся — запусти «Включить начисления», проверка станет ежедневной. ';
+ return 'Сайт: '+String(s.text||'проверка не прошла')+' '+(s.auto?'Проверяю раз в день. ':'');
+}
 function clearAdminAwards_(){adminAwardsSeq_++;document.getElementById('adminAwardsList').innerHTML='';document.getElementById('adminAwardsStatus').textContent='';}
 async function loadAdminAwards_(){
  const token=sessionToken,seq=++adminAwardsSeq_,status=document.getElementById('adminAwardsStatus'),list=document.getElementById('adminAwardsList');
@@ -905,6 +959,7 @@ async function loadAdminAwards_(){
    +(r.redemptionsOn?'Награды канала подключены. ':'Награды канала ещё не подключены — нужно разрешение «channel:read:redemptions». ')
    +(r.clipsTrigger?'Клипы проверяются каждые 10 минут. ':'Проверка клипов выключена. ')
    +subsLine_(r.subscriptions)
+   +serverLine_(r.health)
    +'Ставки: сообщение ✦ '+Number(rates.message||0)+', час ✦ '+Number(rates.hour||0)+', клип ✦ '+Number(rates.clip||0)+'. Всего начислений: '+Number(r.total||0)+'.';
   list.innerHTML=r.awards.map(x=>{
    const dt=new Date(x.date),when=Number.isNaN(dt.getTime())?String(x.date||''):dt.toLocaleString('ru-RU');
